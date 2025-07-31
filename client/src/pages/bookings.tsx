@@ -130,9 +130,17 @@ export default function Bookings() {
                           <span className="font-medium">{booking.passengers}명</span>
                         </div>
                         <div className="flex justify-between">
+                          <span className="text-gray-600">선실 유형:</span>
+                          <span className="font-medium">{(booking as any).cabinType || '스탠다드'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">기간:</span>
+                          <span className="font-medium">{(booking as any).duration || 7}일</span>
+                        </div>
+                        <div className="flex justify-between">
                           <span className="text-gray-600">총 금액:</span>
                           <span className="font-medium text-ocean-600">
-                            ${booking.totalPrice.toLocaleString()}
+                            ₩{parseInt(booking.totalPrice).toLocaleString()}
                           </span>
                         </div>
                       </div>
@@ -162,16 +170,39 @@ export default function Bookings() {
                       </div>
                     </div>
 
-                    {/* Special Requests */}
+                    {/* Date Information */}
                     <div className="space-y-4">
-                      <h4 className="font-semibold text-gray-900">특별 요청사항</h4>
-                      <div className="text-sm">
-                        {booking.specialRequests ? (
-                          <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                            {booking.specialRequests}
+                      <h4 className="font-semibold text-gray-900 flex items-center">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        일정 정보
+                      </h4>
+                      <div className="space-y-2 text-sm">
+                        <div>
+                          <span className="text-gray-600">예약 일시:</span>
+                          <p className="font-medium">
+                            {(booking as any).bookingDate ? 
+                              new Date((booking as any).bookingDate).toLocaleDateString('ko-KR') + ' ' +
+                              ((booking as any).bookingTime || new Date((booking as any).bookingDate).toTimeString().slice(0, 5)) :
+                              (booking.createdAt ? new Date(booking.createdAt).toLocaleDateString('ko-KR') : '날짜 미상')
+                            }
                           </p>
-                        ) : (
-                          <p className="text-gray-500 italic">특별 요청사항 없음</p>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">출발 날짜:</span>
+                          <p className="font-medium">
+                            {(booking as any).departureDate ? 
+                              new Date((booking as any).departureDate).toLocaleDateString('ko-KR') : 
+                              '미정'
+                            }
+                          </p>
+                        </div>
+                        {(booking as any).returnDate && (
+                          <div>
+                            <span className="text-gray-600">귀항 날짜:</span>
+                            <p className="font-medium">
+                              {new Date((booking as any).returnDate).toLocaleDateString('ko-KR')}
+                            </p>
+                          </div>
                         )}
                       </div>
                     </div>

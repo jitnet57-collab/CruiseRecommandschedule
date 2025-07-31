@@ -114,13 +114,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create booking
   app.post("/api/bookings", async (req, res) => {
     try {
-      const bookingData = insertBookingSchema.parse(req.body);
-      const booking = await storage.createBooking(bookingData);
+      // Add user ID if authenticated
+      let bookingData = req.body;
+      if (req.isAuthenticated && req.isAuthenticated()) {
+        bookingData.userId = (req.user as any)?.claims?.sub;
+      }
+
+      const result = insertBookingSchema.safeParse(bookingData);
+      if (!result.success) {
+        return res.status(400).json({ 
+          message: "Invalid booking data", 
+          errors: result.error.issues 
+        });
+      }
+
+      const booking = await storage.createBooking(result.data);
       res.status(201).json(booking);
     } catch (error) {
-      if (error instanceof z.ZodError) {
-        return res.status(400).json({ message: "Invalid booking data", errors: error.errors });
-      }
+      console.error("Error creating booking:", error);
       res.status(500).json({ message: "Failed to create booking" });
     }
   });

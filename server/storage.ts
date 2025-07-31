@@ -413,6 +413,9 @@ export class MemStorage implements IStorage {
 
   async createBooking(insertBooking: InsertBooking): Promise<Booking> {
     const id = randomUUID();
+    const cruise = this.cruises.get(insertBooking.cruiseId);
+    const now = new Date();
+    
     const booking: Booking = { 
       id,
       cruiseId: insertBooking.cruiseId,
@@ -426,7 +429,15 @@ export class MemStorage implements IStorage {
       paymentIntentId: insertBooking.paymentIntentId || null,
       paymentStatus: insertBooking.paymentStatus || "pending",
       status: insertBooking.status || "pending",
-      createdAt: new Date()
+      // 새로운 상세 정보 추가
+      bookingDate: insertBooking.bookingDate || now,
+      bookingTime: insertBooking.bookingTime || now.toTimeString().slice(0, 5),
+      cruiseName: insertBooking.cruiseName || cruise?.name || null,
+      cabinType: insertBooking.cabinType || "스탠다드",
+      duration: insertBooking.duration || cruise?.duration || null,
+      departureDate: insertBooking.departureDate || cruise?.departureDate || null,
+      returnDate: insertBooking.returnDate || null,
+      createdAt: now
     };
     this.bookings.set(id, booking);
     return booking;

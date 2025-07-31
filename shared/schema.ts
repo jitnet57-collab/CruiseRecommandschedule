@@ -81,6 +81,14 @@ export const bookings = pgTable("bookings", {
   paymentIntentId: varchar("payment_intent_id"),
   paymentStatus: varchar("payment_status").default("pending"), // pending, paid, failed
   status: text("status").notNull().default("pending"), // pending, confirmed, cancelled
+  // 새로운 상세 정보 필드들
+  bookingDate: timestamp("booking_date").defaultNow(),
+  bookingTime: varchar("booking_time"),
+  cruiseName: varchar("cruise_name"),
+  cabinType: varchar("cabin_type"),
+  duration: integer("duration_days"),
+  departureDate: timestamp("departure_date"),
+  returnDate: timestamp("return_date"),
   createdAt: timestamp("created_at").default(sql`now()`),
 });
 

@@ -18,6 +18,8 @@ const bookingSchema = z.object({
   customerPhone: z.string().optional(),
   passengers: z.coerce.number().min(1, "승객 수를 선택해주세요"),
   specialRequests: z.string().optional(),
+  cabinType: z.string().min(1, "선실 유형을 선택해주세요"),
+  departureDate: z.string().min(1, "출발 날짜를 선택해주세요"),
 });
 
 type BookingFormData = z.infer<typeof bookingSchema>;
@@ -43,6 +45,8 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
     resolver: zodResolver(bookingSchema),
     defaultValues: {
       passengers: 2,
+      cabinType: "스탠다드",
+      departureDate: cruise?.departureDate ? new Date(cruise.departureDate).toISOString().split('T')[0] : "",
     },
   });
 
@@ -62,6 +66,11 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
 
     setIsSubmitting(true);
     try {
+      const now = new Date();
+      const departureDate = new Date(data.departureDate);
+      const returnDate = new Date(departureDate);
+      returnDate.setDate(returnDate.getDate() + (cruise.duration || 7));
+
       const bookingData = {
         cruiseId: cruise.id,
         customerName: data.customerName,
@@ -70,6 +79,14 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
         passengers: data.passengers,
         specialRequests: data.specialRequests,
         totalPrice: calculateTotal().toString(),
+        // 새로운 상세 정보
+        bookingDate: now.toISOString(),
+        bookingTime: now.toTimeString().slice(0, 5),
+        cruiseName: cruise.name,
+        cabinType: data.cabinType,
+        duration: cruise.duration,
+        departureDate: departureDate.toISOString(),
+        returnDate: returnDate.toISOString(),
       };
 
       await apiRequest("POST", "/api/bookings", bookingData);
@@ -185,6 +202,43 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
                 </Select>
                 {errors.passengers && (
                   <p className="text-sm text-red-600 mt-1">{errors.passengers.message}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Cabin Type and Departure Date */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="cabinType">선실 유형 *</Label>
+                <Select
+                  value={watch("cabinType")}
+                  onValueChange={(value) => setValue("cabinType", value)}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="선실 유형 선택" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="스탠다드">스탠다드 (내측)</SelectItem>
+                    <SelectItem value="오션뷰">오션뷰 (바다 전망)</SelectItem>
+                    <SelectItem value="발코니">발코니 (개인 발코니)</SelectItem>
+                    <SelectItem value="스위트">스위트 (특급 객실)</SelectItem>
+                  </SelectContent>
+                </Select>
+                {errors.cabinType && (
+                  <p className="text-sm text-red-600 mt-1">{errors.cabinType.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="departureDate">출발 날짜 *</Label>
+                <Input
+                  id="departureDate"
+                  type="date"
+                  {...register("departureDate")}
+                  min={new Date().toISOString().split('T')[0]}
+                />
+                {errors.departureDate && (
+                  <p className="text-sm text-red-600 mt-1">{errors.departureDate.message}</p>
                 )}
               </div>
             </div>
