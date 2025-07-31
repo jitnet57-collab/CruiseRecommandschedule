@@ -291,6 +291,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // 관리자 전용 - 예약 상태 업데이트
+  app.patch("/api/admin/bookings/:id/status", isAdminAuthenticated, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status } = req.body;
+      
+      if (!status) {
+        return res.status(400).json({ message: "상태값이 필요합니다" });
+      }
+      
+      const updatedBooking = await storage.updateBookingStatus(id, status);
+      
+      if (!updatedBooking) {
+        return res.status(404).json({ message: "예약을 찾을 수 없습니다" });
+      }
+      
+      res.json(updatedBooking);
+    } catch (error) {
+      console.error("Error updating booking status:", error);
+      res.status(500).json({ message: "예약 상태 업데이트 실패" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

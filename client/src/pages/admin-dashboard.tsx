@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Users, 
   Ship, 
@@ -10,11 +11,17 @@ import {
   TrendingUp, 
   BarChart3,
   Settings,
-  LogOut
+  LogOut,
+  Clock,
+  CheckCircle,
+  XCircle
 } from "lucide-react";
 import type { BookingWithCruise, CruiseWithDetails } from "@shared/schema";
 
 export default function AdminDashboard() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
   const { data: cruises } = useQuery<CruiseWithDetails[]>({
     queryKey: ["/api/cruises"],
   });
@@ -46,6 +53,49 @@ export default function AdminDashboard() {
     },
     retry: false,
   });
+
+  // 예약 상태 업데이트 mutation
+  const updateBookingStatusMutation = useMutation({
+    mutationFn: async ({ bookingId, status }: { bookingId: string, status: string }) => {
+      const token = localStorage.getItem("adminToken");
+      if (!token) {
+        throw new Error("관리자 인증이 필요합니다");
+      }
+      
+      const response = await fetch(`/api/admin/bookings/${bookingId}/status`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ status })
+      });
+      
+      if (!response.ok) {
+        throw new Error("예약 상태 업데이트에 실패했습니다");
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/bookings"] });
+      toast({
+        title: "상태 업데이트 완료",
+        description: "예약 상태가 성공적으로 변경되었습니다.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "상태 업데이트 실패",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
+
+  const handleStatusChange = (bookingId: string, newStatus: string) => {
+    updateBookingStatusMutation.mutate({ bookingId, status: newStatus });
+  };
 
   const stats = {
     totalCruises: cruises?.length || 0,
@@ -213,31 +263,93 @@ export default function AdminDashboard() {
           </Card>
         </div>
 
-        {/* Quick Actions */}
+        {/* 전체 예약 관리 */}
         <div className="mt-8">
           <Card>
             <CardHeader>
-              <CardTitle>빠른 관리</CardTitle>
-              <CardDescription>자주 사용하는 관리 기능</CardDescription>
+              <CardTitle>예약 관리</CardTitle>
+              <CardDescription>전체 예약 목록 및 상태 관리 (총 {allBookings?.length || 0}건)</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <Button variant="outline" className="h-20 flex-col">
-                  <Ship className="h-6 w-6 mb-2" />
-                  크루즈 관리
-                </Button>
-                <Button variant="outline" className="h-20 flex-col">
-                  <Calendar className="h-6 w-6 mb-2" />
-                  예약 관리
-                </Button>
-                <Button variant="outline" className="h-20 flex-col">
-                  <Users className="h-6 w-6 mb-2" />
-                  회원 관리
-                </Button>
-                <Button variant="outline" className="h-20 flex-col">
-                  <BarChart3 className="h-6 w-6 mb-2" />
-                  통계 보기
-                </Button>
+              <div className="space-y-4 max-h-96 overflow-y-auto">
+                {allBookings?.map((booking) => (
+                  <div key={booking.id} className="flex items-center justify-between p-4 border rounded-lg bg-gray-50">
+                    <div className="flex-1">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <p className="font-medium text-gray-900">{booking.customerName}</p>
+                          <p className="text-sm text-gray-600">{booking.customerEmail}</p>
+                          <p className="text-xs text-gray-500">{booking.customerPhone}</p>
+                        </div>
+                        <div className="text-sm">
+                          <p className="font-medium">{booking.cruise?.name || booking.cruiseName || "크루즈 정보 없음"}</p>
+                          <p className="text-gray-600">{booking.cruise?.cruiseLine?.name} • {booking.cabinType}</p>
+                          <p className="text-gray-500">예약일: {booking.bookingDate ? new Date(booking.bookingDate).toLocaleDateString('ko-KR') : 'N/A'}</p>
+                          <p className="text-gray-500">출발일: {booking.departureDate ? new Date(booking.departureDate).toLocaleDateString('ko-KR') : 'N/A'}</p>
+                        </div>
+                        <div className="text-sm">
+                          <p className="font-semibold text-gray-900">{parseInt(booking.totalPrice).toLocaleString()}원</p>
+                          <p className="text-gray-600">{booking.passengers}명</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2 ml-4">
+                      <Badge 
+                        variant={booking.status === "confirmed" ? "default" : booking.status === "pending" ? "secondary" : "destructive"}
+                        className="min-w-[60px] justify-center"
+                      >
+                        {booking.status === "confirmed" ? "확정" : booking.status === "pending" ? "대기" : "취소"}
+                      </Badge>
+                      
+                      {/* 상태 변경 버튼들 */}
+                      <div className="flex space-x-1">
+                        {booking.status === "pending" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleStatusChange(booking.id!, "confirmed")}
+                            disabled={updateBookingStatusMutation.isPending}
+                            className="h-8 w-8 p-0"
+                            title="예약 확정"
+                          >
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </Button>
+                        )}
+                        
+                        {booking.status === "confirmed" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleStatusChange(booking.id!, "pending")}
+                            disabled={updateBookingStatusMutation.isPending}
+                            className="h-8 w-8 p-0"
+                            title="대기로 변경"
+                          >
+                            <Clock className="h-4 w-4 text-yellow-600" />
+                          </Button>
+                        )}
+                        
+                        {(booking.status === "pending" || booking.status === "confirmed") && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleStatusChange(booking.id!, "cancelled")}
+                            disabled={updateBookingStatusMutation.isPending}
+                            className="h-8 w-8 p-0"
+                            title="예약 취소"
+                          >
+                            <XCircle className="h-4 w-4 text-red-600" />
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )) || (
+                  <div className="text-center py-8 text-gray-500">
+                    예약 내역이 없습니다.
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>

@@ -845,6 +845,21 @@ export class MemStorage implements IStorage {
     });
   }
 
+  // 관리자용 예약 상태 업데이트
+  async updateBookingStatus(bookingId: string, status: string): Promise<Booking | null> {
+    const booking = this.bookings.get(bookingId);
+    if (!booking) return null;
+    
+    const updatedBooking = {
+      ...booking,
+      status,
+      updatedAt: new Date()
+    };
+    
+    this.bookings.set(bookingId, updatedBooking);
+    return updatedBooking;
+  }
+
   async getUser(id: string): Promise<User | undefined> {
     return this.users.get(id);
   }
