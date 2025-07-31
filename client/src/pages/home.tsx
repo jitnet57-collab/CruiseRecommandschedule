@@ -113,42 +113,58 @@ export default function Home() {
       if (searchData?.destination && searchData.destination !== "all" && searchData.destination !== "") {
         const searchTerm = searchData.destination.toLowerCase().trim();
         
-        // 정확한 일치를 우선으로 하는 검색
-        const exactMatches = 
-          cruise.route.toLowerCase().includes(searchTerm) ||
-          cruise.destination.name.toLowerCase().includes(searchTerm) ||
-          cruise.destination.region.toLowerCase().includes(searchTerm);
+        // 특정 지역/도시에 대한 정확한 매칭만 허용
+        let destinationMatches = false;
         
-        // 특정 키워드에 대한 정확한 매칭
-        const keywordMatches = 
-          // 지역별 정확한 매칭
-          (searchTerm === '지중해' && (cruise.destination.region.includes('지중해') || cruise.route.includes('지중해'))) ||
-          (searchTerm === '카리브해' && (cruise.destination.region.includes('카리브') || cruise.route.includes('카리브'))) ||
-          (searchTerm === '북유럽' && (cruise.destination.region.includes('북유럽') || cruise.route.includes('북유럽'))) ||
-          (searchTerm === '알래스카' && (cruise.destination.region.includes('알래스카') || cruise.route.includes('알래스카'))) ||
-          (searchTerm === '동남아시아' && (cruise.destination.region.includes('동남아') || cruise.route.includes('동남아'))) ||
-          (searchTerm === '아시아' && (cruise.destination.region.includes('아시아') || cruise.route.includes('아시아'))) ||
-          (searchTerm === '노르웨이' && (cruise.destination.region.includes('노르웨이') || cruise.route.includes('노르웨이'))) ||
-          // 도시별 정확한 매칭
-          (searchTerm === '발리' && (cruise.destination.name.includes('발리') || cruise.route.includes('발리'))) ||
-          (searchTerm === '싱가포르' && (cruise.destination.name.includes('싱가포르') || cruise.route.includes('싱가포르'))) ||
-          (searchTerm === '일본' && (cruise.destination.name.includes('일본') || cruise.route.includes('일본'))) ||
-          (searchTerm === '베니스' && (cruise.destination.name.includes('베니스') || cruise.route.includes('베니스'))) ||
-          (searchTerm === '바르셀로나' && (cruise.destination.name.includes('바르셀로나') || cruise.route.includes('바르셀로나'))) ||
-          (searchTerm === '그리스' && (cruise.destination.name.includes('그리스') || cruise.route.includes('그리스'))) ||
-          (searchTerm === '이탈리아' && (cruise.destination.name.includes('이탈리아') || cruise.route.includes('이탈리아'))) ||
-          // 일정 관련 키워드 (정확한 매칭)
-          (searchTerm.includes('7일') && cruise.duration.toString().includes('7')) ||
-          (searchTerm.includes('10일') && cruise.duration.toString().includes('10')) ||
-          (searchTerm.includes('14일') && cruise.duration.toString().includes('14'));
-        
-        // 크루즈 라인 이름 매칭
-        const cruiseLineMatches = cruise.cruiseLine.name.toLowerCase().includes(searchTerm);
-        
-        // 크루즈 이름 매칭
-        const cruiseNameMatches = cruise.name.toLowerCase().includes(searchTerm);
-        
-        const destinationMatches = exactMatches || keywordMatches || cruiseLineMatches || cruiseNameMatches;
+        // 지역별 정확한 매칭 - 해당 지역만 포함
+        if (searchTerm === '지중해') {
+          destinationMatches = cruise.destination.region.includes('지중해') || cruise.route.includes('지중해');
+        } else if (searchTerm === '카리브해' || searchTerm === '카리브') {
+          destinationMatches = cruise.destination.region.includes('카리브') || cruise.route.includes('카리브');
+        } else if (searchTerm === '북유럽') {
+          destinationMatches = cruise.destination.region.includes('북유럽') || cruise.route.includes('북유럽');
+        } else if (searchTerm === '알래스카') {
+          destinationMatches = cruise.destination.region.includes('알래스카') || cruise.route.includes('알래스카');
+        } else if (searchTerm === '동남아시아' || searchTerm === '동남아') {
+          destinationMatches = cruise.destination.region.includes('동남아') || cruise.route.includes('동남아');
+        } else if (searchTerm === '노르웨이') {
+          destinationMatches = cruise.destination.region.includes('노르웨이') || cruise.route.includes('노르웨이');
+        } 
+        // 도시별 정확한 매칭
+        else if (searchTerm === '싱가포르') {
+          destinationMatches = cruise.destination.name.includes('싱가포르') || cruise.route.includes('싱가포르');
+        } else if (searchTerm === '홍콩') {
+          destinationMatches = cruise.destination.name.includes('홍콩') || cruise.route.includes('홍콩');
+        } else if (searchTerm === '발리') {
+          destinationMatches = cruise.destination.name.includes('발리') || cruise.route.includes('발리');
+        } else if (searchTerm === '일본') {
+          destinationMatches = cruise.destination.name.includes('일본') || cruise.route.includes('일본');
+        } else if (searchTerm === '베니스') {
+          destinationMatches = cruise.destination.name.includes('베니스') || cruise.route.includes('베니스');
+        } else if (searchTerm === '바르셀로나') {
+          destinationMatches = cruise.destination.name.includes('바르셀로나') || cruise.route.includes('바르셀로나');
+        } else if (searchTerm === '그리스') {
+          destinationMatches = cruise.destination.name.includes('그리스') || cruise.route.includes('그리스');
+        } else if (searchTerm === '이탈리아') {
+          destinationMatches = cruise.destination.name.includes('이탈리아') || cruise.route.includes('이탈리아');
+        }
+        // 일정 관련 키워드
+        else if (searchTerm.includes('7일')) {
+          destinationMatches = cruise.duration.toString().includes('7');
+        } else if (searchTerm.includes('10일')) {
+          destinationMatches = cruise.duration.toString().includes('10');
+        } else if (searchTerm.includes('14일')) {
+          destinationMatches = cruise.duration.toString().includes('14');
+        }
+        // 크루즈 라인 이름이나 크루즈 이름에 포함된 경우
+        else {
+          destinationMatches = 
+            cruise.route.toLowerCase().includes(searchTerm) ||
+            cruise.destination.name.toLowerCase().includes(searchTerm) ||
+            cruise.destination.region.toLowerCase().includes(searchTerm) ||
+            cruise.cruiseLine.name.toLowerCase().includes(searchTerm) ||
+            cruise.name.toLowerCase().includes(searchTerm);
+        }
         
         if (!destinationMatches) return false;
       }
