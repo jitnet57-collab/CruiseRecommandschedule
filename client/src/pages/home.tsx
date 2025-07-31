@@ -279,6 +279,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Where do you want to cruise? */}
+      <section className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">어디로 크루즈 여행을 떠나고 싶으신가요?</h2>
+        </div>
+      </section>
+
       {/* Horizontal Filters */}
       <section className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -485,7 +492,7 @@ export default function Home() {
       <section className="bg-gray-50 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">어디로 크루즈 여행을 떠나고 싶으신가요?</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">인기 여행지</h2>
             <p className="text-gray-600 text-lg">가장 많이 선택받는 크루즈 여행지를 확인해보세요</p>
           </div>
 
