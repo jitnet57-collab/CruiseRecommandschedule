@@ -62,29 +62,38 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
 
     setIsSubmitting(true);
     try {
-      const bookingData = {
-        cruiseId: cruise.id,
-        customerName: data.customerName,
-        customerEmail: data.customerEmail,
-        customerPhone: data.customerPhone,
-        passengers: data.passengers,
-        specialRequests: data.specialRequests,
-        totalPrice: calculateTotal().toString(),
+      // Store booking data for checkout
+      const cruiseData = {
+        id: cruise.id,
+        name: cruise.name,
+        route: cruise.route,
+        price: calculateTotal().toString(),
+        duration: cruise.duration,
+        departureDate: cruise.departureDate,
+        cabinType: cruise.cabinType,
       };
 
-      await apiRequest("POST", "/api/bookings", bookingData);
-      
-      toast({
-        title: "예약 완료",
-        description: `${cruise.name} 크루즈 예약이 성공적으로 완료되었습니다.`,
-      });
+      const bookingData = {
+        name: data.customerName,
+        email: data.customerEmail,
+        phone: data.customerPhone,
+        passengers: data.passengers,
+        cabinType: cruise.cabinType,
+        specialRequests: data.specialRequests || "",
+      };
 
-      reset();
+      // Store in localStorage for checkout page
+      localStorage.setItem('checkout-cruise', JSON.stringify(cruiseData));
+      localStorage.setItem('checkout-booking', JSON.stringify(bookingData));
+      
+      // Navigate to checkout
+      window.location.href = '/checkout';
+      
       onClose();
     } catch (error) {
       toast({
-        title: "예약 실패",
-        description: "예약 처리 중 오류가 발생했습니다. 다시 시도해주세요.",
+        title: "오류 발생",
+        description: "결제 페이지로 이동 중 오류가 발생했습니다.",
         variant: "destructive",
       });
     } finally {
@@ -224,7 +233,7 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
                 className="ocean-bg ocean-bg-hover text-white"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "예약 처리 중..." : "예약 확정하기"}
+                {isSubmitting ? "결제 페이지로 이동 중..." : "결제하기"}
               </Button>
             </DialogFooter>
           </form>

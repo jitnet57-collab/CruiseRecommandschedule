@@ -21,12 +21,12 @@ export function Header() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
-              <div className="flex flex-col items-start">
+              <div className="flex flex-col items-center">
                 <h1 className="text-2xl font-bold ocean-text flex items-center">
                   <Ship className="mr-2 h-7 w-7" />
                   CruiseCompare
                 </h1>
-                <p className="text-sm text-gray-600 ml-9">크루즈마켓</p>
+                <p className="text-sm ocean-text font-medium">크루즈마켓</p>
               </div>
             </Link>
             <nav className="hidden md:ml-10 md:flex space-x-8">
