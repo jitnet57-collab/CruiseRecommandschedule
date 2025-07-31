@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { SearchForm } from "@/components/search-form";
-import { FilterSidebar } from "@/components/filter-sidebar";
+import { PRICE_RANGES, DURATION_OPTIONS } from "@/lib/types";
 import { CruiseCard } from "@/components/cruise-card";
 import { ComparisonTable } from "@/components/comparison-table";
 import { BookingModal } from "@/components/booking-modal";
@@ -168,52 +168,138 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Search Results */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Filters Sidebar */}
-          <div className="lg:w-1/4">
-            <FilterSidebar 
-              filters={filters} 
-              onFiltersChange={setFilters}
-              cruiseLines={cruiseLines}
-            />
-          </div>
-
-          {/* Results */}
-          <div className="lg:w-3/4">
-            {/* Results Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">
-                  검색 결과 <span className="text-lg font-normal text-gray-600">({filteredAndSortedCruises.length}개)</span>
-                </h2>
-                {searchData && (
-                  <p className="text-gray-600 mt-1">
-                    {searchData.destination && `${searchData.destination} 크루즈`}
-                    {searchData.passengers && ` • ${searchData.passengers}명`}
-                  </p>
-                )}
-              </div>
-              <div className="flex items-center space-x-4 mt-4 sm:mt-0">
-                <span className="text-sm text-gray-600">정렬:</span>
-                <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-40">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SORT_OPTIONS.map(option => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+      {/* Horizontal Filters */}
+      <section className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Price Range */}
+            <div>
+              <h4 className="font-medium text-gray-700 mb-3">가격대</h4>
+              <div className="flex flex-wrap gap-2">
+                {PRICE_RANGES.map((range) => (
+                  <label key={range.value} className="flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={filters.priceRange.includes(range.value)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        const newValues = checked 
+                          ? [...filters.priceRange, range.value]
+                          : filters.priceRange.filter(v => v !== range.value);
+                        setFilters({ ...filters, priceRange: newValues });
+                      }}
+                    />
+                    <span className={`px-3 py-1 rounded-full text-sm border transition-colors ${
+                      filters.priceRange.includes(range.value)
+                        ? 'bg-blue-100 border-blue-300 text-blue-800'
+                        : 'bg-gray-100 border-gray-300 text-gray-600 hover:bg-gray-200'
+                    }`}>
+                      {range.label}
+                    </span>
+                  </label>
+                ))}
               </div>
             </div>
 
-            {/* Cruise Cards */}
-            <div className="space-y-6">
+            {/* Duration */}
+            <div>
+              <h4 className="font-medium text-gray-700 mb-3">여행 기간</h4>
+              <div className="flex flex-wrap gap-2">
+                {DURATION_OPTIONS.map((duration) => (
+                  <label key={duration.value} className="flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={filters.duration.includes(duration.value)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        const newValues = checked 
+                          ? [...filters.duration, duration.value]
+                          : filters.duration.filter(v => v !== duration.value);
+                        setFilters({ ...filters, duration: newValues });
+                      }}
+                    />
+                    <span className={`px-3 py-1 rounded-full text-sm border transition-colors ${
+                      filters.duration.includes(duration.value)
+                        ? 'bg-blue-100 border-blue-300 text-blue-800'
+                        : 'bg-gray-100 border-gray-300 text-gray-600 hover:bg-gray-200'
+                    }`}>
+                      {duration.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Cruise Lines */}
+            <div>
+              <h4 className="font-medium text-gray-700 mb-3">크루즈 선사</h4>
+              <div className="flex flex-wrap gap-2">
+                {cruiseLines.slice(0, 4).map((cruiseLine) => (
+                  <label key={cruiseLine.id} className="flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={filters.cruiseLines.includes(cruiseLine.id)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        const newValues = checked 
+                          ? [...filters.cruiseLines, cruiseLine.id]
+                          : filters.cruiseLines.filter(v => v !== cruiseLine.id);
+                        setFilters({ ...filters, cruiseLines: newValues });
+                      }}
+                    />
+                    <span className={`px-3 py-1 rounded-full text-sm border transition-colors ${
+                      filters.cruiseLines.includes(cruiseLine.id)
+                        ? 'bg-blue-100 border-blue-300 text-blue-800'
+                        : 'bg-gray-100 border-gray-300 text-gray-600 hover:bg-gray-200'
+                    }`}>
+                      {cruiseLine.name}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Search Results */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="space-y-6">
+          {/* Results Header */}
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">
+                검색 결과 <span className="text-lg font-normal text-gray-600">({filteredAndSortedCruises.length}개)</span>
+              </h2>
+              {searchData && (
+                <p className="text-gray-600 mt-1">
+                  {searchData.destination && `${searchData.destination} 크루즈`}
+                  {searchData.passengers && ` • ${searchData.passengers}명`}
+                </p>
+              )}
+            </div>
+            <div className="flex items-center space-x-4 mt-4 sm:mt-0">
+              <span className="text-sm text-gray-600">정렬:</span>
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger className="w-40">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {SORT_OPTIONS.map(option => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Cruise Cards */}
+          <div className="space-y-6">
               {cruisesLoading ? (
                 // Loading skeletons
                 [...Array(3)].map((_, i) => (
@@ -254,7 +340,6 @@ export default function Home() {
                   </CardContent>
                 </Card>
               )}
-            </div>
           </div>
         </div>
       </section>
