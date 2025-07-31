@@ -1,4 +1,4 @@
-import { type CruiseLine, type InsertCruiseLine, type Destination, type InsertDestination, type Cruise, type InsertCruise, type CruiseWithDetails, type Booking, type InsertBooking, type SearchFilters } from "@shared/schema";
+import { type CruiseLine, type InsertCruiseLine, type Destination, type InsertDestination, type Cruise, type InsertCruise, type CruiseWithDetails, type Booking, type InsertBooking, type SearchFilters, type User, type UpsertUser } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -21,6 +21,11 @@ export interface IStorage {
   // Bookings
   createBooking(booking: InsertBooking): Promise<Booking>;
   getBooking(id: string): Promise<Booking | undefined>;
+  getUserBookings(userId: string): Promise<Booking[]>;
+
+  // Users (for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
 }
 
 export class MemStorage implements IStorage {
@@ -28,12 +33,14 @@ export class MemStorage implements IStorage {
   private destinations: Map<string, Destination>;
   private cruises: Map<string, Cruise>;
   private bookings: Map<string, Booking>;
+  private users: Map<string, User>;
 
   constructor() {
     this.cruiseLines = new Map();
     this.destinations = new Map();
     this.cruises = new Map();
     this.bookings = new Map();
+    this.users = new Map();
     this.seedData();
   }
 
@@ -409,12 +416,15 @@ export class MemStorage implements IStorage {
     const booking: Booking = { 
       id,
       cruiseId: insertBooking.cruiseId,
+      userId: insertBooking.userId || null,
       customerName: insertBooking.customerName,
       customerEmail: insertBooking.customerEmail,
       customerPhone: insertBooking.customerPhone || null,
       passengers: insertBooking.passengers,
       specialRequests: insertBooking.specialRequests || null,
       totalPrice: insertBooking.totalPrice,
+      paymentIntentId: insertBooking.paymentIntentId || null,
+      paymentStatus: insertBooking.paymentStatus || "pending",
       status: insertBooking.status || "pending",
       createdAt: new Date()
     };
@@ -424,6 +434,29 @@ export class MemStorage implements IStorage {
 
   async getBooking(id: string): Promise<Booking | undefined> {
     return this.bookings.get(id);
+  }
+
+  async getUserBookings(userId: string): Promise<Booking[]> {
+    return Array.from(this.bookings.values()).filter(booking => booking.userId === userId);
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const existingUser = this.users.get(userData.id);
+    const user: User = {
+      id: userData.id,
+      email: userData.email || null,
+      firstName: userData.firstName || null,
+      lastName: userData.lastName || null,
+      profileImageUrl: userData.profileImageUrl || null,
+      createdAt: existingUser?.createdAt || new Date(),
+      updatedAt: new Date(),
+    };
+    this.users.set(userData.id, user);
+    return user;
   }
 }
 

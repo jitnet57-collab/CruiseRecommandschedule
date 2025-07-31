@@ -7,6 +7,8 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import Home from "@/pages/home";
 import CruiseDetail from "@/pages/cruise-detail";
+import Profile from "@/pages/profile";
+import Bookings from "@/pages/bookings";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -14,6 +16,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/cruise/:id" component={CruiseDetail} />
+      <Route path="/profile" component={Profile} />
+      <Route path="/bookings" component={Bookings} />
       <Route component={NotFound} />
     </Switch>
   );
