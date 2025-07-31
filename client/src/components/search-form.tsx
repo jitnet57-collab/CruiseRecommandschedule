@@ -1,152 +1,308 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Globe, Calendar, Users, Search } from "lucide-react";
+import { CalendarIcon, Users, MapPin, Ship, GripVertical } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { 
+  DndContext, 
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import {
+  useSortable,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+
 import type { SearchFormData } from "@/lib/types";
+import type { Destination, CruiseLine } from "@shared/schema";
 
 interface SearchFormProps {
   onSearch: (data: SearchFormData) => void;
-  loading?: boolean;
 }
 
-export function SearchForm({ onSearch, loading = false }: SearchFormProps) {
-  const [formData, setFormData] = useState<SearchFormData>({
-    departurePort: "all",
-    destination: "all",
-    departureDate: "",
-    passengers: 2,
-  });
+interface FilterItem {
+  id: string;
+  label: string;
+  type: 'departure' | 'destination' | 'date' | 'passengers';
+  value: any;
+}
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onSearch(formData);
+interface SortableFilterProps {
+  item: FilterItem;
+  onUpdate: (id: string, value: any) => void;
+  destinations: Destination[];
+  cruiseLines: CruiseLine[];
+}
+
+function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableFilterProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+  } = useSortable({ id: item.id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  const handleValueChange = (value: any) => {
+    onUpdate(item.id, value);
+  };
+
+  const renderFilterContent = () => {
+    switch (item.type) {
+      case 'departure':
+        return (
+          <div className="flex items-center space-x-2">
+            <MapPin className="h-4 w-4 text-gray-500" />
+            <Select value={item.value || ""} onValueChange={handleValueChange}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="출발지 선택" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">모든 출발지</SelectItem>
+                <SelectItem value="부산">부산</SelectItem>
+                <SelectItem value="인천">인천</SelectItem>
+                <SelectItem value="서울">서울</SelectItem>
+                <SelectItem value="제주">제주</SelectItem>
+                <SelectItem value="싱가포르">싱가포르</SelectItem>
+                <SelectItem value="홍콩">홍콩</SelectItem>
+                <SelectItem value="상하이">상하이</SelectItem>
+                <SelectItem value="도쿄">도쿄</SelectItem>
+                <SelectItem value="요코하마">요코하마</SelectItem>
+                <SelectItem value="오키나와">오키나와</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        );
+
+      case 'destination':
+        return (
+          <div className="flex items-center space-x-2">
+            <Ship className="h-4 w-4 text-gray-500" />
+            <Select value={item.value || ""} onValueChange={handleValueChange}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="목적지 선택" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">모든 목적지</SelectItem>
+                {destinations.map((destination) => (
+                  <SelectItem key={destination.id} value={destination.name}>
+                    {destination.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        );
+
+      case 'date':
+        return (
+          <div className="flex items-center space-x-2">
+            <CalendarIcon className="h-4 w-4 text-gray-500" />
+            <Input
+              type="date"
+              value={item.value || ""}
+              onChange={(e) => handleValueChange(e.target.value)}
+              className="w-full"
+              min={new Date().toISOString().split('T')[0]}
+            />
+          </div>
+        );
+
+      case 'passengers':
+        return (
+          <div className="flex items-center space-x-2">
+            <Users className="h-4 w-4 text-gray-500" />
+            <Select value={item.value?.toString() || ""} onValueChange={(value) => handleValueChange(parseInt(value))}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="승객 수" />
+              </SelectTrigger>
+              <SelectContent>
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                  <SelectItem key={num} value={num.toString()}>
+                    {num}명
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        );
+
+      default:
+        return null;
+    }
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-5xl mx-auto">
-      <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">출발지</label>
-            <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-              <Select 
-                value={formData.departurePort} 
-                onValueChange={(value) => setFormData({ ...formData, departurePort: value })}
-              >
-                <SelectTrigger className="pl-10">
-                  <SelectValue placeholder="출발지 선택" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">선택없음 (전체)</SelectItem>
-                  <SelectItem value="서울/인천">서울/인천</SelectItem>
-                  <SelectItem value="부산">부산</SelectItem>
-                  <SelectItem value="제주">제주</SelectItem>
-                  <SelectItem value="싱가포르">싱가포르</SelectItem>
-                  <SelectItem value="홍콩">홍콩</SelectItem>
-                  <SelectItem value="상하이">상하이</SelectItem>
-                  <SelectItem value="도쿄">도쿄</SelectItem>
-                  <SelectItem value="요코하마">요코하마</SelectItem>
-                  <SelectItem value="마이애미">마이애미</SelectItem>
-                  <SelectItem value="로스앤젤레스">로스앤젤레스</SelectItem>
-                  <SelectItem value="바르셀로나">바르셀로나</SelectItem>
-                  <SelectItem value="베니스">베니스</SelectItem>
-                  <SelectItem value="로마">로마</SelectItem>
-                  <SelectItem value="팔마 데 마요르카">팔마 데 마요르카</SelectItem>
-                  <SelectItem value="나폴리">나폴리</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-          
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">목적지</label>
-            <div className="relative">
-              <Globe className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-              <Select 
-                value={formData.destination} 
-                onValueChange={(value) => setFormData({ ...formData, destination: value })}
-              >
-                <SelectTrigger className="pl-10">
-                  <SelectValue placeholder="목적지 선택" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">선택없음 (전체)</SelectItem>
-                  <SelectItem value="서울/인천">서울/인천</SelectItem>
-                  <SelectItem value="부산">부산</SelectItem>
-                  <SelectItem value="제주">제주</SelectItem>
-                  <SelectItem value="싱가포르">싱가포르</SelectItem>
-                  <SelectItem value="홍콩">홍콩</SelectItem>
-                  <SelectItem value="상하이">상하이</SelectItem>
-                  <SelectItem value="도쿄">도쿄</SelectItem>
-                  <SelectItem value="요코하마">요코하마</SelectItem>
-                  <SelectItem value="마이애미">마이애미</SelectItem>
-                  <SelectItem value="로스앤젤레스">로스앤젤레스</SelectItem>
-                  <SelectItem value="바르셀로나">바르셀로나</SelectItem>
-                  <SelectItem value="베니스">베니스</SelectItem>
-                  <SelectItem value="로마">로마</SelectItem>
-                  <SelectItem value="팔마 데 마요르카">팔마 데 마요르카</SelectItem>
-                  <SelectItem value="나폴리">나폴리</SelectItem>
-                  <SelectItem value="지중해">지중해</SelectItem>
-                  <SelectItem value="카리브해">카리브해</SelectItem>
-                  <SelectItem value="북유럽">북유럽</SelectItem>
-                  <SelectItem value="알래스카">알래스카</SelectItem>
-                  <SelectItem value="동남아시아">동남아시아</SelectItem>
-                  <SelectItem value="발리">발리</SelectItem>
-                  <SelectItem value="방콕">방콕</SelectItem>
-                  <SelectItem value="호치민">호치민</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-          
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">출발일</label>
-            <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-              <Input 
-                type="date" 
-                className="pl-10"
-                value={formData.departureDate}
-                onChange={(e) => setFormData({ ...formData, departureDate: e.target.value })}
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm"
+    >
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-sm font-medium text-gray-700">{item.label}</span>
+        <div
+          {...attributes}
+          {...listeners}
+          className="cursor-grab active:cursor-grabbing p-1 text-gray-400 hover:text-gray-600"
+        >
+          <GripVertical className="h-4 w-4" />
+        </div>
+      </div>
+      {renderFilterContent()}
+    </div>
+  );
+}
+
+export function SearchForm({ onSearch }: SearchFormProps) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState<FilterItem[]>([
+    { id: 'departure', label: '출발지', type: 'departure', value: 'all' },
+    { id: 'destination', label: '목적지', type: 'destination', value: 'all' },
+    { id: 'date', label: '출발일', type: 'date', value: '' },
+    { id: 'passengers', label: '승객', type: 'passengers', value: 2 },
+  ]);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  // Fetch destinations
+  const { data: destinations = [] } = useQuery<Destination[]>({
+    queryKey: ["/api/destinations"],
+  });
+
+  // Fetch cruise lines
+  const { data: cruiseLines = [] } = useQuery<CruiseLine[]>({
+    queryKey: ["/api/cruise-lines"],
+  });
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (over && active.id !== over.id) {
+      setFilters((items) => {
+        const oldIndex = items.findIndex((item) => item.id === active.id);
+        const newIndex = items.findIndex((item) => item.id === over.id);
+
+        return arrayMove(items, oldIndex, newIndex);
+      });
+    }
+  };
+
+  const updateFilter = (id: string, value: any) => {
+    setFilters(prev => prev.map(filter => 
+      filter.id === id ? { ...filter, value } : filter
+    ));
+  };
+
+  const handleSearch = () => {
+    const searchData: SearchFormData = {
+      query: searchQuery,
+      departurePort: filters.find(f => f.id === 'departure')?.value === 'all' ? '' : filters.find(f => f.id === 'departure')?.value || '',
+      destination: filters.find(f => f.id === 'destination')?.value === 'all' ? '' : filters.find(f => f.id === 'destination')?.value || '',
+      departureDate: filters.find(f => f.id === 'date')?.value || '',
+      passengers: filters.find(f => f.id === 'passengers')?.value || 2,
+    };
+    onSearch(searchData);
+  };
+
+  return (
+    <Card className="w-full max-w-6xl mx-auto bg-white/95 backdrop-blur-sm shadow-xl">
+      <CardContent className="p-8">
+        {/* Main Search Bar */}
+        <div className="mb-8">
+          <div className="flex gap-4">
+            <div className="flex-1">
+              <Input
+                type="text"
+                placeholder="어디로 크루즈 여행을 떠나고 싶으신가요?"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="h-12 text-lg"
               />
             </div>
+            <Button 
+              onClick={handleSearch}
+              className="h-12 px-8 bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              검색
+            </Button>
           </div>
+        </div>
+
+        {/* Draggable Filters */}
+        <div className="space-y-4">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">검색 필터 (드래그하여 순서 변경)</h3>
           
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">승객</label>
-            <div className="relative">
-              <Users className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-              <Select 
-                value={formData.passengers.toString()} 
-                onValueChange={(value) => setFormData({ ...formData, passengers: parseInt(value) })}
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext items={filters.map(f => f.id)} strategy={verticalListSortingStrategy}>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {filters.map((filter) => (
+                  <SortableFilter
+                    key={filter.id}
+                    item={filter}
+                    onUpdate={updateFilter}
+                    destinations={destinations}
+                    cruiseLines={cruiseLines}
+                  />
+                ))}
+              </div>
+            </SortableContext>
+          </DndContext>
+        </div>
+
+        {/* Quick Filters */}
+        <div className="mt-6 pt-6 border-t border-gray-200">
+          <h4 className="text-sm font-medium text-gray-700 mb-3">인기 검색</h4>
+          <div className="flex flex-wrap gap-2">
+            {[
+              "지중해 크루즈",
+              "아시아 크루즈", 
+              "카리브해 크루즈",
+              "북유럽 크루즈",
+              "알래스카 크루즈"
+            ].map((tag) => (
+              <Button
+                key={tag}
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearchQuery(tag);
+                  handleSearch();
+                }}
+                className="text-sm"
               >
-                <SelectTrigger className="pl-10">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="1">1명</SelectItem>
-                  <SelectItem value="2">2명</SelectItem>
-                  <SelectItem value="3">3명</SelectItem>
-                  <SelectItem value="4">4명+</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+                {tag}
+              </Button>
+            ))}
           </div>
         </div>
-        
-        <div className="mt-6 text-center">
-          <Button 
-            type="submit" 
-            className="ocean-bg ocean-bg-hover text-white font-semibold py-4 px-12 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg"
-            disabled={loading}
-          >
-            <Search className="mr-2 h-4 w-4" />
-            {loading ? "검색 중..." : "크루즈 검색하기"}
-          </Button>
-        </div>
-      </form>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

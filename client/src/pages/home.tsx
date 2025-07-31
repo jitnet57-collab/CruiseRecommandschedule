@@ -30,10 +30,18 @@ export default function Home() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  // Fetch cruises
-  const { data: cruises = [], isLoading: cruisesLoading } = useQuery<CruiseWithDetails[]>({
+  // Fetch cruises - 현재 날짜 이후의 크루즈만 필터링
+  const { data: allCruises = [], isLoading: cruisesLoading } = useQuery<CruiseWithDetails[]>({
     queryKey: ["/api/cruises"],
     enabled: true,
+  });
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
+  const cruises = allCruises.filter(cruise => {
+    const departureDate = new Date(cruise.departureDate);
+    return departureDate >= today;
   });
 
   // Fetch destinations

@@ -1,4 +1,5 @@
 export interface SearchFormData {
+  query?: string;
   departurePort: string;
   destination: string;
   departureDate: string;

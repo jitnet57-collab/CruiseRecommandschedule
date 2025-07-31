@@ -627,6 +627,14 @@ export class MemStorage implements IStorage {
   async getCruises(filters?: SearchFilters): Promise<CruiseWithDetails[]> {
     let results = Array.from(this.cruises.values());
 
+    // 현재 날짜 이후의 크루즈만 필터링
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    results = results.filter(cruise => {
+      const departureDate = new Date(cruise.departureDate);
+      return departureDate >= today;
+    });
+
     if (filters) {
       if (filters.destination) {
         results = results.filter(cruise => {
@@ -653,6 +661,14 @@ export class MemStorage implements IStorage {
 
       if (filters.departurePort) {
         results = results.filter(cruise => cruise.departurePort.includes(filters.departurePort!));
+      }
+
+      if (filters.departureDate) {
+        const filterDate = new Date(filters.departureDate);
+        results = results.filter(cruise => {
+          const cruiseDate = new Date(cruise.departureDate);
+          return cruiseDate >= filterDate;
+        });
       }
     }
 
@@ -683,7 +699,16 @@ export class MemStorage implements IStorage {
   }
 
   async getPopularCruises(): Promise<CruiseWithDetails[]> {
-    const popular = Array.from(this.cruises.values()).filter(cruise => cruise.isPopular);
+    // 현재 날짜 이후의 크루즈만 필터링
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    const popular = Array.from(this.cruises.values())
+      .filter(cruise => {
+        const departureDate = new Date(cruise.departureDate);
+        return cruise.isPopular && departureDate >= today;
+      });
+      
     return popular.map(cruise => ({
       ...cruise,
       cruiseLine: this.cruiseLines.get(cruise.cruiseLineId)!,
