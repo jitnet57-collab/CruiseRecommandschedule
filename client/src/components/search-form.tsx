@@ -251,6 +251,34 @@ export function SearchForm({ onSearch }: SearchFormProps) {
           </div>
         </div>
 
+        {/* Quick Popular Search Tags */}
+        <div className="mt-6 pt-6 border-t border-gray-200">
+          <h4 className="text-sm font-medium text-gray-700 mb-3">인기 검색</h4>
+          <div className="flex flex-wrap gap-2">
+            {[
+              "지중해",
+              "아시아", 
+              "카리브해",
+              "북유럽",
+              "알래스카"
+            ].map((tag) => (
+              <button
+                key={tag}
+                onClick={() => {
+                  setSearchQuery(tag);
+                  const updatedFilters = filters.map(f => 
+                    f.id === 'destination' ? { ...f, value: tag } : f
+                  );
+                  setFilters(updatedFilters);
+                }}
+                className="px-3 py-1 text-sm border border-gray-300 rounded-full hover:bg-gray-50 transition-colors"
+              >
+                {tag} 크루즈
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Draggable Filters */}
         <div className="space-y-4">
           <h3 className="text-lg font-semibold text-gray-800 mb-4">검색 필터 (드래그하여 순서 변경)</h3>
