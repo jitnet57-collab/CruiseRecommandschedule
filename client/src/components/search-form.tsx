@@ -276,32 +276,7 @@ export function SearchForm({ onSearch }: SearchFormProps) {
           </DndContext>
         </div>
 
-        {/* Quick Filters */}
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <h4 className="text-sm font-medium text-gray-700 mb-3">인기 검색</h4>
-          <div className="flex flex-wrap gap-2">
-            {[
-              "지중해 크루즈",
-              "아시아 크루즈", 
-              "카리브해 크루즈",
-              "북유럽 크루즈",
-              "알래스카 크루즈"
-            ].map((tag) => (
-              <Button
-                key={tag}
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setSearchQuery(tag);
-                  handleSearch();
-                }}
-                className="text-sm"
-              >
-                {tag}
-              </Button>
-            ))}
-          </div>
-        </div>
+
       </CardContent>
     </Card>
   );
