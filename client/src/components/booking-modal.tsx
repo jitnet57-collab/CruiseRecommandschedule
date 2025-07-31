@@ -45,7 +45,7 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
     resolver: zodResolver(bookingSchema),
     defaultValues: {
       passengers: 2,
-      cabinType: "스탠다드",
+      cabinType: "내부객실",
       departureDate: cruise?.departureDate ? new Date(cruise.departureDate).toISOString().split('T')[0] : "",
     },
   });
@@ -56,9 +56,28 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
     return `₩${parseInt(price).toLocaleString()}`;
   };
 
+  const getCabinPrice = (cabinType: string) => {
+    if (!cruise) return 0;
+    
+    switch (cabinType) {
+      case "내부객실":
+        return parseInt(cruise.interiorPrice || cruise.price);
+      case "오션뷰":
+        return parseInt(cruise.oceanViewPrice || cruise.price);
+      case "발코니":
+        return parseInt(cruise.balconyPrice || cruise.price);
+      case "스위트":
+        return parseInt(cruise.suitePrice || cruise.price);
+      default:
+        return parseInt(cruise.price);
+    }
+  };
+
   const calculateTotal = () => {
     if (!cruise || !passengers) return 0;
-    return parseInt(cruise.price) * passengers;
+    const selectedCabinType = watch("cabinType");
+    const cabinPrice = getCabinPrice(selectedCabinType);
+    return cabinPrice * passengers;
   };
 
   const onSubmit = async (data: BookingFormData) => {
@@ -218,10 +237,10 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
                     <SelectValue placeholder="선실 유형 선택" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="스탠다드">스탠다드 (내측)</SelectItem>
-                    <SelectItem value="오션뷰">오션뷰 (바다 전망)</SelectItem>
-                    <SelectItem value="발코니">발코니 (개인 발코니)</SelectItem>
-                    <SelectItem value="스위트">스위트 (특급 객실)</SelectItem>
+                    <SelectItem value="내부객실">내부객실 ({formatPrice(cruise.interiorPrice || cruise.price)})</SelectItem>
+                    <SelectItem value="오션뷰">오션뷰 ({formatPrice(cruise.oceanViewPrice || (parseInt(cruise.price) * 1.3).toString())})</SelectItem>
+                    <SelectItem value="발코니">발코니 ({formatPrice(cruise.balconyPrice || (parseInt(cruise.price) * 1.6).toString())})</SelectItem>
+                    <SelectItem value="스위트">스위트 ({formatPrice(cruise.suitePrice || (parseInt(cruise.price) * 2.2).toString())})</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.cabinType && (

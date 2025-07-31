@@ -42,6 +42,11 @@ export const cruises = pgTable("cruises", {
   inclusions: jsonb("inclusions").$type<string[]>().default(sql`'[]'::jsonb`),
   isPopular: boolean("is_popular").default(false),
   availableSpots: integer("available_spots").notNull(),
+  // 선실별 가격 정보
+  interiorPrice: decimal("interior_price", { precision: 10, scale: 2 }),
+  oceanViewPrice: decimal("ocean_view_price", { precision: 10, scale: 2 }),
+  balconyPrice: decimal("balcony_price", { precision: 10, scale: 2 }),
+  suitePrice: decimal("suite_price", { precision: 10, scale: 2 }),
 });
 
 // Session storage table for authentication
@@ -64,6 +69,8 @@ export const users = pgTable("users", {
   profileImageUrl: varchar("profile_image_url"),
   stripeCustomerId: varchar("stripe_customer_id"),
   stripeSubscriptionId: varchar("stripe_subscription_id"),
+  // 관리자 권한 분리
+  role: varchar("role").default("user"), // user, admin
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

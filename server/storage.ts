@@ -22,6 +22,7 @@ export interface IStorage {
   createBooking(booking: InsertBooking): Promise<Booking>;
   getBooking(id: string): Promise<Booking | undefined>;
   getUserBookings(userId: string): Promise<BookingWithCruise[]>;
+  getAllBookings(): Promise<BookingWithCruise[]>;
 
   // Users (for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
@@ -108,11 +109,15 @@ export class MemStorage implements IStorage {
         cabinType: "내부 객실",
         image: "",
         amenities: ["수영장 4개", "레스토랑 15개", "스카이다이빙 시뮬레이터", "범퍼카"],
-        departureDate: new Date("2024-06-15"),
+        departureDate: new Date("2025-02-28"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "엔터테인먼트", "무료 WiFi"],
         isPopular: true,
         availableSpots: 150,
+        interiorPrice: "562800",
+        oceanViewPrice: "731640",
+        balconyPrice: "900480",
+        suitePrice: "1238160",
       },
       {
         name: "네비게이터 오브 더 시즈",
@@ -129,11 +134,15 @@ export class MemStorage implements IStorage {
         cabinType: "내부 객실",
         image: "",
         amenities: ["수영장 3개", "레스토랑 12개", "암벽등반", "서핑 시뮬레이터"],
-        departureDate: new Date("2024-07-01"),
+        departureDate: new Date("2025-03-15"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "엔터테인먼트"],
         isPopular: false,
         availableSpots: 80,
+        interiorPrice: "346900",
+        oceanViewPrice: "450970",
+        balconyPrice: "555040",
+        suitePrice: "762380",
       },
       {
         name: "스펙트럼 오브 더 시즈",
@@ -150,11 +159,15 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "",
         amenities: ["수영장 3개", "레스토랑 18개", "VR 게임", "카지노"],
-        departureDate: new Date("2024-08-15"),
+        departureDate: new Date("2025-04-20"),
         departurePort: "홍콩",
         inclusions: ["모든 식사", "엔터테인먼트", "포트차지"],
         isPopular: true,
         availableSpots: 95,
+        interiorPrice: "397200",
+        oceanViewPrice: "516360",
+        balconyPrice: "635520",
+        suitePrice: "873840",
       },
       {
         name: "하모니 오브 더 시즈",
@@ -171,11 +184,15 @@ export class MemStorage implements IStorage {
         cabinType: "내부 객실",
         image: "",
         amenities: ["수영장 4개", "레스토랑 20개", "쇼핑몰", "아이스링크"],
-        departureDate: new Date("2024-06-15"),
+        departureDate: new Date("2025-05-10"),
         departurePort: "바르셀로나",
         inclusions: ["모든 식사", "엔터테인먼트", "키즈클럽"],
         isPopular: true,
         availableSpots: 150,
+        interiorPrice: "1890000",
+        oceanViewPrice: "2457000",
+        balconyPrice: "3024000",
+        suitePrice: "4158000",
       },
       // 겐팅드림 크루즈 (Dream Cruises)
       {
@@ -193,11 +210,15 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "",
         amenities: ["수영장 3개", "레스토랑 35개", "스파", "카지노", "할랄 식단"],
-        departureDate: new Date("2024-07-20"),
+        departureDate: new Date("2025-06-05"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "와이파이", "포트차지"],
         isPopular: true,
         availableSpots: 75,
+        interiorPrice: "707100",
+        oceanViewPrice: "919230",
+        balconyPrice: "1131360",
+        suitePrice: "1555620",
       },
       // 디즈니 어드벤처 크루즈
       {
@@ -215,11 +236,15 @@ export class MemStorage implements IStorage {
         cabinType: "스위트",
         image: "",
         amenities: ["디즈니 캐릭터 쇼", "키즈클럽", "수영장 2개", "레스토랑 8개"],
-        departureDate: new Date("2024-08-10"),
+        departureDate: new Date("2025-06-20"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "디즈니 엔터테인먼트", "키즈 액티비티"],
         isPopular: true,
         availableSpots: 45,
+        interiorPrice: "785500",
+        oceanViewPrice: "1021150",
+        balconyPrice: "1256800",
+        suitePrice: "1728100",
       },
       {
         name: "디즈니 어드벤처 크루즈 4박",
@@ -236,11 +261,15 @@ export class MemStorage implements IStorage {
         cabinType: "스위트",
         image: "",
         amenities: ["디즈니 캐릭터 쇼", "키즈클럽", "수영장 2개", "레스토랑 8개"],
-        departureDate: new Date("2024-09-05"),
+        departureDate: new Date("2025-07-15"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "디즈니 엔터테인먼트", "키즈 액티비티"],
         isPopular: true,
         availableSpots: 38,
+        interiorPrice: "1053500",
+        oceanViewPrice: "1369550",
+        balconyPrice: "1685600",
+        suitePrice: "2317700",
       },
       // 프린세스 크루즈
       {
@@ -258,11 +287,15 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "",
         amenities: ["수영장 4개", "레스토랑 15개", "스파", "골프 시뮬레이터"],
-        departureDate: new Date("2024-10-20"),
+        departureDate: new Date("2025-08-10"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "엔터테인먼트", "포트차지"],
         isPopular: true,
         availableSpots: 65,
+        interiorPrice: "1786200",
+        oceanViewPrice: "2322060",
+        balconyPrice: "2857920",
+        suitePrice: "3929640",
       },
       // 스타 크루즈
       {
@@ -270,21 +303,25 @@ export class MemStorage implements IStorage {
         cruiseLineId: cruiseLineIds[4],
         destinationId: destinationIds[1], // 아시아
         route: "홍콩 → 마카오 → 홍콩",
-        duration: 12,
-        capacity: 3660,
-        price: "1786200",
-        originalPrice: "2322000",
-        discount: 23,
-        rating: "4.7",
-        reviewCount: 892,
-        cabinType: "발코니 객실",
+        duration: 2,
+        capacity: 1870,
+        price: "234500",
+        originalPrice: "234500",
+        discount: 0,
+        rating: "4.2",
+        reviewCount: 456,
+        cabinType: "내부 객실",
         image: "",
-        amenities: ["수영장 4개", "레스토랑 15개", "스파", "골프 시뮬레이터"],
-        departureDate: new Date("2024-10-20"),
-        departurePort: "싱가포르",
-        inclusions: ["모든 식사", "엔터테인먼트", "포트차지"],
-        isPopular: true,
-        availableSpots: 65,
+        amenities: ["수영장 2개", "레스토랑 8개", "카지노", "쇼핑몰"],
+        departureDate: new Date("2025-09-15"),
+        departurePort: "홍콩",
+        inclusions: ["모든 식사", "엔터테인먼트"],
+        isPopular: false,
+        availableSpots: 85,
+        interiorPrice: "234500",
+        oceanViewPrice: "304850",
+        balconyPrice: "375200",
+        suitePrice: "515900",
       },
       {
         name: "MSC 시사이드",
@@ -301,11 +338,15 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "",
         amenities: ["수영장 3개", "레스토랑 15개", "스파", "카지노"],
-        departureDate: new Date("2024-07-20"),
+        departureDate: new Date("2025-10-05"),
         departurePort: "베니스",
         inclusions: ["모든 식사", "와이파이", "포트차지"],
         isPopular: false,
         availableSpots: 75,
+        interiorPrice: "2450000",
+        oceanViewPrice: "3185000",
+        balconyPrice: "3920000",
+        suitePrice: "5390000",
       },
       // 더 많은 로얄 캐리비안 크루즈
       {
@@ -696,6 +737,30 @@ export class MemStorage implements IStorage {
     
     // Join with cruise details
     return userBookings.map(booking => {
+      const cruise = this.cruises.get(booking.cruiseId);
+      let cruiseWithDetails: CruiseWithDetails | undefined = undefined;
+      
+      if (cruise) {
+        cruiseWithDetails = {
+          ...cruise,
+          cruiseLine: this.cruiseLines.get(cruise.cruiseLineId)!,
+          destination: this.destinations.get(cruise.destinationId)!,
+        };
+      }
+      
+      return {
+        ...booking,
+        cruise: cruiseWithDetails,
+      };
+    });
+  }
+
+  // 관리자용 모든 예약 조회
+  async getAllBookings(): Promise<BookingWithCruise[]> {
+    const allBookings = Array.from(this.bookings.values())
+      .sort((a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime());
+    
+    return allBookings.map(booking => {
       const cruise = this.cruises.get(booking.cruiseId);
       let cruiseWithDetails: CruiseWithDetails | undefined = undefined;
       

@@ -10,7 +10,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
 }
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
+  apiVersion: "2025-07-30.basil",
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -179,6 +179,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Successfully subscribed to newsletter" });
     } catch (error) {
       res.status(500).json({ message: "Failed to subscribe to newsletter" });
+    }
+  });
+
+  // 관리자용 모든 예약 조회
+  app.get("/api/admin/bookings", async (req, res) => {
+    try {
+      const bookings = await storage.getAllBookings();
+      res.json(bookings);
+    } catch (error) {
+      console.error("Error fetching all bookings:", error);
+      res.status(500).json({ message: "Failed to fetch all bookings" });
     }
   });
 
