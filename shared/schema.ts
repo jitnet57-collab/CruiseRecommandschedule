@@ -119,7 +119,18 @@ export const destinationsRelations = relations(destinations, ({ many }) => ({
 export const insertCruiseLineSchema = createInsertSchema(cruiseLines);
 export const insertDestinationSchema = createInsertSchema(destinations);
 export const insertCruiseSchema = createInsertSchema(cruises);
-export const insertBookingSchema = createInsertSchema(bookings);
+export const insertBookingSchema = createInsertSchema(bookings).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  bookingDate: z.string().optional(),
+  bookingTime: z.string().optional(),
+  cruiseName: z.string().optional(),
+  cabinType: z.string().optional(),
+  duration: z.number().optional(),
+  departureDate: z.string().optional(),
+  returnDate: z.string().optional(),
+});
 
 export type InsertCruiseLine = z.infer<typeof insertCruiseLineSchema>;
 export type InsertDestination = z.infer<typeof insertDestinationSchema>;

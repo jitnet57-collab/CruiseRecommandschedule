@@ -75,9 +75,9 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
         cruiseId: cruise.id,
         customerName: data.customerName,
         customerEmail: data.customerEmail,
-        customerPhone: data.customerPhone,
+        customerPhone: data.customerPhone || "",
         passengers: data.passengers,
-        specialRequests: data.specialRequests,
+        specialRequests: data.specialRequests || "",
         totalPrice: calculateTotal().toString(),
         // 새로운 상세 정보
         bookingDate: now.toISOString(),

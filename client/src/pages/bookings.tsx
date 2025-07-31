@@ -154,17 +154,25 @@ export default function Bookings() {
                       </h4>
                       <div className="space-y-2 text-sm">
                         <div>
-                          <span className="text-gray-600">예약자:</span>
-                          <p className="font-medium">{booking.customerName}</p>
+                          <span className="text-gray-600">예약자명:</span>
+                          <p className="font-medium text-gray-900">{booking.customerName}</p>
                         </div>
                         <div>
                           <span className="text-gray-600">이메일:</span>
-                          <p className="font-medium">{booking.customerEmail}</p>
+                          <p className="font-medium text-blue-600">{booking.customerEmail}</p>
                         </div>
                         {booking.customerPhone && (
                           <div>
-                            <span className="text-gray-600">전화번호:</span>
+                            <span className="text-gray-600">연락처:</span>
                             <p className="font-medium">{booking.customerPhone}</p>
+                          </div>
+                        )}
+                        {booking.specialRequests && (
+                          <div>
+                            <span className="text-gray-600">특별 요청:</span>
+                            <p className="font-medium text-sm bg-yellow-50 p-2 rounded border-l-3 border-yellow-400">
+                              {booking.specialRequests}
+                            </p>
                           </div>
                         )}
                       </div>

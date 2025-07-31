@@ -416,6 +416,11 @@ export class MemStorage implements IStorage {
     const cruise = this.cruises.get(insertBooking.cruiseId);
     const now = new Date();
     
+    // Parse dates if they are strings
+    const bookingDate = insertBooking.bookingDate ? new Date(insertBooking.bookingDate) : now;
+    const departureDate = insertBooking.departureDate ? new Date(insertBooking.departureDate) : (cruise?.departureDate || null);
+    const returnDate = insertBooking.returnDate ? new Date(insertBooking.returnDate) : null;
+    
     const booking: Booking = { 
       id,
       cruiseId: insertBooking.cruiseId,
@@ -430,13 +435,13 @@ export class MemStorage implements IStorage {
       paymentStatus: insertBooking.paymentStatus || "pending",
       status: insertBooking.status || "pending",
       // 새로운 상세 정보 추가
-      bookingDate: insertBooking.bookingDate || now,
+      bookingDate: bookingDate,
       bookingTime: insertBooking.bookingTime || now.toTimeString().slice(0, 5),
       cruiseName: insertBooking.cruiseName || cruise?.name || null,
       cabinType: insertBooking.cabinType || "스탠다드",
       duration: insertBooking.duration || cruise?.duration || null,
-      departureDate: insertBooking.departureDate || cruise?.departureDate || null,
-      returnDate: insertBooking.returnDate || null,
+      departureDate: departureDate,
+      returnDate: returnDate,
       createdAt: now
     };
     this.bookings.set(id, booking);
