@@ -50,10 +50,73 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
     <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
       <div className="md:flex">
         <div className="md:w-1/3">
-          <div className="w-full h-48 md:h-full bg-gradient-to-br from-ocean-200 to-ocean-400 flex items-center justify-center">
-            <div className="text-white text-center">
-              <div className="text-4xl mb-2">🚢</div>
-              <p className="text-sm opacity-90">{cruise.name}</p>
+          <div className="w-full h-48 md:h-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center relative overflow-hidden">
+            {/* 크루즈선 실사 이미지 SVG */}
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 300 200"
+              className="absolute inset-0"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              {/* 바다 배경 */}
+              <defs>
+                <linearGradient id="seaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#3B82F6"/>
+                  <stop offset="50%" stopColor="#1E40AF"/>
+                  <stop offset="100%" stopColor="#1E3A8A"/>
+                </linearGradient>
+                <pattern id="waves" x="0" y="0" width="40" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M0,5 Q10,0 20,5 T40,5" stroke="rgba(255,255,255,0.2)" strokeWidth="1" fill="none"/>
+                </pattern>
+              </defs>
+              
+              {/* 바다 */}
+              <rect width="100%" height="100%" fill="url(#seaGradient)"/>
+              <rect width="100%" height="100%" fill="url(#waves)" opacity="0.3"/>
+              
+              {/* 크루즈선 본체 */}
+              <g transform="translate(50,80)">
+                {/* 선체 */}
+                <ellipse cx="100" cy="40" rx="120" ry="25" fill="#FFFFFF"/>
+                <rect x="20" y="15" width="160" height="25" rx="12" fill="#F8FAFC"/>
+                
+                {/* 상부 구조물 */}
+                <rect x="40" y="-5" width="120" height="20" rx="8" fill="#E2E8F0"/>
+                <rect x="60" y="-20" width="80" height="15" rx="6" fill="#CBD5E1"/>
+                <rect x="80" y="-30" width="40" height="10" rx="4" fill="#94A3B8"/>
+                
+                {/* 객실 창문들 */}
+                {[...Array(12)].map((_, i) => (
+                  <rect key={i} x={30 + i * 12} y="20" width="8" height="6" rx="1" fill="#3B82F6" opacity="0.8"/>
+                ))}
+                {[...Array(8)].map((_, i) => (
+                  <rect key={i} x={50 + i * 12} y="5" width="6" height="4" rx="1" fill="#1E40AF" opacity="0.6"/>
+                ))}
+                
+                {/* 굴뚝 */}
+                <rect x="90" y="-40" width="8" height="15" rx="2" fill="#EF4444"/>
+                <rect x="110" y="-40" width="8" height="15" rx="2" fill="#EF4444"/>
+                
+                {/* 연기 */}
+                <circle cx="94" cy="-45" r="3" fill="#F3F4F6" opacity="0.7"/>
+                <circle cx="96" cy="-50" r="2" fill="#F3F4F6" opacity="0.5"/>
+                <circle cx="114" cy="-45" r="3" fill="#F3F4F6" opacity="0.7"/>
+                <circle cx="116" cy="-50" r="2" fill="#F3F4F6" opacity="0.5"/>
+              </g>
+              
+              {/* 물보라 효과 */}
+              <g opacity="0.4">
+                <circle cx="50" cy="130" r="2" fill="#FFFFFF"/>
+                <circle cx="55" cy="135" r="1.5" fill="#FFFFFF"/>
+                <circle cx="250" cy="130" r="2" fill="#FFFFFF"/>
+                <circle cx="245" cy="135" r="1.5" fill="#FFFFFF"/>
+              </g>
+            </svg>
+            
+            {/* 오버레이 텍스트 */}
+            <div className="absolute bottom-4 left-4 text-white z-10">
+              <p className="text-xs font-medium opacity-90">{cruise.cruiseLine.name}</p>
             </div>
           </div>
         </div>
@@ -65,7 +128,7 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
               <p className="text-gray-600 text-sm mb-1">{cruise.route}</p>
               <div className="flex items-center space-x-2">
                 <Badge variant="outline" className="text-xs">
-                  {cruise.platform || "크루즈마켓"}
+                  판매사: {cruise.platform || "크루즈마켓"}
                 </Badge>
                 {cruise.bookingUrl && (
                   <ExternalLink className="h-3 w-3 text-gray-400" />
