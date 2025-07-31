@@ -15,7 +15,7 @@ export default function CruiseDetail() {
   const [showBookingModal, setShowBookingModal] = useState(false);
 
   const { data: cruise, isLoading, error } = useQuery<CruiseWithDetails>({
-    queryKey: ["/api/cruises", cruiseId],
+    queryKey: [`/api/cruises/${cruiseId}`],
     enabled: !!cruiseId,
   });
 
@@ -107,9 +107,9 @@ export default function CruiseDetail() {
                     <h1 className="text-3xl font-bold text-gray-900 mb-2">{cruise.name}</h1>
                     <p className="ocean-text font-medium text-lg">{cruise.cruiseLine.name}</p>
                     <div className="flex items-center mt-2">
-                      {renderStars(cruise.rating)}
+                      {cruise.rating && renderStars(cruise.rating)}
                       <span className="ml-2 text-gray-600">
-                        {cruise.rating} ({(cruise.reviewCount || 0).toLocaleString()} 리뷰)
+                        {cruise.rating || "평점 없음"} {cruise.rating && `(${(cruise.reviewCount || 0).toLocaleString()} 리뷰)`}
                       </span>
                     </div>
                   </div>
