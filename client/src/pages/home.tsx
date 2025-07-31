@@ -116,17 +116,44 @@ export default function Home() {
         // 특정 지역/도시에 대한 정확한 매칭만 허용
         let destinationMatches = false;
         
-        // 지역별 정확한 매칭 - 해당 지역만 포함
+        // 지역별 정확한 매칭 - 해당 지역만 포함하고 다른 지역 제외
         if (searchTerm === '지중해') {
-          destinationMatches = cruise.destination.region.includes('지중해') || cruise.route.includes('지중해');
+          destinationMatches = (cruise.destination.region.includes('지중해') || cruise.route.includes('지중해')) &&
+                               // 아시아 지역 완전 제외
+                               !cruise.destination.region.includes('아시아') && !cruise.route.includes('아시아') &&
+                               !cruise.destination.region.includes('동남아') && !cruise.route.includes('동남아') &&
+                               !cruise.destination.name.includes('싱가포르') && !cruise.route.includes('싱가포르') &&
+                               !cruise.destination.name.includes('홍콩') && !cruise.route.includes('홍콩');
         } else if (searchTerm === '카리브해' || searchTerm === '카리브') {
-          destinationMatches = cruise.destination.region.includes('카리브') || cruise.route.includes('카리브');
+          destinationMatches = (cruise.destination.region.includes('카리브') || cruise.route.includes('카리브')) &&
+                               !cruise.destination.region.includes('지중해') && !cruise.route.includes('지중해') &&
+                               !cruise.destination.region.includes('아시아') && !cruise.route.includes('아시아');
         } else if (searchTerm === '북유럽') {
-          destinationMatches = cruise.destination.region.includes('북유럽') || cruise.route.includes('북유럽');
+          destinationMatches = (cruise.destination.region.includes('북유럽') || cruise.route.includes('북유럽')) &&
+                               !cruise.destination.region.includes('지중해') && !cruise.route.includes('지중해') &&
+                               !cruise.destination.region.includes('아시아') && !cruise.route.includes('아시아');
         } else if (searchTerm === '알래스카') {
-          destinationMatches = cruise.destination.region.includes('알래스카') || cruise.route.includes('알래스카');
+          destinationMatches = (cruise.destination.region.includes('알래스카') || cruise.route.includes('알래스카')) &&
+                               !cruise.destination.region.includes('지중해') && !cruise.route.includes('지중해') &&
+                               !cruise.destination.region.includes('아시아') && !cruise.route.includes('아시아');
         } else if (searchTerm === '동남아시아' || searchTerm === '동남아') {
           destinationMatches = cruise.destination.region.includes('동남아') || cruise.route.includes('동남아');
+        } else if (searchTerm === '아시아') {
+          destinationMatches = (cruise.destination.region.includes('아시아') || cruise.route.includes('아시아') || 
+                               cruise.destination.region.includes('동남아') || cruise.route.includes('동남아') ||
+                               cruise.destination.name.includes('싱가포르') || cruise.route.includes('싱가포르') ||
+                               cruise.destination.name.includes('홍콩') || cruise.route.includes('홍콩') ||
+                               cruise.destination.name.includes('일본') || cruise.route.includes('일본')) &&
+                               // 다른 지역 완전 제외
+                               !cruise.destination.region.includes('지중해') && !cruise.route.includes('지중해') &&
+                               !cruise.destination.region.includes('북유럽') && !cruise.route.includes('북유럽') &&
+                               !cruise.destination.region.includes('카리브') && !cruise.route.includes('카리브') &&
+                               !cruise.destination.region.includes('알래스카') && !cruise.route.includes('알래스카') &&
+                               // 유럽 도시들 제외
+                               !cruise.destination.name.includes('베니스') && !cruise.route.includes('베니스') &&
+                               !cruise.destination.name.includes('바르셀로나') && !cruise.route.includes('바르셀로나') &&
+                               !cruise.destination.name.includes('로마') && !cruise.route.includes('로마') &&
+                               !cruise.destination.name.includes('그리스') && !cruise.route.includes('그리스');
         } else if (searchTerm === '노르웨이') {
           destinationMatches = cruise.destination.region.includes('노르웨이') || cruise.route.includes('노르웨이');
         } 
