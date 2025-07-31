@@ -1,15 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import Stripe from "stripe";
 import { storage } from "./storage";
 import { insertBookingSchema } from "@shared/schema";
-
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
-}
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
-});
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -81,33 +73,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(cruise);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch cruise details" });
-    }
-  });
-
-  // Create payment intent for cruise booking
-  app.post("/api/create-payment-intent", async (req, res) => {
-    try {
-      const { amount, cruiseId, customerEmail } = req.body;
-      
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount * 100), // Convert to cents
-        currency: "krw", // Korean Won
-        automatic_payment_methods: {
-          enabled: true,
-        },
-        metadata: {
-          cruiseId: cruiseId,
-          customerEmail: customerEmail,
-        },
-      });
-
-      res.json({ 
-        clientSecret: paymentIntent.client_secret 
-      });
-    } catch (error: any) {
-      res.status(500).json({ 
-        message: "Error creating payment intent: " + error.message 
-      });
     }
   });
 

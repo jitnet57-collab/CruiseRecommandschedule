@@ -104,13 +104,6 @@ export default function Home() {
         if (!destinationMatches) return false;
       }
 
-      if (searchData?.departureDate && searchData.departureDate !== "") {
-        // Only show cruises departing on or after the selected date
-        const selectedDate = new Date(searchData.departureDate);
-        const cruiseDate = new Date(cruise.departureDate);
-        if (cruiseDate < selectedDate) return false;
-      }
-
       // Apply filters
       if (filters.priceRange.length > 0) {
         const price = parseFloat(cruise.price);
