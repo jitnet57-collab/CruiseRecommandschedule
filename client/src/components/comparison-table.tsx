@@ -31,7 +31,7 @@ export function ComparisonTable({ cruises, onBook }: ComparisonTableProps) {
   };
 
   const getDiscountLabel = (cruise: CruiseWithDetails) => {
-    if (cruise.discount > 0) {
+    if (cruise.discount && cruise.discount > 0) {
       return <div className="text-sm text-green-600">{cruise.discount}% 할인</div>;
     }
     if (cruise.isPopular) {
@@ -110,7 +110,7 @@ export function ComparisonTable({ cruises, onBook }: ComparisonTableProps) {
                   <td key={cruise.id} className="py-4 px-6 text-center">
                     {renderStars(cruise.rating)}
                     <span className="text-sm text-gray-600">
-                      {cruise.rating} ({cruise.reviewCount.toLocaleString()} 리뷰)
+                      {cruise.rating} ({(cruise.reviewCount || 0).toLocaleString()} 리뷰)
                     </span>
                   </td>
                 ))}
@@ -119,7 +119,7 @@ export function ComparisonTable({ cruises, onBook }: ComparisonTableProps) {
                 <td className="py-4 px-6 font-medium text-gray-900">주요 시설</td>
                 {cruises.map((cruise) => (
                   <td key={cruise.id} className="py-4 px-6 text-center text-sm">
-                    {cruise.amenities.map((amenity, index) => (
+                    {(cruise.amenities || []).map((amenity, index) => (
                       <div key={index}>{amenity}</div>
                     ))}
                   </td>

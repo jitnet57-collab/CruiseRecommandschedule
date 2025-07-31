@@ -1,15 +1,18 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useRoute } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BookingModal } from "@/components/booking-modal";
 import { ArrowLeft, Calendar, Users, Bed, Star, MapPin, Clock } from "lucide-react";
 import type { CruiseWithDetails } from "@shared/schema";
 
 export default function CruiseDetail() {
   const [match, params] = useRoute("/cruise/:id");
   const cruiseId = params?.id;
+  const [showBookingModal, setShowBookingModal] = useState(false);
 
   const { data: cruise, isLoading, error } = useQuery<CruiseWithDetails>({
     queryKey: ["/api/cruises", cruiseId],
@@ -106,7 +109,7 @@ export default function CruiseDetail() {
                     <div className="flex items-center mt-2">
                       {renderStars(cruise.rating)}
                       <span className="ml-2 text-gray-600">
-                        {cruise.rating} ({cruise.reviewCount.toLocaleString()} 리뷰)
+                        {cruise.rating} ({(cruise.reviewCount || 0).toLocaleString()} 리뷰)
                       </span>
                     </div>
                   </div>
@@ -152,7 +155,7 @@ export default function CruiseDetail() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {cruise.amenities.map((amenity, index) => (
+                  {(cruise.amenities || []).map((amenity, index) => (
                     <div key={index} className="flex items-center p-3 bg-gray-50 rounded-lg">
                       <div className="w-2 h-2 bg-ocean-500 rounded-full mr-3"></div>
                       <span>{amenity}</span>
@@ -169,7 +172,7 @@ export default function CruiseDetail() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
-                  {cruise.inclusions.map((inclusion, index) => (
+                  {(cruise.inclusions || []).map((inclusion, index) => (
                     <div key={index} className="flex items-center">
                       <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
                       <span>{inclusion}</span>
@@ -189,7 +192,7 @@ export default function CruiseDetail() {
                     {formatPrice(cruise.price)}
                   </div>
                   <p className="text-gray-500">1인 기준</p>
-                  {cruise.discount > 0 && (
+                  {cruise.discount && cruise.discount > 0 && (
                     <div className="mt-2">
                       <span className="text-sm text-gray-500 line-through">
                         {formatPrice(cruise.originalPrice || cruise.price)}
@@ -220,7 +223,10 @@ export default function CruiseDetail() {
                   </div>
                 </div>
 
-                <Button className="w-full ocean-bg ocean-bg-hover text-white font-semibold py-3">
+                <Button 
+                  className="w-full ocean-bg ocean-bg-hover text-white font-semibold py-3"
+                  onClick={() => setShowBookingModal(true)}
+                >
                   지금 예약하기
                 </Button>
 
@@ -231,6 +237,13 @@ export default function CruiseDetail() {
             </Card>
           </div>
         </div>
+
+        {/* Booking Modal */}
+        <BookingModal 
+          cruise={cruise}
+          isOpen={showBookingModal}
+          onClose={() => setShowBookingModal(false)}
+        />
       </div>
     </div>
   );

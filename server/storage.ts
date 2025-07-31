@@ -48,7 +48,12 @@ export class MemStorage implements IStorage {
 
     cruiseLineData.forEach(line => {
       const id = randomUUID();
-      this.cruiseLines.set(id, { id, ...line });
+      this.cruiseLines.set(id, { 
+        id, 
+        name: line.name,
+        logo: line.logo || null,
+        description: line.description || null
+      });
     });
 
     // Seed destinations
@@ -61,7 +66,15 @@ export class MemStorage implements IStorage {
 
     destinationData.forEach(dest => {
       const id = randomUUID();
-      this.destinations.set(id, { id, ...dest });
+      this.destinations.set(id, { 
+        id, 
+        name: dest.name,
+        region: dest.region,
+        description: dest.description || null,
+        image: dest.image || null,
+        cruiseCount: dest.cruiseCount || null,
+        startPrice: dest.startPrice || null
+      });
     });
 
     // Seed cruises
@@ -136,7 +149,28 @@ export class MemStorage implements IStorage {
 
     cruiseData.forEach(cruise => {
       const id = randomUUID();
-      this.cruises.set(id, { id, ...cruise });
+      this.cruises.set(id, { 
+        id, 
+        name: cruise.name,
+        cruiseLineId: cruise.cruiseLineId,
+        destinationId: cruise.destinationId,
+        route: cruise.route,
+        duration: cruise.duration,
+        capacity: cruise.capacity,
+        price: cruise.price,
+        originalPrice: cruise.originalPrice || null,
+        discount: cruise.discount || null,
+        rating: cruise.rating,
+        reviewCount: cruise.reviewCount || null,
+        cabinType: cruise.cabinType,
+        image: cruise.image || null,
+        amenities: cruise.amenities || [],
+        departureDate: cruise.departureDate,
+        departurePort: cruise.departurePort,
+        inclusions: cruise.inclusions || [],
+        isPopular: cruise.isPopular || false,
+        availableSpots: cruise.availableSpots
+      });
     });
   }
 
@@ -150,7 +184,12 @@ export class MemStorage implements IStorage {
 
   async createCruiseLine(insertCruiseLine: InsertCruiseLine): Promise<CruiseLine> {
     const id = randomUUID();
-    const cruiseLine: CruiseLine = { ...insertCruiseLine, id };
+    const cruiseLine: CruiseLine = { 
+      id, 
+      name: insertCruiseLine.name,
+      logo: insertCruiseLine.logo || null,
+      description: insertCruiseLine.description || null
+    };
     this.cruiseLines.set(id, cruiseLine);
     return cruiseLine;
   }
@@ -239,7 +278,18 @@ export class MemStorage implements IStorage {
 
   async createBooking(insertBooking: InsertBooking): Promise<Booking> {
     const id = randomUUID();
-    const booking: Booking = { ...insertBooking, id, createdAt: new Date() };
+    const booking: Booking = { 
+      id,
+      cruiseId: insertBooking.cruiseId,
+      customerName: insertBooking.customerName,
+      customerEmail: insertBooking.customerEmail,
+      customerPhone: insertBooking.customerPhone || null,
+      passengers: insertBooking.passengers,
+      specialRequests: insertBooking.specialRequests || null,
+      totalPrice: insertBooking.totalPrice,
+      status: insertBooking.status || "pending",
+      createdAt: new Date()
+    };
     this.bookings.set(id, booking);
     return booking;
   }

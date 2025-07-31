@@ -8,9 +8,10 @@ import type { CruiseWithDetails } from "@shared/schema";
 interface CruiseCardProps {
   cruise: CruiseWithDetails;
   onViewDetails: (id: string) => void;
+  onAddToCompare?: (id: string) => void;
 }
 
-export function CruiseCard({ cruise, onViewDetails }: CruiseCardProps) {
+export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
   const formatPrice = (price: string) => {
@@ -18,7 +19,7 @@ export function CruiseCard({ cruise, onViewDetails }: CruiseCardProps) {
   };
 
   const getDiscountBadge = () => {
-    if (cruise.discount > 0) {
+    if (cruise.discount && cruise.discount > 0) {
       return <Badge className="bg-green-100 text-green-800">{cruise.discount}% 할인</Badge>;
     }
     if (cruise.isPopular) {
@@ -68,7 +69,7 @@ export function CruiseCard({ cruise, onViewDetails }: CruiseCardProps) {
                 {renderStars(cruise.rating)}
                 <span className="text-sm text-gray-600 ml-1">{cruise.rating}</span>
               </div>
-              <p className="text-xs text-gray-500">{cruise.reviewCount.toLocaleString()} 리뷰</p>
+              <p className="text-xs text-gray-500">{(cruise.reviewCount || 0).toLocaleString()} 리뷰</p>
             </div>
           </div>
           
@@ -114,6 +115,14 @@ export function CruiseCard({ cruise, onViewDetails }: CruiseCardProps) {
               >
                 <Heart className={isWishlisted ? "fill-current" : ""} size={20} />
               </Button>
+              {onAddToCompare && (
+                <Button 
+                  variant="outline"
+                  onClick={() => onAddToCompare(cruise.id)}
+                >
+                  비교하기
+                </Button>
+              )}
               <Button 
                 className="ocean-bg ocean-bg-hover text-white"
                 onClick={() => onViewDetails(cruise.id)}

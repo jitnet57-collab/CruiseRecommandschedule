@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { SearchForm } from "@/components/search-form";
 import { FilterSidebar } from "@/components/filter-sidebar";
 import { CruiseCard } from "@/components/cruise-card";
 import { ComparisonTable } from "@/components/comparison-table";
+import { BookingModal } from "@/components/booking-modal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
@@ -24,11 +26,13 @@ export default function Home() {
   const [sortBy, setSortBy] = useState("recommended");
   const [comparisonCruises, setComparisonCruises] = useState<CruiseWithDetails[]>([]);
   const [showComparison, setShowComparison] = useState(false);
+  const [bookingCruise, setBookingCruise] = useState<CruiseWithDetails | null>(null);
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
 
   // Fetch cruises
   const { data: cruises = [], isLoading: cruisesLoading } = useQuery<CruiseWithDetails[]>({
-    queryKey: ["/api/cruises", searchData, filters],
+    queryKey: ["/api/cruises"],
     enabled: true,
   });
 
@@ -47,6 +51,11 @@ export default function Home() {
   };
 
   const handleViewDetails = (cruiseId: string) => {
+    // Navigate to cruise detail page
+    setLocation(`/cruise/${cruiseId}`);
+  };
+
+  const handleAddToCompare = (cruiseId: string) => {
     const cruise = cruises.find(c => c.id === cruiseId);
     if (cruise) {
       if (comparisonCruises.find(c => c.id === cruiseId)) {
@@ -72,18 +81,9 @@ export default function Home() {
   };
 
   const handleBooking = async (cruiseId: string) => {
-    try {
-      // In a real app, this would open a booking modal or navigate to booking page
-      toast({
-        title: "예약 기능",
-        description: "실제 예약 기능은 구현 예정입니다.",
-      });
-    } catch (error) {
-      toast({
-        title: "예약 오류",
-        description: "예약 중 오류가 발생했습니다.",
-        variant: "destructive",
-      });
+    const cruise = cruises.find(c => c.id === cruiseId) || comparisonCruises.find(c => c.id === cruiseId);
+    if (cruise) {
+      setBookingCruise(cruise);
     }
   };
 
@@ -120,7 +120,7 @@ export default function Home() {
         case "price_desc":
           return parseFloat(b.price) - parseFloat(a.price);
         case "rating":
-          return parseFloat(b.rating) - parseFloat(a.rating);
+          return parseFloat(b.rating || "0") - parseFloat(a.rating || "0");
         default:
           return b.isPopular ? 1 : -1;
       }
@@ -221,6 +221,7 @@ export default function Home() {
                     key={cruise.id}
                     cruise={cruise}
                     onViewDetails={handleViewDetails}
+                    onAddToCompare={handleAddToCompare}
                   />
                 ))
               ) : (
@@ -269,7 +270,19 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {destinations.map((destination) => (
-              <Card key={destination.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+              <Card 
+                key={destination.id} 
+                className="overflow-hidden hover:shadow-xl transition-shadow duration-300 group cursor-pointer"
+                onClick={() => {
+                  setSearchData({
+                    departurePort: "",
+                    destination: destination.name,
+                    departureDate: "",
+                    passengers: 2,
+                  });
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
                 <div className="w-full h-48 bg-gradient-to-br from-ocean-200 to-ocean-400 flex items-center justify-center">
                   <div className="text-white text-center">
                     <div className="text-4xl mb-2">🌊</div>
@@ -291,6 +304,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Booking Modal */}
+      <BookingModal 
+        cruise={bookingCruise}
+        isOpen={!!bookingCruise}
+        onClose={() => setBookingCruise(null)}
+      />
     </div>
   );
 }
