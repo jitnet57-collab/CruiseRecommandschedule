@@ -400,7 +400,7 @@ export default function Home() {
                     );
                     
                     const getRegionalEmoji = (destName: string) => {
-                      const cruiseImages = {
+                      const cruiseImages: { [key: string]: string } = {
                         '지중해': '🏛️',
                         '카리브해': '🏝️', 
                         '북유럽': '🏰',
@@ -414,7 +414,7 @@ export default function Home() {
                     };
 
                     const getDurationInfo = (destName: string) => {
-                      const durationMap = {
+                      const durationMap: { [key: string]: string } = {
                         '지중해': '7-14일',
                         '카리브해': '7-10일', 
                         '북유럽': '10-14일',
