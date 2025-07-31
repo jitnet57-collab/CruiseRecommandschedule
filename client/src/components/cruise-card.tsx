@@ -150,7 +150,7 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
               <p className="text-gray-600 text-sm mb-1">{cruise.route}</p>
               <div className="flex items-center space-x-2">
                 <Badge variant="outline" className="text-xs">
-                  크루즈 판매 회사: {cruise.platform || "크루즈마켓"}
+                  판매사 : {cruise.platform || "크루즈마켓"}
                 </Badge>
                 {cruise.bookingUrl && (
                   <ExternalLink className="h-3 w-3 text-gray-400" />
