@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Ship, Menu, Heart, User, LogOut, Settings, LogIn, UserCog } from "lucide-react";
+import { Ship, Menu, Heart, User, LogOut, Settings, LogIn, UserCog, Shield } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 export function Header() {
@@ -61,14 +61,25 @@ export function Header() {
               <Heart className="h-5 w-5" />
             </Button>
             
-            {/* Login Button */}
+            {/* 관리자 로그인 버튼 - 항상 표시 */}
+            <Button 
+              variant="ghost" 
+              size="icon"
+              onClick={() => window.location.href = '/admin-login'}
+              className="text-gray-700 hover:text-red-600"
+              title="관리자 로그인"
+            >
+              <Shield className="h-5 w-5" />
+            </Button>
+
+            {/* 회원 로그인 버튼 */}
             {!isAuthenticated && !isLoading && (
               <Button 
                 variant="ghost" 
                 size="icon"
                 onClick={() => window.location.href = '/api/login'}
                 className="text-gray-700 hover:text-ocean-600"
-                title="로그인"
+                title="회원 로그인"
               >
                 <LogIn className="h-5 w-5" />
               </Button>
@@ -139,6 +150,85 @@ export function Header() {
                     </Link>
                   ))}
                 </nav>
+                
+                <div className="px-4 py-6 space-y-2 border-t mt-6">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="w-full justify-start text-gray-700 hover:text-ocean-600"
+                  >
+                    <Heart className="mr-3 h-4 w-4" />
+                    찜한 상품
+                  </Button>
+                  
+                  {/* 관리자 로그인 - 모바일 */}
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="w-full justify-start text-gray-700 hover:text-red-600"
+                    onClick={() => {
+                      window.location.href = '/admin-login';
+                      setIsOpen(false);
+                    }}
+                  >
+                    <Shield className="mr-3 h-4 w-4" />
+                    관리자 로그인
+                  </Button>
+                  
+                  {!isAuthenticated ? (
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="w-full justify-start text-gray-700 hover:text-ocean-600"
+                      onClick={() => {
+                        window.location.href = '/api/login';
+                        setIsOpen(false);
+                      }}
+                    >
+                      <LogIn className="mr-3 h-4 w-4" />
+                      회원 로그인
+                    </Button>
+                  ) : (
+                    <div className="space-y-2">
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="w-full justify-start text-gray-700 hover:text-ocean-600"
+                        onClick={() => {
+                          window.location.href = '/profile';
+                          setIsOpen(false);
+                        }}
+                      >
+                        <Settings className="mr-3 h-4 w-4" />
+                        회원 설정
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="w-full justify-start text-gray-700 hover:text-ocean-600"
+                        onClick={() => {
+                          window.location.href = '/bookings';
+                          setIsOpen(false);
+                        }}
+                      >
+                        <User className="mr-3 h-4 w-4" />
+                        예약 내역
+                      </Button>
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className="w-full justify-start text-red-600 hover:text-red-700"
+                        onClick={() => {
+                          window.location.href = '/api/logout';
+                          setIsOpen(false);
+                        }}
+                      >
+                        <LogOut className="mr-3 h-4 w-4" />
+                        로그아웃
+                      </Button>
+                    </div>
+                  )}
+                </div>
               </SheetContent>
             </Sheet>
           </div>
