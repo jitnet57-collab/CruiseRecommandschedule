@@ -584,7 +584,13 @@ export class MemStorage implements IStorage {
         departurePort: cruise.departurePort,
         inclusions: cruise.inclusions || [],
         isPopular: cruise.isPopular || false,
-        availableSpots: cruise.availableSpots
+        availableSpots: cruise.availableSpots,
+        interiorPrice: cruise.interiorPrice || null,
+        oceanViewPrice: cruise.oceanViewPrice || null,
+        balconyPrice: cruise.balconyPrice || null,
+        suitePrice: cruise.suitePrice || null,
+        platform: cruise.platform || "크루즈마켓",
+        bookingUrl: cruise.bookingUrl || null
       });
     });
   }
@@ -619,7 +625,15 @@ export class MemStorage implements IStorage {
 
   async createDestination(insertDestination: InsertDestination): Promise<Destination> {
     const id = randomUUID();
-    const destination: Destination = { ...insertDestination, id };
+    const destination: Destination = { 
+      id,
+      name: insertDestination.name,
+      region: insertDestination.region,
+      description: insertDestination.description || null,
+      image: insertDestination.image || null,
+      cruiseCount: insertDestination.cruiseCount || null,
+      startPrice: insertDestination.startPrice || null
+    };
     this.destinations.set(id, destination);
     return destination;
   }
@@ -693,7 +707,34 @@ export class MemStorage implements IStorage {
 
   async createCruise(insertCruise: InsertCruise): Promise<Cruise> {
     const id = randomUUID();
-    const cruise: Cruise = { ...insertCruise, id };
+    const cruise: Cruise = { 
+      id,
+      name: insertCruise.name,
+      image: insertCruise.image || null,
+      rating: insertCruise.rating || null,
+      cruiseLineId: insertCruise.cruiseLineId,
+      destinationId: insertCruise.destinationId,
+      route: insertCruise.route,
+      duration: insertCruise.duration,
+      capacity: insertCruise.capacity,
+      price: insertCruise.price,
+      originalPrice: insertCruise.originalPrice || null,
+      discount: insertCruise.discount || null,
+      reviewCount: insertCruise.reviewCount || null,
+      cabinType: insertCruise.cabinType,
+      amenities: insertCruise.amenities || [],
+      departureDate: insertCruise.departureDate,
+      departurePort: insertCruise.departurePort,
+      inclusions: insertCruise.inclusions || [],
+      isPopular: insertCruise.isPopular || false,
+      availableSpots: insertCruise.availableSpots,
+      interiorPrice: insertCruise.interiorPrice || null,
+      oceanViewPrice: insertCruise.oceanViewPrice || null,
+      balconyPrice: insertCruise.balconyPrice || null,
+      suitePrice: insertCruise.suitePrice || null,
+      platform: insertCruise.platform || "크루즈마켓",
+      bookingUrl: insertCruise.bookingUrl || null
+    };
     this.cruises.set(id, cruise);
     return cruise;
   }
@@ -742,9 +783,9 @@ export class MemStorage implements IStorage {
       // 새로운 상세 정보 추가
       bookingDate: bookingDate,
       bookingTime: insertBooking.bookingTime || now.toTimeString().slice(0, 5),
-      cruiseName: insertBooking.cruiseName || cruise?.name || null,
+      cruiseName: insertBooking.cruiseName || cruise?.name || "",
       cabinType: insertBooking.cabinType || "스탠다드",
-      duration: insertBooking.duration || cruise?.duration || null,
+      duration: insertBooking.duration || cruise?.duration || 0,
       departureDate: departureDate,
       returnDate: returnDate,
       createdAt: now

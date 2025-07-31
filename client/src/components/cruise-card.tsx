@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Heart, Calendar, Users, Bed, Utensils, Star } from "lucide-react";
+import { Heart, Calendar, Users, Bed, Utensils, Star, ExternalLink } from "lucide-react";
 import type { CruiseWithDetails } from "@shared/schema";
 
 interface CruiseCardProps {
@@ -62,7 +62,15 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
             <div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">{cruise.name}</h3>
               <p className="ocean-text font-medium mb-1">{cruise.cruiseLine.name}</p>
-              <p className="text-gray-600 text-sm">{cruise.route}</p>
+              <p className="text-gray-600 text-sm mb-1">{cruise.route}</p>
+              <div className="flex items-center space-x-2">
+                <Badge variant="outline" className="text-xs">
+                  {cruise.platform || "크루즈마켓"}
+                </Badge>
+                {cruise.bookingUrl && (
+                  <ExternalLink className="h-3 w-3 text-gray-400" />
+                )}
+              </div>
             </div>
             <div className="text-right">
               <div className="flex items-center mb-1">

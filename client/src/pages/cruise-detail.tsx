@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BookingModal } from "@/components/booking-modal";
-import { ArrowLeft, Calendar, Users, Bed, Star, MapPin, Clock } from "lucide-react";
+import { ArrowLeft, Calendar, Users, Bed, Star, MapPin, Clock, ExternalLink } from "lucide-react";
 import type { CruiseWithDetails } from "@shared/schema";
 
 export default function CruiseDetail() {
@@ -106,11 +106,26 @@ export default function CruiseDetail() {
                   <div>
                     <h1 className="text-3xl font-bold text-gray-900 mb-2">{cruise.name}</h1>
                     <p className="ocean-text font-medium text-lg">{cruise.cruiseLine.name}</p>
-                    <div className="flex items-center mt-2">
+                    <div className="flex items-center mt-2 mb-2">
                       {cruise.rating && renderStars(cruise.rating)}
                       <span className="ml-2 text-gray-600">
                         {cruise.rating || "평점 없음"} {cruise.rating && `(${(cruise.reviewCount || 0).toLocaleString()} 리뷰)`}
                       </span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Badge variant="secondary" className="text-sm">
+                        선사플랫폼: {cruise.platform || "크루즈마켓"}
+                      </Badge>
+                      {cruise.bookingUrl && (
+                        <a 
+                          href={cruise.bookingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:text-blue-800 flex items-center text-sm"
+                        >
+                          외부 예약 <ExternalLink className="ml-1 h-3 w-3" />
+                        </a>
+                      )}
                     </div>
                   </div>
                   {cruise.isPopular && (

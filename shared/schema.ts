@@ -47,6 +47,9 @@ export const cruises = pgTable("cruises", {
   oceanViewPrice: decimal("ocean_view_price", { precision: 10, scale: 2 }),
   balconyPrice: decimal("balcony_price", { precision: 10, scale: 2 }),
   suitePrice: decimal("suite_price", { precision: 10, scale: 2 }),
+  // 플랫폼 정보
+  platform: text("platform").notNull().default("크루즈마켓"),
+  bookingUrl: text("booking_url"),
 });
 
 // Session storage table for authentication
