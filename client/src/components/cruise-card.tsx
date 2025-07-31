@@ -53,95 +53,21 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
           <div 
             className="w-full h-48 md:h-full relative overflow-hidden bg-cover bg-center"
             style={{
-              backgroundImage: `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url("data:image/svg+xml,${encodeURIComponent(`
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
-                  <defs>
-                    <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#87CEEB"/>
-                      <stop offset="40%" stop-color="#4682B4"/>
-                      <stop offset="100%" stop-color="#1E3A8A"/>
-                    </linearGradient>
-                    <linearGradient id="shipGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#FFFFFF"/>
-                      <stop offset="70%" stop-color="#F8FAFC"/>
-                      <stop offset="100%" stop-color="#E2E8F0"/>
-                    </linearGradient>
-                    <linearGradient id="deckGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#E6F3FF"/>
-                      <stop offset="100%" stop-color="#BFDBFE"/>
-                    </linearGradient>
-                  </defs>
-                  
-                  <!-- Ocean background -->
-                  <rect width="1000" height="600" fill="url(#oceanGradient)"/>
-                  
-                  <!-- Clouds -->
-                  <ellipse cx="200" cy="80" rx="60" ry="25" fill="white" opacity="0.9"/>
-                  <ellipse cx="250" cy="70" rx="40" ry="18" fill="white" opacity="0.8"/>
-                  <ellipse cx="700" cy="100" rx="80" ry="30" fill="white" opacity="0.85"/>
-                  <ellipse cx="780" cy="90" rx="50" ry="20" fill="white" opacity="0.7"/>
-                  
-                  <!-- Modern Cruise Ship (similar to Spectrum of the Seas style) -->
-                  <g transform="translate(150, 250)">
-                    <!-- Main Hull -->
-                    <path d="M 50 100 Q 50 80 80 80 L 620 80 Q 650 80 650 100 L 650 140 Q 650 160 620 160 L 80 160 Q 50 160 50 140 Z" fill="url(#shipGradient)" stroke="#CBD5E1" stroke-width="2"/>
-                    
-                    <!-- Ship superstructure levels -->
-                    <!-- Deck 1 -->
-                    <rect x="100" y="50" width="500" height="30" rx="10" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
-                    <!-- Deck 2 -->
-                    <rect x="130" y="20" width="440" height="30" rx="8" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
-                    <!-- Deck 3 -->
-                    <rect x="160" y="-10" width="380" height="30" rx="6" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
-                    <!-- Upper deck -->
-                    <rect x="200" y="-35" width="300" height="25" rx="4" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
-                    <!-- Bridge -->
-                    <rect x="280" y="-55" width="140" height="20" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
-                    
-                    <!-- Iconic funnel (Royal Caribbean style) -->
-                    <rect x="320" y="-85" width="20" height="35" rx="3" fill="#DC2626"/>
-                    <rect x="350" y="-85" width="20" height="35" rx="3" fill="#DC2626"/>
-                    <circle cx="330" cy="-50" r="8" fill="#FBBF24" opacity="0.9"/>
-                    <circle cx="360" cy="-50" r="8" fill="#FBBF24" opacity="0.9"/>
-                    
-                    <!-- Observation deck features -->
-                    <rect x="200" y="-45" width="300" height="3" fill="#059669"/>
-                    <rect x="180" y="45" width="340" height="3" fill="#059669"/>
-                    
-                    <!-- Windows pattern (realistic cruise ship windows) -->
-                    ${Array.from({length: 35}, (_, i) => `<rect x="${80 + i * 15}" y="85" width="10" height="8" rx="1" fill="#1E40AF" opacity="0.8"/>`).join('')}
-                    ${Array.from({length: 30}, (_, i) => `<rect x="${110 + i * 15}" y="55" width="8" height="6" rx="1" fill="#1E40AF" opacity="0.7"/>`).join('')}
-                    ${Array.from({length: 25}, (_, i) => `<rect x="${140 + i * 15}" y="25" width="8" height="6" rx="1" fill="#1E40AF" opacity="0.6"/>`).join('')}
-                    ${Array.from({length: 20}, (_, i) => `<rect x="${170 + i * 15}" y="-5" width="6" height="5" rx="1" fill="#1E40AF" opacity="0.5"/>`).join('')}
-                    
-                    <!-- Deck features and details -->
-                    <circle cx="200" cy="65" r="12" fill="#22D3EE" opacity="0.7"/>
-                    <circle cx="500" cy="65" r="12" fill="#22D3EE" opacity="0.7"/>
-                    <rect x="320" y="60" width="60" height="10" rx="2" fill="#10B981"/>
-                    
-                    <!-- Waterline -->
-                    <line x1="50" y1="160" x2="650" y2="160" stroke="#0891B2" stroke-width="3"/>
-                    
-                    <!-- Ship name on hull -->
-                    <rect x="250" y="120" width="200" height="15" rx="2" fill="rgba(255,255,255,0.9)"/>
-                  </g>
-                  
-                  <!-- Water wake effects -->
-                  <path d="M 100 450 Q 150 430 200 450 Q 250 470 300 450 Q 350 430 400 450" 
-                        stroke="white" stroke-width="3" fill="none" opacity="0.8"/>
-                  <path d="M 500 460 Q 550 440 600 460 Q 650 480 700 460 Q 750 440 800 460" 
-                        stroke="white" stroke-width="3" fill="none" opacity="0.8"/>
-                  
-                  <!-- Water splashes -->
-                  <circle cx="120" cy="420" r="8" fill="white" opacity="0.6"/>
-                  <circle cx="130" cy="430" r="5" fill="white" opacity="0.5"/>
-                  <circle cx="780" cy="425" r="6" fill="white" opacity="0.6"/>
-                  <circle cx="790" cy="435" r="4" fill="white" opacity="0.4"/>
-                  
-                  <!-- Distant horizon line -->
-                  <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                </svg>
-              `)}")`,
+              backgroundImage: cruise.image 
+                ? `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url(${cruise.image})`
+                : `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url("data:image/svg+xml,${encodeURIComponent(`
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+                      <defs>
+                        <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#87CEEB"/>
+                          <stop offset="40%" stop-color="#4682B4"/>
+                          <stop offset="100%" stop-color="#1E3A8A"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="1000" height="600" fill="url(#oceanGradient)"/>
+                      <text x="500" y="300" text-anchor="middle" fill="white" font-size="48" font-family="Arial">크루즈</text>
+                    </svg>
+                  `)}")`,
             }}
           >
             {/* 크루즈선 브랜드 로고 영역 */}
