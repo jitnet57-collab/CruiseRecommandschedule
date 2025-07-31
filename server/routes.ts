@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { adminStorage } from "./adminStorage";
+import * as crypto from "crypto";
 import { insertBookingSchema } from "@shared/schema";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { z } from "zod";
@@ -190,6 +192,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching all bookings:", error);
       res.status(500).json({ message: "Failed to fetch all bookings" });
+    }
+  });
+
+  // 관리자 인증 미들웨어
+  const isAdminAuthenticated = async (req: any, res: any, next: any) => {
+    const token = req.headers.authorization?.replace('Bearer ', '');
+    if (!token) {
+      return res.status(401).json({ message: "관리자 인증이 필요합니다" });
+    }
+
+    try {
+      const session = await adminStorage.getSessionByToken(token);
+      if (!session) {
+        return res.status(401).json({ message: "유효하지 않은 세션입니다" });
+      }
+
+      const admin = await adminStorage.getAdminById(session.adminId);
+      if (!admin || !admin.isActive) {
+        return res.status(401).json({ message: "관리자 계정이 비활성화되었습니다" });
+      }
+
+      req.admin = admin;
+      next();
+    } catch (error) {
+      return res.status(401).json({ message: "인증 오류" });
+    }
+  };
+
+  // 관리자 로그인
+  app.post("/api/admin/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      // 임시 하드코딩된 관리자 계정 (실제로는 데이터베이스에서 관리)
+      if (username === "admin" && password === "admin123") {
+        // 임시 관리자 세션 생성
+        const sessionToken = crypto.randomBytes(32).toString('hex');
+        
+        res.json({
+          token: sessionToken,
+          admin: {
+            id: "admin-1",
+            username: "admin",
+            name: "관리자",
+            role: "admin"
+          }
+        });
+      } else {
+        res.status(401).json({ message: "아이디 또는 비밀번호가 올바르지 않습니다" });
+      }
+    } catch (error) {
+      res.status(500).json({ message: "로그인 처리 중 오류가 발생했습니다" });
+    }
+  });
+
+  // 관리자 로그아웃
+  app.post("/api/admin/logout", isAdminAuthenticated, async (req: any, res) => {
+    try {
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (token) {
+        await adminStorage.deleteSession(token);
+      }
+      res.json({ message: "로그아웃되었습니다" });
+    } catch (error) {
+      res.status(500).json({ message: "로그아웃 처리 중 오류가 발생했습니다" });
+    }
+  });
+
+  // 관리자 전용 - 모든 예약 조회
+  app.get("/api/admin/bookings", isAdminAuthenticated, async (req, res) => {
+    try {
+      const allBookings = await storage.getAllBookings();
+      res.json(allBookings);
+    } catch (error) {
+      console.error("Error fetching all bookings:", error);
+      res.status(500).json({ message: "예약 목록 조회 실패" });
+    }
+  });
+
+  // 관리자 전용 - 통계 정보
+  app.get("/api/admin/stats", isAdminAuthenticated, async (req, res) => {
+    try {
+      const cruises = await storage.getCruises();
+      const allBookings = await storage.getAllBookings();
+      
+      const stats = {
+        totalCruises: cruises.length,
+        totalBookings: allBookings.length,
+        totalRevenue: allBookings.reduce((sum, booking) => sum + parseInt(booking.totalPrice), 0),
+        activeUsers: new Set(allBookings.map(booking => booking.userId).filter(Boolean)).size,
+      };
+      
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching admin stats:", error);
+      res.status(500).json({ message: "통계 정보 조회 실패" });
     }
   });
 

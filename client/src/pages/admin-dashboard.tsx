@@ -20,7 +20,30 @@ export default function AdminDashboard() {
   });
 
   const { data: allBookings } = useQuery<BookingWithCruise[]>({
-    queryKey: ["/api/admin/bookings"], // 관리자용 모든 예약 조회 엔드포인트
+    queryKey: ["/api/admin/bookings"],
+    queryFn: async () => {
+      const token = localStorage.getItem("adminToken");
+      if (!token) {
+        throw new Error("관리자 인증이 필요합니다");
+      }
+      
+      const response = await fetch("/api/admin/bookings", {
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+      
+      if (!response.ok) {
+        if (response.status === 401) {
+          localStorage.removeItem("adminToken");
+          localStorage.removeItem("adminInfo");
+          window.location.href = "/admin-login";
+        }
+        throw new Error("예약 목록을 불러올 수 없습니다");
+      }
+      
+      return response.json();
+    },
     retry: false,
   });
 
@@ -57,7 +80,11 @@ export default function AdminDashboard() {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.location.href = "/admin-login"}
+                onClick={() => {
+                  localStorage.removeItem("adminToken");
+                  localStorage.removeItem("adminInfo");
+                  window.location.href = "/admin-login";
+                }}
               >
                 <LogOut className="h-4 w-4 mr-2" />
                 로그아웃

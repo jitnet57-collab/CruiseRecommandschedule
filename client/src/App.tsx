@@ -37,7 +37,15 @@ function App() {
         <Switch>
           {/* 관리자 페이지는 별도 레이아웃 */}
           <Route path="/admin-login" component={AdminLogin} />
-          <Route path="/admin" component={AdminDashboard} />
+          <Route path="/admin" component={() => {
+            // 관리자 인증 확인
+            const token = localStorage.getItem("adminToken");
+            if (!token) {
+              window.location.href = "/admin-login";
+              return null;
+            }
+            return <AdminDashboard />;
+          }} />
           
           {/* 일반 사용자 페이지는 헤더/푸터 포함 */}
           <Route>

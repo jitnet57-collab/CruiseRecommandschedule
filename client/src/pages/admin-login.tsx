@@ -19,18 +19,33 @@ export default function AdminLogin() {
     setIsLoading(true);
 
     try {
-      // 관리자 로그인 로직 (향후 구현)
-      if (credentials.username === "admin" && credentials.password === "admin123") {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(credentials),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        
+        // 관리자 토큰을 localStorage에 저장
+        localStorage.setItem("adminToken", data.token);
+        localStorage.setItem("adminInfo", JSON.stringify(data.admin));
+        
         toast({
           title: "관리자 로그인 성공",
           description: "관리자 대시보드로 이동합니다.",
         });
+        
         // 관리자 대시보드로 리다이렉트
         window.location.href = "/admin";
       } else {
+        const errorData = await response.json();
         toast({
           title: "로그인 실패",
-          description: "아이디 또는 비밀번호가 올바르지 않습니다.",
+          description: errorData.message || "아이디 또는 비밀번호가 올바르지 않습니다.",
           variant: "destructive",
         });
       }

@@ -63,7 +63,7 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table for authentication
+// User storage table for authentication (예약자 시스템)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: varchar("email").unique(),
@@ -72,10 +72,32 @@ export const users = pgTable("users", {
   profileImageUrl: varchar("profile_image_url"),
   stripeCustomerId: varchar("stripe_customer_id"),
   stripeSubscriptionId: varchar("stripe_subscription_id"),
-  // 관리자 권한 분리
   role: varchar("role").default("user"), // user, admin
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// 관리자 전용 테이블 (회원관리 시스템)
+export const admins = pgTable("admins", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  username: varchar("username").unique().notNull(),
+  password: varchar("password").notNull(), // 해시된 비밀번호
+  name: varchar("name").notNull(),
+  email: varchar("email").unique(),
+  role: varchar("role").notNull().default("admin"), // admin, super_admin
+  lastLogin: timestamp("last_login"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// 관리자 세션 테이블
+export const adminSessions = pgTable("admin_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  adminId: varchar("admin_id").references(() => admins.id).notNull(),
+  token: varchar("token").unique().notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const bookings = pgTable("bookings", {
@@ -153,6 +175,12 @@ export type Cruise = typeof cruises.$inferSelect;
 export type Booking = typeof bookings.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type UpsertUser = typeof users.$inferInsert;
+
+export type InsertAdmin = typeof admins.$inferInsert;
+export type Admin = typeof admins.$inferSelect;
+
+export type InsertAdminSession = typeof adminSessions.$inferInsert;
+export type AdminSession = typeof adminSessions.$inferSelect;
 
 // Booking with cruise details (for displaying booking history)
 export interface BookingWithCruise extends Booking {
