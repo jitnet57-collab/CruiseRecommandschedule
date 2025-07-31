@@ -44,6 +44,8 @@ export class MemStorage implements IStorage {
       { name: "MSC 크루즈", logo: "", description: "유럽 스타일의 럭셔리 크루즈" },
       { name: "노르웨이안 크루즈", logo: "", description: "자유로운 스타일의 크루즈" },
       { name: "프린세스 크루즈", logo: "", description: "프리미엄 크루즈 경험" },
+      { name: "Klook", logo: "", description: "아시아 여행 액티비티 전문 플랫폼" },
+      { name: "CruiseDirect", logo: "", description: "크루즈 전문 예약 및 비교 플랫폼" },
     ];
 
     cruiseLineData.forEach(line => {
@@ -207,6 +209,69 @@ export class MemStorage implements IStorage {
         inclusions: ["모든 식사", "온천 이용", "문화 공연"],
         isPopular: true,
         availableSpots: 145,
+      },
+      {
+        name: "클룩 스페셜 - 홍콩 섬 투어",
+        cruiseLineId: cruiseLineIds[4], // Klook
+        destinationId: destinationIds[0],
+        route: "홍콩 → 마카오 → 심천 → 홍콩",
+        duration: 3,
+        capacity: 1200,
+        price: "980000",
+        originalPrice: "1150000",
+        discount: 15,
+        rating: "4.6",
+        reviewCount: 756,
+        cabinType: "내부 객실",
+        image: "",
+        amenities: ["딤섬 레스토랑", "카지노", "쇼핑몰", "전망대"],
+        departureDate: new Date("2024-05-20"),
+        departurePort: "홍콩",
+        inclusions: ["모든 식사", "입장료", "가이드 투어"],
+        isPopular: false,
+        availableSpots: 67,
+      },
+      {
+        name: "크루즈다이렉트 - 알래스카 빙하 크루즈",
+        cruiseLineId: cruiseLineIds[5], // CruiseDirect
+        destinationId: destinationIds[3], // Alaska
+        route: "시애틀 → 주노 → 케치칸 → 스캐그웨이",
+        duration: 12,
+        capacity: 4500,
+        price: "3450000",
+        originalPrice: "3850000",
+        discount: 10,
+        rating: "4.8",
+        reviewCount: 2134,
+        cabinType: "발코니 객실",
+        image: "",
+        amenities: ["빙하 전망대", "야생동물 관찰", "온천", "스파"],
+        departureDate: new Date("2024-07-15"),
+        departurePort: "시애틀",
+        inclusions: ["모든 식사", "빙하 투어", "야생동물 가이드"],
+        isPopular: true,
+        availableSpots: 234,
+      },
+      {
+        name: "클룩 익스클루시브 - 발리 선셋 크루즈",
+        cruiseLineId: cruiseLineIds[4], // Klook
+        destinationId: destinationIds[0],
+        route: "발리 → 길리 섬 → 롬복 → 발리",
+        duration: 4,
+        capacity: 800,
+        price: "1280000",
+        originalPrice: "1280000",
+        discount: 0,
+        rating: "4.4",
+        reviewCount: 423,
+        cabinType: "해양뷰 객실",
+        image: "",
+        amenities: ["인피니티 풀", "스노클링", "바비큐 레스토랑", "요가 데크"],
+        departureDate: new Date("2024-08-25"),
+        departurePort: "발리",
+        inclusions: ["모든 식사", "스노클링 장비", "요가 클래스"],
+        isPopular: false,
+        availableSpots: 42,
       }
     ];
 
