@@ -54,6 +54,7 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
     setNodeRef,
     transform,
     transition,
+    isDragging,
   } = useSortable({ id: item.id });
 
   const style = {
@@ -154,7 +155,11 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
     <div
       ref={setNodeRef}
       style={style}
-      className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm"
+      className={`rounded-lg border p-4 shadow-sm transition-colors ${
+        isDragging 
+          ? 'bg-orange-100 border-orange-300 shadow-lg' 
+          : 'bg-white border-gray-200'
+      }`}
     >
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm font-medium text-gray-700">{item.label}</span>
