@@ -53,91 +53,120 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
           <div 
             className="w-full h-48 md:h-full relative overflow-hidden bg-cover bg-center"
             style={{
-              backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url("data:image/svg+xml,${encodeURIComponent(`
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+              backgroundImage: `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url("data:image/svg+xml,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
                   <defs>
-                    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stop-color="#87CEEB"/>
-                      <stop offset="100%" stop-color="#4682B4"/>
+                      <stop offset="40%" stop-color="#4682B4"/>
+                      <stop offset="100%" stop-color="#1E3A8A"/>
                     </linearGradient>
-                    <linearGradient id="sea" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#4682B4"/>
-                      <stop offset="100%" stop-color="#191970"/>
+                    <linearGradient id="shipGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="70%" stop-color="#F8FAFC"/>
+                      <stop offset="100%" stop-color="#E2E8F0"/>
+                    </linearGradient>
+                    <linearGradient id="deckGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#E6F3FF"/>
+                      <stop offset="100%" stop-color="#BFDBFE"/>
                     </linearGradient>
                   </defs>
                   
-                  <!-- Sky -->
-                  <rect width="800" height="300" fill="url(#sky)"/>
-                  
-                  <!-- Sea -->
-                  <rect y="300" width="800" height="300" fill="url(#sea)"/>
+                  <!-- Ocean background -->
+                  <rect width="1000" height="600" fill="url(#oceanGradient)"/>
                   
                   <!-- Clouds -->
-                  <ellipse cx="150" cy="80" rx="30" ry="15" fill="white" opacity="0.8"/>
-                  <ellipse cx="170" cy="75" rx="25" ry="12" fill="white" opacity="0.8"/>
-                  <ellipse cx="650" cy="100" rx="40" ry="20" fill="white" opacity="0.7"/>
+                  <ellipse cx="200" cy="80" rx="60" ry="25" fill="white" opacity="0.9"/>
+                  <ellipse cx="250" cy="70" rx="40" ry="18" fill="white" opacity="0.8"/>
+                  <ellipse cx="700" cy="100" rx="80" ry="30" fill="white" opacity="0.85"/>
+                  <ellipse cx="780" cy="90" rx="50" ry="20" fill="white" opacity="0.7"/>
                   
-                  <!-- Cruise Ship -->
-                  <g transform="translate(200, 200)">
-                    <!-- Hull -->
-                    <ellipse cx="200" cy="120" rx="180" ry="30" fill="#FFFFFF"/>
-                    <rect x="50" y="90" width="300" height="30" rx="15" fill="#F0F8FF"/>
+                  <!-- Modern Cruise Ship (similar to Spectrum of the Seas style) -->
+                  <g transform="translate(150, 250)">
+                    <!-- Main Hull -->
+                    <path d="M 50 100 Q 50 80 80 80 L 620 80 Q 650 80 650 100 L 650 140 Q 650 160 620 160 L 80 160 Q 50 160 50 140 Z" fill="url(#shipGradient)" stroke="#CBD5E1" stroke-width="2"/>
                     
-                    <!-- Ship levels -->
-                    <rect x="80" y="60" width="240" height="30" rx="10" fill="#E6F3FF"/>
-                    <rect x="100" y="30" width="200" height="30" rx="8" fill="#DDEEFF"/>
-                    <rect x="120" y="0" width="160" height="30" rx="6" fill="#CCE5FF"/>
-                    <rect x="140" y="-25" width="120" height="25" rx="4" fill="#BBDDFF"/>
-                    
-                    <!-- Windows -->
-                    ${Array.from({length: 20}, (_, i) => `<rect x="${70 + i * 12}" y="95" width="8" height="8" rx="1" fill="#4169E1" opacity="0.8"/>`).join('')}
-                    ${Array.from({length: 16}, (_, i) => `<rect x="${90 + i * 12}" y="65" width="6" height="6" rx="1" fill="#4169E1" opacity="0.7"/>`).join('')}
-                    ${Array.from({length: 12}, (_, i) => `<rect x="${110 + i * 12}" y="35" width="6" height="6" rx="1" fill="#4169E1" opacity="0.6"/>`).join('')}
-                    
+                    <!-- Ship superstructure levels -->
+                    <!-- Deck 1 -->
+                    <rect x="100" y="50" width="500" height="30" rx="10" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
+                    <!-- Deck 2 -->
+                    <rect x="130" y="20" width="440" height="30" rx="8" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
+                    <!-- Deck 3 -->
+                    <rect x="160" y="-10" width="380" height="30" rx="6" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
+                    <!-- Upper deck -->
+                    <rect x="200" y="-35" width="300" height="25" rx="4" fill="url(#deckGradient)" stroke="#94A3B8" stroke-width="1"/>
                     <!-- Bridge -->
-                    <rect x="180" y="-35" width="40" height="15" rx="3" fill="#ADD8E6"/>
+                    <rect x="280" y="-55" width="140" height="20" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
                     
-                    <!-- Funnels -->
-                    <rect x="160" y="-50" width="12" height="25" rx="2" fill="#FF6347"/>
-                    <rect x="190" y="-50" width="12" height="25" rx="2" fill="#FF6347"/>
-                    <rect x="220" y="-50" width="12" height="25" rx="2" fill="#FF6347"/>
+                    <!-- Iconic funnel (Royal Caribbean style) -->
+                    <rect x="320" y="-85" width="20" height="35" rx="3" fill="#DC2626"/>
+                    <rect x="350" y="-85" width="20" height="35" rx="3" fill="#DC2626"/>
+                    <circle cx="330" cy="-50" r="8" fill="#FBBF24" opacity="0.9"/>
+                    <circle cx="360" cy="-50" r="8" fill="#FBBF24" opacity="0.9"/>
                     
-                    <!-- Smoke -->
-                    <circle cx="166" cy="-55" r="4" fill="#F5F5F5" opacity="0.8"/>
-                    <circle cx="164" cy="-65" r="3" fill="#F5F5F5" opacity="0.6"/>
-                    <circle cx="196" cy="-55" r="4" fill="#F5F5F5" opacity="0.8"/>
-                    <circle cx="226" cy="-55" r="4" fill="#F5F5F5" opacity="0.8"/>
+                    <!-- Observation deck features -->
+                    <rect x="200" y="-45" width="300" height="3" fill="#059669"/>
+                    <rect x="180" y="45" width="340" height="3" fill="#059669"/>
                     
-                    <!-- Deck details -->
-                    <rect x="120" y="75" width="160" height="4" fill="#8FBC8F"/>
-                    <circle cx="150" cy="77" r="8" fill="#FFD700" opacity="0.7"/>
-                    <circle cx="250" cy="77" r="8" fill="#FFD700" opacity="0.7"/>
+                    <!-- Windows pattern (realistic cruise ship windows) -->
+                    ${Array.from({length: 35}, (_, i) => `<rect x="${80 + i * 15}" y="85" width="10" height="8" rx="1" fill="#1E40AF" opacity="0.8"/>`).join('')}
+                    ${Array.from({length: 30}, (_, i) => `<rect x="${110 + i * 15}" y="55" width="8" height="6" rx="1" fill="#1E40AF" opacity="0.7"/>`).join('')}
+                    ${Array.from({length: 25}, (_, i) => `<rect x="${140 + i * 15}" y="25" width="8" height="6" rx="1" fill="#1E40AF" opacity="0.6"/>`).join('')}
+                    ${Array.from({length: 20}, (_, i) => `<rect x="${170 + i * 15}" y="-5" width="6" height="5" rx="1" fill="#1E40AF" opacity="0.5"/>`).join('')}
+                    
+                    <!-- Deck features and details -->
+                    <circle cx="200" cy="65" r="12" fill="#22D3EE" opacity="0.7"/>
+                    <circle cx="500" cy="65" r="12" fill="#22D3EE" opacity="0.7"/>
+                    <rect x="320" y="60" width="60" height="10" rx="2" fill="#10B981"/>
+                    
+                    <!-- Waterline -->
+                    <line x1="50" y1="160" x2="650" y2="160" stroke="#0891B2" stroke-width="3"/>
+                    
+                    <!-- Ship name on hull -->
+                    <rect x="250" y="120" width="200" height="15" rx="2" fill="rgba(255,255,255,0.9)"/>
                   </g>
                   
-                  <!-- Wake -->
-                  <path d="M 50 400 Q 100 380 150 400 Q 200 420 250 400 Q 300 380 350 400" 
-                        stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
-                  <path d="M 450 420 Q 500 400 550 420 Q 600 440 650 420 Q 700 400 750 420" 
-                        stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
+                  <!-- Water wake effects -->
+                  <path d="M 100 450 Q 150 430 200 450 Q 250 470 300 450 Q 350 430 400 450" 
+                        stroke="white" stroke-width="3" fill="none" opacity="0.8"/>
+                  <path d="M 500 460 Q 550 440 600 460 Q 650 480 700 460 Q 750 440 800 460" 
+                        stroke="white" stroke-width="3" fill="none" opacity="0.8"/>
                   
-                  <!-- Water reflections -->
-                  <ellipse cx="400" cy="450" rx="150" ry="20" fill="white" opacity="0.1"/>
+                  <!-- Water splashes -->
+                  <circle cx="120" cy="420" r="8" fill="white" opacity="0.6"/>
+                  <circle cx="130" cy="430" r="5" fill="white" opacity="0.5"/>
+                  <circle cx="780" cy="425" r="6" fill="white" opacity="0.6"/>
+                  <circle cx="790" cy="435" r="4" fill="white" opacity="0.4"/>
+                  
+                  <!-- Distant horizon line -->
+                  <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
                 </svg>
               `)}")`,
             }}
           >
-            {/* 크루즈선 타입별 배지 */}
-            <div className="absolute top-4 right-4">
-              <div className="bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs font-medium">
+            {/* 크루즈선 브랜드 로고 영역 */}
+            <div className="absolute top-3 left-3">
+              <div className="bg-white bg-opacity-90 text-blue-900 px-2 py-1 rounded text-xs font-bold">
                 {cruise.cruiseLine.name}
               </div>
             </div>
             
-            {/* 하단 정보 오버레이 */}
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+            {/* 판매사 정보 */}
+            <div className="absolute top-3 right-3">
+              <div className="bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
+                {cruise.platform || "크루즈마켓"}
+              </div>
+            </div>
+            
+            {/* 하단 크루즈 정보 오버레이 */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4">
               <div className="text-white">
-                <p className="text-sm font-medium">{cruise.name}</p>
-                <p className="text-xs opacity-80">{cruise.duration}일 {cruise.duration - 1}박</p>
+                <p className="text-sm font-bold mb-1">{cruise.name}</p>
+                <p className="text-xs opacity-90 mb-1">{cruise.route}</p>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs opacity-80">{cruise.duration}일 {cruise.duration - 1}박</span>
+                  <span className="text-xs opacity-80">{cruise.departurePort} 출발</span>
+                </div>
               </div>
             </div>
           </div>
