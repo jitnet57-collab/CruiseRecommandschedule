@@ -1,7 +1,8 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, decimal, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, decimal, boolean, timestamp, jsonb, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+import { relations } from "drizzle-orm";
 
 export const cruiseLines = pgTable("cruise_lines", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -43,18 +44,69 @@ export const cruises = pgTable("cruises", {
   availableSpots: integer("available_spots").notNull(),
 });
 
+// Session storage table for authentication
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// User storage table for authentication
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
+  stripeCustomerId: varchar("stripe_customer_id"),
+  stripeSubscriptionId: varchar("stripe_subscription_id"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export const bookings = pgTable("bookings", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   cruiseId: varchar("cruise_id").references(() => cruises.id).notNull(),
+  userId: varchar("user_id").references(() => users.id),
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),
   customerPhone: text("customer_phone"),
   passengers: integer("passengers").notNull(),
   specialRequests: text("special_requests"),
   totalPrice: decimal("total_price", { precision: 10, scale: 2 }).notNull(),
+  paymentIntentId: varchar("payment_intent_id"),
+  paymentStatus: varchar("payment_status").default("pending"), // pending, paid, failed
   status: text("status").notNull().default("pending"), // pending, confirmed, cancelled
   createdAt: timestamp("created_at").default(sql`now()`),
 });
+
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  bookings: many(bookings),
+}));
+
+export const bookingsRelations = relations(bookings, ({ one }) => ({
+  user: one(users, { fields: [bookings.userId], references: [users.id] }),
+  cruise: one(cruises, { fields: [bookings.cruiseId], references: [cruises.id] }),
+}));
+
+export const cruisesRelations = relations(cruises, ({ one, many }) => ({
+  cruiseLine: one(cruiseLines, { fields: [cruises.cruiseLineId], references: [cruiseLines.id] }),
+  destination: one(destinations, { fields: [cruises.destinationId], references: [destinations.id] }),
+  bookings: many(bookings),
+}));
+
+export const cruiseLinesRelations = relations(cruiseLines, ({ many }) => ({
+  cruises: many(cruises),
+}));
+
+export const destinationsRelations = relations(destinations, ({ many }) => ({
+  cruises: many(cruises),
+}));
 
 export const insertCruiseLineSchema = createInsertSchema(cruiseLines);
 export const insertDestinationSchema = createInsertSchema(destinations);
@@ -70,6 +122,8 @@ export type CruiseLine = typeof cruiseLines.$inferSelect;
 export type Destination = typeof destinations.$inferSelect;
 export type Cruise = typeof cruises.$inferSelect;
 export type Booking = typeof bookings.$inferSelect;
+export type User = typeof users.$inferSelect;
+export type UpsertUser = typeof users.$inferInsert;
 
 // Enhanced types for frontend
 export type CruiseWithDetails = Cruise & {

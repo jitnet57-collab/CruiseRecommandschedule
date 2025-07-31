@@ -90,14 +90,14 @@ export default function Home() {
   const filteredAndSortedCruises = cruises
     .filter(cruise => {
       // Search-based filtering
-      if (searchData?.departurePort && cruise.departurePort !== searchData.departurePort) {
+      if (searchData?.departurePort && searchData.departurePort !== "all" && searchData.departurePort !== "") {
         // Check if cruise route includes the departure port or similar destinations
         const routeMatches = cruise.route.toLowerCase().includes(searchData.departurePort.toLowerCase()) ||
                            cruise.departurePort.toLowerCase().includes(searchData.departurePort.toLowerCase());
         if (!routeMatches) return false;
       }
 
-      if (searchData?.destination && searchData.destination !== "") {
+      if (searchData?.destination && searchData.destination !== "all" && searchData.destination !== "") {
         // Check if cruise route includes the destination or similar destinations
         const destinationMatches = cruise.route.toLowerCase().includes(searchData.destination.toLowerCase()) ||
                                  cruise.destination.name.toLowerCase().includes(searchData.destination.toLowerCase());

@@ -12,8 +12,8 @@ interface SearchFormProps {
 
 export function SearchForm({ onSearch, loading = false }: SearchFormProps) {
   const [formData, setFormData] = useState<SearchFormData>({
-    departurePort: "",
-    destination: "",
+    departurePort: "all",
+    destination: "all",
     departureDate: "",
     passengers: 2,
   });
@@ -39,6 +39,7 @@ export function SearchForm({ onSearch, loading = false }: SearchFormProps) {
                   <SelectValue placeholder="출발지 선택" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="all">선택없음 (전체)</SelectItem>
                   <SelectItem value="서울/인천">서울/인천</SelectItem>
                   <SelectItem value="부산">부산</SelectItem>
                   <SelectItem value="제주">제주</SelectItem>
@@ -71,6 +72,7 @@ export function SearchForm({ onSearch, loading = false }: SearchFormProps) {
                   <SelectValue placeholder="목적지 선택" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="all">선택없음 (전체)</SelectItem>
                   <SelectItem value="서울/인천">서울/인천</SelectItem>
                   <SelectItem value="부산">부산</SelectItem>
                   <SelectItem value="제주">제주</SelectItem>
