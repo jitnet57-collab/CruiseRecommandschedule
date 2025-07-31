@@ -1,4 +1,4 @@
-import { type CruiseLine, type InsertCruiseLine, type Destination, type InsertDestination, type Cruise, type InsertCruise, type CruiseWithDetails, type Booking, type InsertBooking, type SearchFilters, type User, type UpsertUser } from "@shared/schema";
+import { type CruiseLine, type InsertCruiseLine, type Destination, type InsertDestination, type Cruise, type InsertCruise, type CruiseWithDetails, type Booking, type InsertBooking, type SearchFilters, type User, type UpsertUser, type BookingWithCruise } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -21,7 +21,7 @@ export interface IStorage {
   // Bookings
   createBooking(booking: InsertBooking): Promise<Booking>;
   getBooking(id: string): Promise<Booking | undefined>;
-  getUserBookings(userId: string): Promise<Booking[]>;
+  getUserBookings(userId: string): Promise<BookingWithCruise[]>;
 
   // Users (for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
@@ -691,8 +691,27 @@ export class MemStorage implements IStorage {
     return this.bookings.get(id);
   }
 
-  async getUserBookings(userId: string): Promise<Booking[]> {
-    return Array.from(this.bookings.values()).filter(booking => booking.userId === userId);
+  async getUserBookings(userId: string): Promise<BookingWithCruise[]> {
+    const userBookings = Array.from(this.bookings.values()).filter(booking => booking.userId === userId);
+    
+    // Join with cruise details
+    return userBookings.map(booking => {
+      const cruise = this.cruises.get(booking.cruiseId);
+      let cruiseWithDetails: CruiseWithDetails | undefined = undefined;
+      
+      if (cruise) {
+        cruiseWithDetails = {
+          ...cruise,
+          cruiseLine: this.cruiseLines.get(cruise.cruiseLineId)!,
+          destination: this.destinations.get(cruise.destinationId)!,
+        };
+      }
+      
+      return {
+        ...booking,
+        cruise: cruiseWithDetails,
+      };
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {

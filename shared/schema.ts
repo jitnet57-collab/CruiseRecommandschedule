@@ -144,6 +144,11 @@ export type Booking = typeof bookings.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type UpsertUser = typeof users.$inferInsert;
 
+// Booking with cruise details (for displaying booking history)
+export interface BookingWithCruise extends Booking {
+  cruise?: CruiseWithDetails;
+}
+
 // Enhanced types for frontend
 export type CruiseWithDetails = Cruise & {
   cruiseLine: CruiseLine;

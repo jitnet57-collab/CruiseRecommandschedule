@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Users, Phone, Mail, DollarSign } from "lucide-react";
-import type { Booking } from "@shared/schema";
+import type { BookingWithCruise } from "@shared/schema";
 
 export default function Bookings() {
   const { toast } = useToast();
@@ -27,7 +27,7 @@ export default function Bookings() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const { data: bookings, isLoading: bookingsLoading } = useQuery<Booking[]>({
+  const { data: bookings, isLoading: bookingsLoading } = useQuery<BookingWithCruise[]>({
     queryKey: ["/api/auth/bookings"],
     enabled: isAuthenticated,
   });
@@ -131,11 +131,11 @@ export default function Bookings() {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">선실 유형:</span>
-                          <span className="font-medium">{(booking as any).cabinType || '스탠다드'}</span>
+                          <span className="font-medium">{booking.cabinType || '스탠다드'}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">기간:</span>
-                          <span className="font-medium">{(booking as any).duration || 7}일</span>
+                          <span className="font-medium">{booking.duration || booking.cruise?.duration || 7}일</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">총 금액:</span>
@@ -188,9 +188,9 @@ export default function Bookings() {
                         <div>
                           <span className="text-gray-600">예약 일시:</span>
                           <p className="font-medium">
-                            {(booking as any).bookingDate ? 
-                              new Date((booking as any).bookingDate).toLocaleDateString('ko-KR') + ' ' +
-                              ((booking as any).bookingTime || new Date((booking as any).bookingDate).toTimeString().slice(0, 5)) :
+                            {booking.bookingDate ? 
+                              new Date(booking.bookingDate).toLocaleDateString('ko-KR') + ' ' +
+                              (booking.bookingTime || new Date(booking.bookingDate).toTimeString().slice(0, 5)) :
                               (booking.createdAt ? new Date(booking.createdAt).toLocaleDateString('ko-KR') : '날짜 미상')
                             }
                           </p>
@@ -198,17 +198,17 @@ export default function Bookings() {
                         <div>
                           <span className="text-gray-600">출발 날짜:</span>
                           <p className="font-medium">
-                            {(booking as any).departureDate ? 
-                              new Date((booking as any).departureDate).toLocaleDateString('ko-KR') : 
+                            {booking.departureDate ? 
+                              new Date(booking.departureDate).toLocaleDateString('ko-KR') : 
                               '미정'
                             }
                           </p>
                         </div>
-                        {(booking as any).returnDate && (
+                        {booking.returnDate && (
                           <div>
                             <span className="text-gray-600">귀항 날짜:</span>
                             <p className="font-medium">
-                              {new Date((booking as any).returnDate).toLocaleDateString('ko-KR')}
+                              {new Date(booking.returnDate).toLocaleDateString('ko-KR')}
                             </p>
                           </div>
                         )}
