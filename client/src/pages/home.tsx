@@ -252,6 +252,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Quick Filters - moved from search form */}
+      <section className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <h4 className="text-sm font-medium text-gray-700 mb-3">인기 검색</h4>
+          <div className="flex flex-wrap gap-2">
+            {[
+              "지중해",
+              "아시아", 
+              "카리브해",
+              "북유럽",
+              "알래스카"
+            ].map((tag) => (
+              <button
+                key={tag}
+                onClick={() => {
+                  setSearchData(prev => ({ ...prev, destination: tag }));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-3 py-1 text-sm border border-gray-300 rounded-full hover:bg-gray-50 transition-colors"
+              >
+                {tag} 크루즈
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Horizontal Filters */}
       <section className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -426,30 +453,7 @@ export default function Home() {
               )}
           </div>
 
-          {/* Quick Filters - moved from search form */}
-          <div className="mt-8 pt-6 border-t border-gray-200">
-            <h4 className="text-sm font-medium text-gray-700 mb-3">인기 검색</h4>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "지중해",
-                "아시아", 
-                "카리브해",
-                "북유럽",
-                "알래스카"
-              ].map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => {
-                    setSearchData(prev => ({ ...prev, destination: tag }));
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="px-3 py-1 text-sm border border-gray-300 rounded-full hover:bg-gray-50 transition-colors"
-                >
-                  {tag} 크루즈
-                </button>
-              ))}
-            </div>
-          </div>
+
         </div>
       </section>
 
