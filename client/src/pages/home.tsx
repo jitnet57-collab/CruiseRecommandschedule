@@ -306,19 +306,66 @@ export default function Home() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
-                <div className="w-full h-48 bg-gradient-to-br from-ocean-200 to-ocean-400 flex items-center justify-center">
-                  <div className="text-white text-center">
-                    <div className="text-4xl mb-2">🌊</div>
-                    <p className="text-sm opacity-90">{destination.name}</p>
-                  </div>
+                <div className="w-full h-48 bg-gradient-to-br from-ocean-200 to-ocean-400 flex flex-col items-center justify-center text-white">
+                  {(() => {
+                    // 각 지역별 대표 크루즈 찾기
+                    const representativeCruise = cruises.find(cruise => 
+                      cruise.destination.name === destination.name || 
+                      cruise.destination.region === destination.region
+                    );
+                    
+                    const getCruiseImageForDestination = (destName: string) => {
+                      const cruiseImages = {
+                        '지중해': '🏛️',
+                        '카리브해': '🏝️', 
+                        '북유럽': '🏰',
+                        '알래스카': '🏔️',
+                        '동남아시아': '🏯',
+                        '아시아': '🏮',
+                        '노르웨이': '⛰️',
+                        '발리': '🌺'
+                      };
+                      return cruiseImages[destName] || cruiseImages[destination.region] || '🚢';
+                    };
+
+                    return (
+                      <>
+                        <div className="text-6xl mb-3">
+                          {getCruiseImageForDestination(destination.name)}
+                        </div>
+                        {representativeCruise && (
+                          <div className="text-center">
+                            <p className="text-xs opacity-80 mb-1">대표 선사</p>
+                            <p className="text-sm font-medium">{representativeCruise.cruiseLine.name}</p>
+                            <p className="text-xs opacity-90 mt-1">{representativeCruise.platform}</p>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
                 </div>
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{destination.name}</h3>
                   <p className="text-gray-600 text-sm mb-4">{destination.description}</p>
                   <div className="flex justify-between items-center">
-                    <span className="ocean-text font-medium">{destination.cruiseCount}개 크루즈</span>
+                    <span className="ocean-text font-medium">
+                      {destination.cruiseCount || cruises.filter(c => 
+                        c.destination.name === destination.name || 
+                        c.destination.region === destination.region
+                      ).length}개 크루즈
+                    </span>
                     <span className="text-sm text-gray-500">
-                      ₩{parseInt(destination.startPrice || "0").toLocaleString()}부터
+                      {(() => {
+                        const representativeCruise = cruises.find(cruise => 
+                          cruise.destination.name === destination.name || 
+                          cruise.destination.region === destination.region
+                        );
+                        return destination.startPrice ? 
+                          `₩${parseInt(destination.startPrice).toLocaleString()}부터` : 
+                          representativeCruise ? 
+                            `₩${parseInt(representativeCruise.price).toLocaleString()}부터` : 
+                            '가격 문의';
+                      })()}
                     </span>
                   </div>
                 </CardContent>
