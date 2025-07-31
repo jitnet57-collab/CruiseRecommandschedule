@@ -391,7 +391,7 @@ export default function Home() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
-                <div className="w-full h-48 bg-gradient-to-br from-ocean-200 to-ocean-400 flex flex-col items-center justify-center text-white">
+                <div className="w-full h-48 bg-gradient-to-br from-ocean-200 to-ocean-400 flex flex-col items-center justify-center text-white relative overflow-hidden">
                   {(() => {
                     // 각 지역별 대표 크루즈 찾기
                     const representativeCruise = cruises.find(cruise => 
@@ -399,7 +399,7 @@ export default function Home() {
                       cruise.destination.region === destination.region
                     );
                     
-                    const getCruiseImageForDestination = (destName: string) => {
+                    const getRegionalEmoji = (destName: string) => {
                       const cruiseImages = {
                         '지중해': '🏛️',
                         '카리브해': '🏝️', 
@@ -413,18 +413,72 @@ export default function Home() {
                       return cruiseImages[destName] || cruiseImages[destination.region] || '🚢';
                     };
 
+                    const getDurationInfo = (destName: string) => {
+                      const durationMap = {
+                        '지중해': '7-14일',
+                        '카리브해': '7-10일', 
+                        '북유럽': '10-14일',
+                        '알래스카': '7-10일',
+                        '동남아시아': '7-12일',
+                        '아시아': '6-10일',
+                        '노르웨이': '7-14일',
+                        '발리': '7-10일'
+                      };
+                      return durationMap[destName] || durationMap[destination.region] || '7-10일';
+                    };
+
                     return (
                       <>
-                        <div className="text-6xl mb-3">
-                          {getCruiseImageForDestination(destination.name)}
+                        {/* 배경 크루즈선 SVG */}
+                        <div className="absolute inset-0 flex items-center justify-center opacity-20">
+                          <svg
+                            width="120"
+                            height="80"
+                            viewBox="0 0 120 80"
+                            className="text-white"
+                            fill="currentColor"
+                          >
+                            {/* 크루즈선 몸체 */}
+                            <path d="M10 50 L110 50 L110 65 L10 65 Z" />
+                            {/* 크루즈선 윗층 */}
+                            <path d="M15 35 L105 35 L105 50 L15 50 Z" />
+                            {/* 크루즈선 최상층 */}
+                            <path d="M20 20 L100 20 L100 35 L20 35 Z" />
+                            {/* 굴뚝들 */}
+                            <rect x="35" y="8" width="6" height="12" />
+                            <rect x="50" y="8" width="6" height="12" />
+                            <rect x="65" y="8" width="6" height="12" />
+                            {/* 파도 */}
+                            <path d="M0 65 Q15 72 30 65 T60 65 T90 65 T120 65 L120 78 L0 78 Z" opacity="0.8" />
+                          </svg>
                         </div>
-                        {representativeCruise && (
-                          <div className="text-center">
-                            <p className="text-xs opacity-80 mb-1">대표 선사</p>
-                            <p className="text-sm font-medium">{representativeCruise.cruiseLine.name}</p>
-                            <p className="text-xs opacity-90 mt-1">{representativeCruise.platform}</p>
+                        
+                        {/* 메인 콘텐츠 */}
+                        <div className="relative z-10 text-center">
+                          {/* 지역 아이콘 배지 */}
+                          <div className="bg-white bg-opacity-20 rounded-full w-16 h-16 flex items-center justify-center text-2xl mb-3 mx-auto">
+                            {getRegionalEmoji(destination.name)}
                           </div>
-                        )}
+                          
+                          {/* 대표 선사 정보 */}
+                          {representativeCruise && (
+                            <div className="text-center">
+                              <p className="text-xs opacity-80 mb-1">대표 선사</p>
+                              <p className="text-sm font-bold">{representativeCruise.cruiseLine.name}</p>
+                              <div className="flex items-center justify-center space-x-2 mt-2">
+                                <span className="text-xs bg-white bg-opacity-20 px-2 py-1 rounded">
+                                  {getDurationInfo(destination.name)}
+                                </span>
+                                <span className="text-xs bg-white bg-opacity-20 px-2 py-1 rounded">
+                                  {representativeCruise.platform}
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* 호버 효과 */}
+                        <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
                       </>
                     );
                   })()}
