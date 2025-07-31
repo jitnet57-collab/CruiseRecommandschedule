@@ -42,9 +42,18 @@ export function SearchForm({ onSearch, loading = false }: SearchFormProps) {
                   <SelectItem value="서울/인천">서울/인천</SelectItem>
                   <SelectItem value="부산">부산</SelectItem>
                   <SelectItem value="제주">제주</SelectItem>
+                  <SelectItem value="싱가포르">싱가포르</SelectItem>
+                  <SelectItem value="홍콩">홍콩</SelectItem>
+                  <SelectItem value="상하이">상하이</SelectItem>
+                  <SelectItem value="도쿄">도쿄</SelectItem>
+                  <SelectItem value="요코하마">요코하마</SelectItem>
+                  <SelectItem value="마이애미">마이애미</SelectItem>
+                  <SelectItem value="로스앤젤레스">로스앤젤레스</SelectItem>
                   <SelectItem value="바르셀로나">바르셀로나</SelectItem>
                   <SelectItem value="베니스">베니스</SelectItem>
                   <SelectItem value="로마">로마</SelectItem>
+                  <SelectItem value="팔마 데 마요르카">팔마 데 마요르카</SelectItem>
+                  <SelectItem value="나폴리">나폴리</SelectItem>
                 </SelectContent>
               </Select>
             </div>
