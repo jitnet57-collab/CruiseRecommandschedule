@@ -118,6 +118,8 @@ export class MemStorage implements IStorage {
         oceanViewPrice: "731640",
         balconyPrice: "900480",
         suitePrice: "1238160",
+        platform: "Klook",
+        bookingUrl: "https://www.klook.com/activity/ovation-of-the-seas/",
       },
       {
         name: "네비게이터 오브 더 시즈",
@@ -143,6 +145,8 @@ export class MemStorage implements IStorage {
         oceanViewPrice: "450970",
         balconyPrice: "555040",
         suitePrice: "762380",
+        platform: "CruiseDirect",
+        bookingUrl: "https://www.cruisedirect.com/navigator-of-the-seas/",
       },
       {
         name: "스펙트럼 오브 더 시즈",
@@ -168,6 +172,8 @@ export class MemStorage implements IStorage {
         oceanViewPrice: "516360",
         balconyPrice: "635520",
         suitePrice: "873840",
+        platform: "Viator",
+        bookingUrl: "https://www.viator.com/spectrum-of-the-seas/",
       },
       {
         name: "하모니 오브 더 시즈",
@@ -193,6 +199,8 @@ export class MemStorage implements IStorage {
         oceanViewPrice: "2457000",
         balconyPrice: "3024000",
         suitePrice: "4158000",
+        platform: "Expedia",
+        bookingUrl: "https://www.expedia.com/harmony-of-the-seas/",
       },
       // 겐팅드림 크루즈 (Dream Cruises)
       {
@@ -219,6 +227,8 @@ export class MemStorage implements IStorage {
         oceanViewPrice: "919230",
         balconyPrice: "1131360",
         suitePrice: "1555620",
+        platform: "GetYourGuide",
+        bookingUrl: "https://www.getyourguide.com/genting-dream-cruise/",
       },
       // 디즈니 어드벤처 크루즈
       {
