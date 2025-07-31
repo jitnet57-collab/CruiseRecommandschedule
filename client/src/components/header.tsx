@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Ship, Menu, Heart, User, LogOut, Settings } from "lucide-react";
+import { Ship, Menu, Heart, User, LogOut, Settings, LogIn, UserCog } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 export function Header() {
@@ -61,19 +61,32 @@ export function Header() {
               <Heart className="h-5 w-5" />
             </Button>
             
-            {/* User Authentication Section */}
+            {/* Login Button */}
+            {!isAuthenticated && !isLoading && (
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={() => window.location.href = '/api/login'}
+                className="text-gray-700 hover:text-ocean-600"
+                title="로그인"
+              >
+                <LogIn className="h-5 w-5" />
+              </Button>
+            )}
+            
+            {/* User Management - Only show when logged in */}
             {isLoading ? (
               <div className="w-8 h-8 bg-gray-200 rounded-full animate-pulse"></div>
             ) : isAuthenticated ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                    <Avatar className="h-8 w-8">
-                      <AvatarImage src={(user as any)?.profileImageUrl || ""} alt={(user as any)?.firstName || "User"} />
-                      <AvatarFallback>
-                        {(user as any)?.firstName?.[0] || (user as any)?.email?.[0] || "U"}
-                      </AvatarFallback>
-                    </Avatar>
+                  <Button 
+                    variant="ghost" 
+                    size="icon"
+                    className="text-gray-700 hover:text-ocean-600"
+                    title="회원 관리"
+                  >
+                    <UserCog className="h-5 w-5" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56" align="end" forceMount>
@@ -105,14 +118,7 @@ export function Header() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-            ) : (
-              <Button 
-                onClick={() => window.location.href = '/api/login'}
-                className="bg-ocean-600 hover:bg-ocean-700 text-white"
-              >
-                로그인
-              </Button>
-            )}
+            ) : null}
             
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
