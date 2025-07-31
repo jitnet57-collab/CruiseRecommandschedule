@@ -281,7 +281,7 @@ export function SearchForm({ onSearch }: SearchFormProps) {
 
         {/* Draggable Filters */}
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">검색 필터 (드래그하여 순서 변경)</h3>
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">검색 필터</h3>
           
           <DndContext
             sensors={sensors}
