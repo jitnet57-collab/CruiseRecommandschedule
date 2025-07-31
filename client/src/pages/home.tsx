@@ -1,0 +1,296 @@
+import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { SearchForm } from "@/components/search-form";
+import { FilterSidebar } from "@/components/filter-sidebar";
+import { CruiseCard } from "@/components/cruise-card";
+import { ComparisonTable } from "@/components/comparison-table";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import type { SearchFormData, FilterState } from "@/lib/types";
+import type { CruiseWithDetails, Destination, CruiseLine } from "@shared/schema";
+import { SORT_OPTIONS } from "@/lib/types";
+
+export default function Home() {
+  const [searchData, setSearchData] = useState<SearchFormData | null>(null);
+  const [filters, setFilters] = useState<FilterState>({
+    priceRange: [],
+    duration: [],
+    cruiseLines: [],
+  });
+  const [sortBy, setSortBy] = useState("recommended");
+  const [comparisonCruises, setComparisonCruises] = useState<CruiseWithDetails[]>([]);
+  const [showComparison, setShowComparison] = useState(false);
+  const { toast } = useToast();
+
+  // Fetch cruises
+  const { data: cruises = [], isLoading: cruisesLoading } = useQuery<CruiseWithDetails[]>({
+    queryKey: ["/api/cruises", searchData, filters],
+    enabled: true,
+  });
+
+  // Fetch destinations
+  const { data: destinations = [] } = useQuery<Destination[]>({
+    queryKey: ["/api/destinations"],
+  });
+
+  // Fetch cruise lines
+  const { data: cruiseLines = [] } = useQuery<CruiseLine[]>({
+    queryKey: ["/api/cruise-lines"],
+  });
+
+  const handleSearch = (data: SearchFormData) => {
+    setSearchData(data);
+  };
+
+  const handleViewDetails = (cruiseId: string) => {
+    const cruise = cruises.find(c => c.id === cruiseId);
+    if (cruise) {
+      if (comparisonCruises.find(c => c.id === cruiseId)) {
+        toast({
+          title: "이미 비교 목록에 있습니다",
+          description: "해당 크루즈는 이미 비교 목록에 추가되어 있습니다.",
+        });
+      } else if (comparisonCruises.length >= 3) {
+        toast({
+          title: "비교 제한",
+          description: "최대 3개의 크루즈까지 비교할 수 있습니다.",
+          variant: "destructive",
+        });
+      } else {
+        setComparisonCruises([...comparisonCruises, cruise]);
+        setShowComparison(true);
+        toast({
+          title: "비교 목록에 추가",
+          description: `${cruise.name}이(가) 비교 목록에 추가되었습니다.`,
+        });
+      }
+    }
+  };
+
+  const handleBooking = async (cruiseId: string) => {
+    try {
+      // In a real app, this would open a booking modal or navigate to booking page
+      toast({
+        title: "예약 기능",
+        description: "실제 예약 기능은 구현 예정입니다.",
+      });
+    } catch (error) {
+      toast({
+        title: "예약 오류",
+        description: "예약 중 오류가 발생했습니다.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const filteredAndSortedCruises = cruises
+    .filter(cruise => {
+      // Apply filters
+      if (filters.priceRange.length > 0) {
+        const price = parseFloat(cruise.price);
+        const matchesPrice = filters.priceRange.some(range => {
+          const [min, max] = range.split('-').map(Number);
+          return price >= min && price <= max;
+        });
+        if (!matchesPrice) return false;
+      }
+
+      if (filters.duration.length > 0) {
+        const matchesDuration = filters.duration.some(range => {
+          const [min, max] = range.split('-').map(Number);
+          return cruise.duration >= min && cruise.duration <= max;
+        });
+        if (!matchesDuration) return false;
+      }
+
+      if (filters.cruiseLines.length > 0) {
+        if (!filters.cruiseLines.includes(cruise.cruiseLineId)) return false;
+      }
+
+      return true;
+    })
+    .sort((a, b) => {
+      switch (sortBy) {
+        case "price_asc":
+          return parseFloat(a.price) - parseFloat(b.price);
+        case "price_desc":
+          return parseFloat(b.price) - parseFloat(a.price);
+        case "rating":
+          return parseFloat(b.rating) - parseFloat(a.rating);
+        default:
+          return b.isPopular ? 1 : -1;
+      }
+    });
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section */}
+      <section className="relative ocean-gradient text-white">
+        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-6xl font-bold mb-6">
+              완벽한 크루즈 여행을<br/>찾아보세요
+            </h2>
+            <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto">
+              전 세계 크루즈선사의 상품을 한 곳에서 비교하고 최적의 가격으로 예약하세요
+            </p>
+          </div>
+          
+          <SearchForm onSearch={handleSearch} />
+        </div>
+      </section>
+
+      {/* Search Results */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Filters Sidebar */}
+          <div className="lg:w-1/4">
+            <FilterSidebar 
+              filters={filters} 
+              onFiltersChange={setFilters}
+              cruiseLines={cruiseLines}
+            />
+          </div>
+
+          {/* Results */}
+          <div className="lg:w-3/4">
+            {/* Results Header */}
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">
+                  검색 결과 <span className="text-lg font-normal text-gray-600">({filteredAndSortedCruises.length}개)</span>
+                </h2>
+                {searchData && (
+                  <p className="text-gray-600 mt-1">
+                    {searchData.destination && `${searchData.destination} 크루즈`}
+                    {searchData.passengers && ` • ${searchData.passengers}명`}
+                  </p>
+                )}
+              </div>
+              <div className="flex items-center space-x-4 mt-4 sm:mt-0">
+                <span className="text-sm text-gray-600">정렬:</span>
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-40">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SORT_OPTIONS.map(option => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            {/* Cruise Cards */}
+            <div className="space-y-6">
+              {cruisesLoading ? (
+                // Loading skeletons
+                [...Array(3)].map((_, i) => (
+                  <Card key={i} className="overflow-hidden">
+                    <div className="md:flex">  
+                      <div className="md:w-1/3">
+                        <Skeleton className="w-full h-48 md:h-full" />
+                      </div>
+                      <div className="md:w-2/3 p-6">
+                        <Skeleton className="h-6 w-3/4 mb-2" />
+                        <Skeleton className="h-4 w-1/2 mb-4" />
+                        <div className="grid grid-cols-4 gap-4 mb-4">
+                          {[...Array(4)].map((_, j) => (
+                            <Skeleton key={j} className="h-16" />
+                          ))}
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <Skeleton className="h-8 w-32" />
+                          <Skeleton className="h-10 w-24" />
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                ))
+              ) : filteredAndSortedCruises.length > 0 ? (
+                filteredAndSortedCruises.map((cruise) => (
+                  <CruiseCard
+                    key={cruise.id}
+                    cruise={cruise}
+                    onViewDetails={handleViewDetails}
+                  />
+                ))
+              ) : (
+                <Card>
+                  <CardContent className="py-8 text-center">
+                    <p className="text-gray-500">검색 조건에 맞는 크루즈가 없습니다.</p>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      {showComparison && comparisonCruises.length > 0 && (
+        <section className="bg-white py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-900">선택된 크루즈 비교</h2>
+              <Button 
+                variant="outline"
+                onClick={() => {
+                  setComparisonCruises([]);
+                  setShowComparison(false);
+                }}
+              >
+                비교 목록 초기화
+              </Button>
+            </div>
+            <ComparisonTable 
+              cruises={comparisonCruises} 
+              onBook={handleBooking}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Popular Destinations */}
+      <section className="bg-gray-50 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">인기 여행지</h2>
+            <p className="text-gray-600 text-lg">가장 많이 선택받는 크루즈 여행지를 확인해보세요</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {destinations.map((destination) => (
+              <Card key={destination.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+                <div className="w-full h-48 bg-gradient-to-br from-ocean-200 to-ocean-400 flex items-center justify-center">
+                  <div className="text-white text-center">
+                    <div className="text-4xl mb-2">🌊</div>
+                    <p className="text-sm opacity-90">{destination.name}</p>
+                  </div>
+                </div>
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{destination.name}</h3>
+                  <p className="text-gray-600 text-sm mb-4">{destination.description}</p>
+                  <div className="flex justify-between items-center">
+                    <span className="ocean-text font-medium">{destination.cruiseCount}개 크루즈</span>
+                    <span className="text-sm text-gray-500">
+                      ₩{parseInt(destination.startPrice || "0").toLocaleString()}부터
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

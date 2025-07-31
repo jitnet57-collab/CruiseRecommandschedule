@@ -1,0 +1,252 @@
+import { type CruiseLine, type InsertCruiseLine, type Destination, type InsertDestination, type Cruise, type InsertCruise, type CruiseWithDetails, type Booking, type InsertBooking, type SearchFilters } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  // Cruise Lines
+  getCruiseLines(): Promise<CruiseLine[]>;
+  getCruiseLine(id: string): Promise<CruiseLine | undefined>;
+  createCruiseLine(cruiseLine: InsertCruiseLine): Promise<CruiseLine>;
+
+  // Destinations
+  getDestinations(): Promise<Destination[]>;
+  getDestination(id: string): Promise<Destination | undefined>;
+  createDestination(destination: InsertDestination): Promise<Destination>;
+
+  // Cruises
+  getCruises(filters?: SearchFilters): Promise<CruiseWithDetails[]>;
+  getCruise(id: string): Promise<CruiseWithDetails | undefined>;
+  createCruise(cruise: InsertCruise): Promise<Cruise>;
+  getPopularCruises(): Promise<CruiseWithDetails[]>;
+
+  // Bookings
+  createBooking(booking: InsertBooking): Promise<Booking>;
+  getBooking(id: string): Promise<Booking | undefined>;
+}
+
+export class MemStorage implements IStorage {
+  private cruiseLines: Map<string, CruiseLine>;
+  private destinations: Map<string, Destination>;
+  private cruises: Map<string, Cruise>;
+  private bookings: Map<string, Booking>;
+
+  constructor() {
+    this.cruiseLines = new Map();
+    this.destinations = new Map();
+    this.cruises = new Map();
+    this.bookings = new Map();
+    this.seedData();
+  }
+
+  private seedData() {
+    // Seed cruise lines
+    const cruiseLineData = [
+      { name: "로열 캐리비안", logo: "", description: "세계 최대 크루즈선사" },
+      { name: "MSC 크루즈", logo: "", description: "유럽 스타일의 럭셔리 크루즈" },
+      { name: "노르웨이안 크루즈", logo: "", description: "자유로운 스타일의 크루즈" },
+      { name: "프린세스 크루즈", logo: "", description: "프리미엄 크루즈 경험" },
+    ];
+
+    cruiseLineData.forEach(line => {
+      const id = randomUUID();
+      this.cruiseLines.set(id, { id, ...line });
+    });
+
+    // Seed destinations
+    const destinationData = [
+      { name: "지중해", region: "Europe", description: "이탈리아, 스페인, 그리스의 아름다운 항구 도시들을 탐험하세요", image: "", cruiseCount: 47, startPrice: "1200000" },
+      { name: "카리브해", region: "Caribbean", description: "열대 낙원의 아름다운 섬들과 맑은 바다를 만나보세요", image: "", cruiseCount: 62, startPrice: "1450000" },
+      { name: "북유럽", region: "Northern Europe", description: "노르웨이 피오르드와 발틱해의 장엄한 자연을 경험하세요", image: "", cruiseCount: 28, startPrice: "2100000" },
+      { name: "알래스카", region: "Alaska", description: "빙하와 야생동물의 장관을 감상할 수 있는 특별한 여행", image: "", cruiseCount: 19, startPrice: "2800000" },
+    ];
+
+    destinationData.forEach(dest => {
+      const id = randomUUID();
+      this.destinations.set(id, { id, ...dest });
+    });
+
+    // Seed cruises
+    const cruiseLineIds = Array.from(this.cruiseLines.keys());
+    const destinationIds = Array.from(this.destinations.keys());
+
+    const cruiseData = [
+      {
+        name: "하모니 오브 더 시즈",
+        cruiseLineId: cruiseLineIds[0],
+        destinationId: destinationIds[0],
+        route: "바르셀로나 → 로마 → 나폴리 → 마르세유",
+        duration: 8,
+        capacity: 6780,
+        price: "1890000",
+        originalPrice: "2220000",
+        discount: 15,
+        rating: "4.8",
+        reviewCount: 2347,
+        cabinType: "내부 객실",
+        image: "",
+        amenities: ["수영장 4개", "레스토랑 20개", "쇼핑몰", "아이스링크"],
+        departureDate: new Date("2024-06-15"),
+        departurePort: "바르셀로나",
+        inclusions: ["모든 식사", "엔터테인먼트", "키즈클럽"],
+        isPopular: true,
+        availableSpots: 150,
+      },
+      {
+        name: "MSC 시사이드",
+        cruiseLineId: cruiseLineIds[1],
+        destinationId: destinationIds[0],
+        route: "베니스 → 두브로브니크 → 코르푸 → 바리",
+        duration: 7,
+        capacity: 5179,
+        price: "2450000",
+        originalPrice: "2450000",
+        discount: 0,
+        rating: "4.6",
+        reviewCount: 1892,
+        cabinType: "발코니 객실",
+        image: "",
+        amenities: ["수영장 3개", "레스토랑 15개", "스파", "카지노"],
+        departureDate: new Date("2024-07-20"),
+        departurePort: "베니스",
+        inclusions: ["모든 식사", "와이파이", "포트차지"],
+        isPopular: false,
+        availableSpots: 75,
+      },
+      {
+        name: "노르웨이안 에픽",
+        cruiseLineId: cruiseLineIds[2],
+        destinationId: destinationIds[0],
+        route: "로마 → 플로렌스 → 칸 → 팔마 → 바르셀로나",
+        duration: 9,
+        capacity: 4100,
+        price: "2120000",
+        originalPrice: "2120000",
+        discount: 0,
+        rating: "4.7",
+        reviewCount: 3156,
+        cabinType: "해양뷰 객실",
+        image: "",
+        amenities: ["수영장 5개", "레스토랑 18개", "볼링장", "록클라이밍"],
+        departureDate: new Date("2024-08-10"),
+        departurePort: "로마",
+        inclusions: ["모든 식사", "음료패키지", "와이파이"],
+        isPopular: true,
+        availableSpots: 200,
+      }
+    ];
+
+    cruiseData.forEach(cruise => {
+      const id = randomUUID();
+      this.cruises.set(id, { id, ...cruise });
+    });
+  }
+
+  async getCruiseLines(): Promise<CruiseLine[]> {
+    return Array.from(this.cruiseLines.values());
+  }
+
+  async getCruiseLine(id: string): Promise<CruiseLine | undefined> {
+    return this.cruiseLines.get(id);
+  }
+
+  async createCruiseLine(insertCruiseLine: InsertCruiseLine): Promise<CruiseLine> {
+    const id = randomUUID();
+    const cruiseLine: CruiseLine = { ...insertCruiseLine, id };
+    this.cruiseLines.set(id, cruiseLine);
+    return cruiseLine;
+  }
+
+  async getDestinations(): Promise<Destination[]> {
+    return Array.from(this.destinations.values());
+  }
+
+  async getDestination(id: string): Promise<Destination | undefined> {
+    return this.destinations.get(id);
+  }
+
+  async createDestination(insertDestination: InsertDestination): Promise<Destination> {
+    const id = randomUUID();
+    const destination: Destination = { ...insertDestination, id };
+    this.destinations.set(id, destination);
+    return destination;
+  }
+
+  async getCruises(filters?: SearchFilters): Promise<CruiseWithDetails[]> {
+    let results = Array.from(this.cruises.values());
+
+    if (filters) {
+      if (filters.destination) {
+        results = results.filter(cruise => {
+          const destination = this.destinations.get(cruise.destinationId);
+          return destination?.name.includes(filters.destination!) || destination?.region.includes(filters.destination!);
+        });
+      }
+      
+      if (filters.cruiseLineId) {
+        results = results.filter(cruise => cruise.cruiseLineId === filters.cruiseLineId);
+      }
+      
+      if (filters.duration) {
+        results = results.filter(cruise => cruise.duration === filters.duration);
+      }
+      
+      if (filters.minPrice) {
+        results = results.filter(cruise => parseFloat(cruise.price) >= filters.minPrice!);
+      }
+      
+      if (filters.maxPrice) {
+        results = results.filter(cruise => parseFloat(cruise.price) <= filters.maxPrice!);
+      }
+
+      if (filters.departurePort) {
+        results = results.filter(cruise => cruise.departurePort.includes(filters.departurePort!));
+      }
+    }
+
+    // Add cruise line and destination details
+    return results.map(cruise => ({
+      ...cruise,
+      cruiseLine: this.cruiseLines.get(cruise.cruiseLineId)!,
+      destination: this.destinations.get(cruise.destinationId)!,
+    }));
+  }
+
+  async getCruise(id: string): Promise<CruiseWithDetails | undefined> {
+    const cruise = this.cruises.get(id);
+    if (!cruise) return undefined;
+
+    return {
+      ...cruise,
+      cruiseLine: this.cruiseLines.get(cruise.cruiseLineId)!,
+      destination: this.destinations.get(cruise.destinationId)!,
+    };
+  }
+
+  async createCruise(insertCruise: InsertCruise): Promise<Cruise> {
+    const id = randomUUID();
+    const cruise: Cruise = { ...insertCruise, id };
+    this.cruises.set(id, cruise);
+    return cruise;
+  }
+
+  async getPopularCruises(): Promise<CruiseWithDetails[]> {
+    const popular = Array.from(this.cruises.values()).filter(cruise => cruise.isPopular);
+    return popular.map(cruise => ({
+      ...cruise,
+      cruiseLine: this.cruiseLines.get(cruise.cruiseLineId)!,
+      destination: this.destinations.get(cruise.destinationId)!,
+    }));
+  }
+
+  async createBooking(insertBooking: InsertBooking): Promise<Booking> {
+    const id = randomUUID();
+    const booking: Booking = { ...insertBooking, id, createdAt: new Date() };
+    this.bookings.set(id, booking);
+    return booking;
+  }
+
+  async getBooking(id: string): Promise<Booking | undefined> {
+    return this.bookings.get(id);
+  }
+}
+
+export const storage = new MemStorage();
