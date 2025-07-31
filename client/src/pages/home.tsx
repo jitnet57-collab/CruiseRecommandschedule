@@ -97,18 +97,60 @@ export default function Home() {
 
   const filteredAndSortedCruises = cruises
     .filter(cruise => {
-      // Search-based filtering
+      // Search-based filtering - 향상된 유사 검색
       if (searchData?.departurePort && searchData.departurePort !== "all" && searchData.departurePort !== "") {
-        // Check if cruise route includes the departure port or similar destinations
-        const routeMatches = cruise.route.toLowerCase().includes(searchData.departurePort.toLowerCase()) ||
-                           cruise.departurePort.toLowerCase().includes(searchData.departurePort.toLowerCase());
+        const searchTerm = searchData.departurePort.toLowerCase();
+        const routeMatches = cruise.route.toLowerCase().includes(searchTerm) ||
+                           cruise.departurePort.toLowerCase().includes(searchTerm) ||
+                           // 부분 일치 검색
+                           searchTerm.split(' ').some(word => 
+                             cruise.route.toLowerCase().includes(word) || 
+                             cruise.departurePort.toLowerCase().includes(word)
+                           );
         if (!routeMatches) return false;
       }
 
       if (searchData?.destination && searchData.destination !== "all" && searchData.destination !== "") {
-        // Check if cruise route includes the destination or similar destinations
-        const destinationMatches = cruise.route.toLowerCase().includes(searchData.destination.toLowerCase()) ||
-                                 cruise.destination.name.toLowerCase().includes(searchData.destination.toLowerCase());
+        const searchTerm = searchData.destination.toLowerCase();
+        const destinationMatches = 
+          cruise.route.toLowerCase().includes(searchTerm) ||
+          cruise.destination.name.toLowerCase().includes(searchTerm) ||
+          cruise.destination.region.toLowerCase().includes(searchTerm) ||
+          cruise.name.toLowerCase().includes(searchTerm) ||
+          cruise.cruiseLine.name.toLowerCase().includes(searchTerm) ||
+          // 키워드 기반 유사 검색
+          (searchTerm.includes('지중해') && (cruise.destination.region.includes('지중해') || cruise.route.includes('지중해'))) ||
+          (searchTerm.includes('카리브') && (cruise.destination.region.includes('카리브') || cruise.route.includes('카리브'))) ||
+          (searchTerm.includes('북유럽') && (cruise.destination.region.includes('북유럽') || cruise.route.includes('북유럽'))) ||
+          (searchTerm.includes('알래스카') && (cruise.destination.region.includes('알래스카') || cruise.route.includes('알래스카'))) ||
+          (searchTerm.includes('동남아') && (cruise.destination.region.includes('동남아') || cruise.route.includes('동남아'))) ||
+          (searchTerm.includes('아시아') && (cruise.destination.region.includes('아시아') || cruise.route.includes('아시아'))) ||
+          (searchTerm.includes('노르웨이') && (cruise.destination.region.includes('노르웨이') || cruise.route.includes('노르웨이'))) ||
+          (searchTerm.includes('발리') && (cruise.destination.name.includes('발리') || cruise.route.includes('발리'))) ||
+          (searchTerm.includes('일본') && (cruise.destination.name.includes('일본') || cruise.route.includes('일본'))) ||
+          (searchTerm.includes('그리스') && (cruise.destination.name.includes('그리스') || cruise.route.includes('그리스'))) ||
+          (searchTerm.includes('이탈리아') && (cruise.destination.name.includes('이탈리아') || cruise.route.includes('이탈리아'))) ||
+          // 일정 관련 키워드
+          (searchTerm.includes('7일') && cruise.duration.toString().includes('7')) ||
+          (searchTerm.includes('10일') && cruise.duration.toString().includes('10')) ||
+          (searchTerm.includes('14일') && cruise.duration.toString().includes('14')) ||
+          (searchTerm.includes('주말') && cruise.duration <= 3) ||
+          (searchTerm.includes('단기') && cruise.duration <= 7) ||
+          (searchTerm.includes('장기') && cruise.duration >= 10) ||
+          // 크루즈 라인 이름 부분 일치
+          (searchTerm.includes('로얄') && cruise.cruiseLine.name.includes('로얄')) ||
+          (searchTerm.includes('노르웨이안') && cruise.cruiseLine.name.includes('노르웨이안')) ||
+          (searchTerm.includes('celebrity') && cruise.cruiseLine.name.toLowerCase().includes('celebrity')) ||
+          (searchTerm.includes('msc') && cruise.cruiseLine.name.toLowerCase().includes('msc')) ||
+          // 부분 일치 검색 - 단어별로 분리해서 검색
+          searchTerm.split(' ').some(word => 
+            word.length > 2 && (
+              cruise.route.toLowerCase().includes(word) || 
+              cruise.destination.name.toLowerCase().includes(word) ||
+              cruise.destination.region.toLowerCase().includes(word) ||
+              cruise.name.toLowerCase().includes(word)
+            )
+          );
         if (!destinationMatches) return false;
       }
 
