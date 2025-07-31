@@ -50,73 +50,95 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
     <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
       <div className="md:flex">
         <div className="md:w-1/3">
-          <div className="w-full h-48 md:h-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center relative overflow-hidden">
-            {/* 크루즈선 실사 이미지 SVG */}
-            <svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 300 200"
-              className="absolute inset-0"
-              preserveAspectRatio="xMidYMid slice"
-            >
-              {/* 바다 배경 */}
-              <defs>
-                <linearGradient id="seaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#3B82F6"/>
-                  <stop offset="50%" stopColor="#1E40AF"/>
-                  <stop offset="100%" stopColor="#1E3A8A"/>
-                </linearGradient>
-                <pattern id="waves" x="0" y="0" width="40" height="10" patternUnits="userSpaceOnUse">
-                  <path d="M0,5 Q10,0 20,5 T40,5" stroke="rgba(255,255,255,0.2)" strokeWidth="1" fill="none"/>
-                </pattern>
-              </defs>
-              
-              {/* 바다 */}
-              <rect width="100%" height="100%" fill="url(#seaGradient)"/>
-              <rect width="100%" height="100%" fill="url(#waves)" opacity="0.3"/>
-              
-              {/* 크루즈선 본체 */}
-              <g transform="translate(50,80)">
-                {/* 선체 */}
-                <ellipse cx="100" cy="40" rx="120" ry="25" fill="#FFFFFF"/>
-                <rect x="20" y="15" width="160" height="25" rx="12" fill="#F8FAFC"/>
-                
-                {/* 상부 구조물 */}
-                <rect x="40" y="-5" width="120" height="20" rx="8" fill="#E2E8F0"/>
-                <rect x="60" y="-20" width="80" height="15" rx="6" fill="#CBD5E1"/>
-                <rect x="80" y="-30" width="40" height="10" rx="4" fill="#94A3B8"/>
-                
-                {/* 객실 창문들 */}
-                {[...Array(12)].map((_, i) => (
-                  <rect key={i} x={30 + i * 12} y="20" width="8" height="6" rx="1" fill="#3B82F6" opacity="0.8"/>
-                ))}
-                {[...Array(8)].map((_, i) => (
-                  <rect key={i} x={50 + i * 12} y="5" width="6" height="4" rx="1" fill="#1E40AF" opacity="0.6"/>
-                ))}
-                
-                {/* 굴뚝 */}
-                <rect x="90" y="-40" width="8" height="15" rx="2" fill="#EF4444"/>
-                <rect x="110" y="-40" width="8" height="15" rx="2" fill="#EF4444"/>
-                
-                {/* 연기 */}
-                <circle cx="94" cy="-45" r="3" fill="#F3F4F6" opacity="0.7"/>
-                <circle cx="96" cy="-50" r="2" fill="#F3F4F6" opacity="0.5"/>
-                <circle cx="114" cy="-45" r="3" fill="#F3F4F6" opacity="0.7"/>
-                <circle cx="116" cy="-50" r="2" fill="#F3F4F6" opacity="0.5"/>
-              </g>
-              
-              {/* 물보라 효과 */}
-              <g opacity="0.4">
-                <circle cx="50" cy="130" r="2" fill="#FFFFFF"/>
-                <circle cx="55" cy="135" r="1.5" fill="#FFFFFF"/>
-                <circle cx="250" cy="130" r="2" fill="#FFFFFF"/>
-                <circle cx="245" cy="135" r="1.5" fill="#FFFFFF"/>
-              </g>
-            </svg>
+          <div 
+            className="w-full h-48 md:h-full relative overflow-hidden bg-cover bg-center"
+            style={{
+              backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url("data:image/svg+xml,${encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+                  <defs>
+                    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#87CEEB"/>
+                      <stop offset="100%" stop-color="#4682B4"/>
+                    </linearGradient>
+                    <linearGradient id="sea" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#4682B4"/>
+                      <stop offset="100%" stop-color="#191970"/>
+                    </linearGradient>
+                  </defs>
+                  
+                  <!-- Sky -->
+                  <rect width="800" height="300" fill="url(#sky)"/>
+                  
+                  <!-- Sea -->
+                  <rect y="300" width="800" height="300" fill="url(#sea)"/>
+                  
+                  <!-- Clouds -->
+                  <ellipse cx="150" cy="80" rx="30" ry="15" fill="white" opacity="0.8"/>
+                  <ellipse cx="170" cy="75" rx="25" ry="12" fill="white" opacity="0.8"/>
+                  <ellipse cx="650" cy="100" rx="40" ry="20" fill="white" opacity="0.7"/>
+                  
+                  <!-- Cruise Ship -->
+                  <g transform="translate(200, 200)">
+                    <!-- Hull -->
+                    <ellipse cx="200" cy="120" rx="180" ry="30" fill="#FFFFFF"/>
+                    <rect x="50" y="90" width="300" height="30" rx="15" fill="#F0F8FF"/>
+                    
+                    <!-- Ship levels -->
+                    <rect x="80" y="60" width="240" height="30" rx="10" fill="#E6F3FF"/>
+                    <rect x="100" y="30" width="200" height="30" rx="8" fill="#DDEEFF"/>
+                    <rect x="120" y="0" width="160" height="30" rx="6" fill="#CCE5FF"/>
+                    <rect x="140" y="-25" width="120" height="25" rx="4" fill="#BBDDFF"/>
+                    
+                    <!-- Windows -->
+                    ${Array.from({length: 20}, (_, i) => `<rect x="${70 + i * 12}" y="95" width="8" height="8" rx="1" fill="#4169E1" opacity="0.8"/>`).join('')}
+                    ${Array.from({length: 16}, (_, i) => `<rect x="${90 + i * 12}" y="65" width="6" height="6" rx="1" fill="#4169E1" opacity="0.7"/>`).join('')}
+                    ${Array.from({length: 12}, (_, i) => `<rect x="${110 + i * 12}" y="35" width="6" height="6" rx="1" fill="#4169E1" opacity="0.6"/>`).join('')}
+                    
+                    <!-- Bridge -->
+                    <rect x="180" y="-35" width="40" height="15" rx="3" fill="#ADD8E6"/>
+                    
+                    <!-- Funnels -->
+                    <rect x="160" y="-50" width="12" height="25" rx="2" fill="#FF6347"/>
+                    <rect x="190" y="-50" width="12" height="25" rx="2" fill="#FF6347"/>
+                    <rect x="220" y="-50" width="12" height="25" rx="2" fill="#FF6347"/>
+                    
+                    <!-- Smoke -->
+                    <circle cx="166" cy="-55" r="4" fill="#F5F5F5" opacity="0.8"/>
+                    <circle cx="164" cy="-65" r="3" fill="#F5F5F5" opacity="0.6"/>
+                    <circle cx="196" cy="-55" r="4" fill="#F5F5F5" opacity="0.8"/>
+                    <circle cx="226" cy="-55" r="4" fill="#F5F5F5" opacity="0.8"/>
+                    
+                    <!-- Deck details -->
+                    <rect x="120" y="75" width="160" height="4" fill="#8FBC8F"/>
+                    <circle cx="150" cy="77" r="8" fill="#FFD700" opacity="0.7"/>
+                    <circle cx="250" cy="77" r="8" fill="#FFD700" opacity="0.7"/>
+                  </g>
+                  
+                  <!-- Wake -->
+                  <path d="M 50 400 Q 100 380 150 400 Q 200 420 250 400 Q 300 380 350 400" 
+                        stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
+                  <path d="M 450 420 Q 500 400 550 420 Q 600 440 650 420 Q 700 400 750 420" 
+                        stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
+                  
+                  <!-- Water reflections -->
+                  <ellipse cx="400" cy="450" rx="150" ry="20" fill="white" opacity="0.1"/>
+                </svg>
+              `)}")`,
+            }}
+          >
+            {/* 크루즈선 타입별 배지 */}
+            <div className="absolute top-4 right-4">
+              <div className="bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs font-medium">
+                {cruise.cruiseLine.name}
+              </div>
+            </div>
             
-            {/* 오버레이 텍스트 */}
-            <div className="absolute bottom-4 left-4 text-white z-10">
-              <p className="text-xs font-medium opacity-90">{cruise.cruiseLine.name}</p>
+            {/* 하단 정보 오버레이 */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+              <div className="text-white">
+                <p className="text-sm font-medium">{cruise.name}</p>
+                <p className="text-xs opacity-80">{cruise.duration}일 {cruise.duration - 1}박</p>
+              </div>
             </div>
           </div>
         </div>
