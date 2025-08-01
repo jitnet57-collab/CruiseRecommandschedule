@@ -85,55 +85,79 @@ export default function Landing() {
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden">
-        {/* Background Image Overlay */}
+        {/* Primary Background: Icon of the Seas */}
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1920&h=1080&fit=crop&crop=center')`
+            backgroundImage: `url('/attached_assets/아이콘 오브 더 시즈_1754015710855.jpg')`
           }}
         ></div>
         
-        {/* Secondary Cruise Image - Right Side */}
+        {/* Secondary Background: Scuba Diving (Left Side) */}
         <div 
-          className="absolute right-0 top-1/4 w-1/3 h-2/3 bg-cover bg-center bg-no-repeat opacity-20 transform translate-x-10 hidden lg:block"
+          className="absolute left-0 top-0 w-2/5 h-full bg-cover bg-center bg-no-repeat opacity-25 mix-blend-overlay hidden lg:block"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=1200&fit=crop&crop=center')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=1200&fit=crop&crop=left')`
           }}
         ></div>
         
-        {/* Gradient Overlays for Better Text Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-transparent to-slate-900/60"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+        {/* Layered Gradient Overlays for Better Text Contrast and Visual Blending */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-blue-900/40 to-indigo-900/70"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-blue-900/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-cyan-900/20 to-blue-900/40"></div>
         
-        {/* Animated Wave Effect */}
+        {/* Enhanced Animated Wave Effect */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg className="w-full h-20 md:h-32" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <svg className="w-full h-24 md:h-40" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="waveGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="rgba(14,165,233,0.3)" />
+                <stop offset="50%" stopColor="rgba(59,130,246,0.2)" />
+                <stop offset="100%" stopColor="rgba(99,102,241,0.15)" />
+              </linearGradient>
+              <linearGradient id="waveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="rgba(6,182,212,0.25)" />
+                <stop offset="100%" stopColor="rgba(59,130,246,0.1)" />
+              </linearGradient>
+            </defs>
             <path
               d="M0,60 C300,120 600,0 900,60 C1050,90 1150,30 1200,60 L1200,120 L0,120 Z"
-              fill="rgba(14,165,233,0.2)"
+              fill="url(#waveGradient1)"
               className="animate-pulse"
             />
             <path
               d="M0,80 C300,140 600,20 900,80 C1050,110 1150,50 1200,80 L1200,120 L0,120 Z"
-              fill="rgba(59,130,246,0.15)"
+              fill="url(#waveGradient2)"
               className="animate-pulse"
-              style={{ animationDelay: '1s' }}
+              style={{ animationDelay: '1.5s' }}
             />
             <path
               d="M0,100 C300,160 600,40 900,100 C1050,130 1150,70 1200,100 L1200,120 L0,120 Z"
-              fill="rgba(99,102,241,0.1)"
+              fill="rgba(34,211,238,0.08)"
               className="animate-pulse"
-              style={{ animationDelay: '2s' }}
+              style={{ animationDelay: '3s' }}
             />
           </svg>
         </div>
         
-        {/* Floating Cruise Icons */}
-        <div className="absolute top-20 right-20 opacity-10 animate-bounce hidden xl:block">
-          <Ship className="w-16 h-16 text-cyan-300" />
+        {/* Floating Maritime Icons with Glow Effects */}
+        <div className="absolute top-20 right-20 opacity-15 animate-bounce hidden xl:block">
+          <div className="relative">
+            <Ship className="w-16 h-16 text-cyan-300 drop-shadow-2xl" />
+            <div className="absolute inset-0 bg-cyan-300/30 blur-xl rounded-full animate-pulse"></div>
+          </div>
         </div>
-        <div className="absolute top-40 left-20 opacity-10 animate-pulse hidden xl:block">
-          <Anchor className="w-12 h-12 text-blue-300" />
+        <div className="absolute top-40 left-20 opacity-15 animate-pulse hidden xl:block">
+          <div className="relative">
+            <Anchor className="w-12 h-12 text-blue-300 drop-shadow-xl" />
+            <div className="absolute inset-0 bg-blue-300/20 blur-lg rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
+          </div>
+        </div>
+        <div className="absolute bottom-40 right-32 opacity-10 animate-bounce hidden xl:block" style={{ animationDelay: '2s' }}>
+          <div className="relative">
+            <Compass className="w-10 h-10 text-teal-300 drop-shadow-lg" />
+            <div className="absolute inset-0 bg-teal-300/20 blur-md rounded-full animate-pulse" style={{ animationDelay: '2.5s' }}></div>
+          </div>
         </div>
 
         <div className="container mx-auto px-4 relative z-20">
@@ -175,44 +199,61 @@ export default function Landing() {
           {/* Main Content */}
           <div className="text-center py-20 md:py-32 relative">
             <div className="mb-8">
-              <h2 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white via-blue-100 to-cyan-200 bg-clip-text text-transparent leading-tight drop-shadow-2xl">
+              <h2 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white via-cyan-100 to-blue-200 bg-clip-text text-transparent leading-tight drop-shadow-2xl">
                 바다 위의
                 <br />
                 <span className="relative">
                   특별한 여행
-                  <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-3xl rounded-full"></div>
+                  <div className="absolute -inset-6 bg-gradient-to-r from-cyan-400/30 to-blue-500/30 blur-3xl rounded-full animate-pulse"></div>
                 </span>
               </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mb-6 shadow-lg"></div>
+              <div className="flex justify-center items-center gap-4 mb-6">
+                <div className="w-16 h-1 bg-gradient-to-r from-transparent to-cyan-400 shadow-lg"></div>
+                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 shadow-2xl animate-pulse"></div>
+                <div className="w-16 h-1 bg-gradient-to-l from-transparent to-blue-500 shadow-lg"></div>
+              </div>
             </div>
             
-            <p className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-light leading-relaxed">
+            <div className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-light leading-relaxed">
               세계 최고의 크루즈 선사들과 함께하는
               <br />
-              <span className="text-cyan-300 font-semibold">꿈같은 바다 여행</span>을 시작하세요
-            </p>
+              <span className="relative text-transparent bg-gradient-to-r from-cyan-300 via-blue-300 to-teal-300 bg-clip-text font-semibold">
+                꿈같은 바다 여행
+                <div className="absolute -inset-2 bg-gradient-to-r from-cyan-300/20 to-blue-300/20 blur-lg rounded-lg"></div>
+              </span>을 시작하세요
+            </div>
 
             {/* Search Form */}
             <div className="max-w-4xl mx-auto mb-16 relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-2xl rounded-3xl"></div>
-              <div className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-2xl shadow-2xl p-8">
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/25 via-blue-500/20 to-teal-500/25 blur-2xl rounded-3xl animate-pulse"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-cyan-300/10 rounded-2xl"></div>
+              <div className="relative bg-white/15 backdrop-blur-xl border border-white/40 rounded-2xl shadow-2xl p-8">
                 <SearchForm onSearch={handleSearch} />
               </div>
             </div>
 
             {/* Stats Section */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-cyan-300 mb-2">200+</div>
-                <div className="text-lg text-gray-300">크루즈 선사</div>
+              <div className="text-center relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
+                <div className="relative bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                  <div className="text-4xl md:text-5xl font-bold text-transparent bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text mb-2">200+</div>
+                  <div className="text-lg text-gray-200">크루즈 선사</div>
+                </div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-blue-300 mb-2">1000+</div>
-                <div className="text-lg text-gray-300">여행 상품</div>
+              <div className="text-center relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-teal-500/10 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
+                <div className="relative bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                  <div className="text-4xl md:text-5xl font-bold text-transparent bg-gradient-to-r from-blue-300 to-teal-400 bg-clip-text mb-2">1000+</div>
+                  <div className="text-lg text-gray-200">여행 상품</div>
+                </div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-indigo-300 mb-2">100K+</div>
-                <div className="text-lg text-gray-300">만족한 고객</div>
+              <div className="text-center relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-teal-500/10 to-indigo-500/10 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
+                <div className="relative bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                  <div className="text-4xl md:text-5xl font-bold text-transparent bg-gradient-to-r from-teal-300 to-indigo-400 bg-clip-text mb-2">100K+</div>
+                  <div className="text-lg text-gray-200">만족한 고객</div>
+                </div>
               </div>
             </div>
           </div>
