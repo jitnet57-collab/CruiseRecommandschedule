@@ -14,6 +14,63 @@ interface CruiseCardProps {
 export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
+  // 선사별 실제 크루즈선 이미지 URL 매핑
+  const getCruiseShipImage = () => {
+    const cruiseLineName = cruise.cruiseLine.name.toLowerCase();
+    const shipName = cruise.name.toLowerCase();
+    
+    // 로얄 캐리비안
+    if (cruiseLineName.includes('royal caribbean')) {
+      if (shipName.includes('마리너') || shipName.includes('mariner')) {
+        return 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop';
+      }
+      if (shipName.includes('보이저') || shipName.includes('voyager')) {
+        return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop';
+      }
+      if (shipName.includes('볼텍스') || shipName.includes('vortex')) {
+        return 'https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=600&fit=crop';
+      }
+      return 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop';
+    }
+    
+    // 노르웨이안 크루즈 라인
+    if (cruiseLineName.includes('norwegian')) {
+      if (shipName.includes('에픽') || shipName.includes('epic')) {
+        return 'https://images.unsplash.com/photo-1548781721-c61d8da5b4cb?w=800&h=600&fit=crop';
+      }
+      return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop';
+    }
+    
+    // MSC 크루즈
+    if (cruiseLineName.includes('msc')) {
+      return 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop';
+    }
+    
+    // 프린세스 크루즈
+    if (cruiseLineName.includes('princess')) {
+      return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop';
+    }
+    
+    // 아시아 크루즈선
+    if (cruiseLineName.includes('dream') || cruiseLineName.includes('world') || cruiseLineName.includes('star')) {
+      if (shipName.includes('드림') || shipName.includes('dream')) {
+        return 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop';
+      }
+      if (shipName.includes('아시아') || shipName.includes('asia')) {
+        return 'https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=800&h=600&fit=crop';
+      }
+      return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop';
+    }
+    
+    // 클룩 플랫폼 크루즈 (주로 아시아 지역)
+    if (cruise.platform === 'Klook') {
+      return 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&h=600&fit=crop';
+    }
+    
+    // 기본 크루즈선 이미지
+    return 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop';
+  };
+
   const formatPrice = (price: string) => {
     return `₩${parseInt(price).toLocaleString()}`;
   };
@@ -51,37 +108,29 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
       <div className="md:flex">
         <div className="md:w-1/3">
           <div className="w-full h-48 md:h-full relative overflow-hidden">
-            {cruise.image ? (
-              <img 
-                src={`${cruise.image}&t=${Date.now()}`}
-                alt={cruise.name}
-                className="w-full h-full object-cover"
-                onLoad={() => console.log(`Image loaded: ${cruise.name} - ${cruise.image}`)}
-                onError={(e) => {
-                  console.log(`Image failed to load: ${cruise.name} - ${cruise.image}`);
-                  const target = e.target as HTMLImageElement;
-                  target.src = "data:image/svg+xml," + encodeURIComponent(`
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
-                      <defs>
-                        <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stop-color="#87CEEB"/>
-                          <stop offset="40%" stop-color="#4682B4"/>
-                          <stop offset="100%" stop-color="#1E3A8A"/>
-                        </linearGradient>
-                      </defs>
-                      <rect width="1000" height="600" fill="url(#oceanGradient)"/>
-                      <text x="500" y="300" text-anchor="middle" fill="white" font-size="48" font-family="Arial">${cruise.name || '크루즈'}</text>
-                    </svg>
-                  `);
-                }}
-              />
-            ) : (
-              <div 
-                className="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"
-              >
-                <span className="text-white text-2xl font-bold">{cruise.name || '크루즈'}</span>
-              </div>
-            )}
+            <img 
+              src={getCruiseShipImage()}
+              alt={`${cruise.cruiseLine.name} ${cruise.name}`}
+              className="w-full h-full object-cover"
+              onLoad={() => console.log(`Image loaded: ${cruise.name} - ${getCruiseShipImage()}`)}
+              onError={(e) => {
+                console.log(`Image failed to load: ${cruise.name} - ${getCruiseShipImage()}`);
+                const target = e.target as HTMLImageElement;
+                target.src = "data:image/svg+xml," + encodeURIComponent(`
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+                    <defs>
+                      <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#87CEEB"/>
+                        <stop offset="40%" stop-color="#4682B4"/>
+                        <stop offset="100%" stop-color="#1E3A8A"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="1000" height="600" fill="url(#oceanGradient)"/>
+                    <text x="500" y="300" text-anchor="middle" fill="white" font-size="48" font-family="Arial">${cruise.name || '크루즈'}</text>
+                  </svg>
+                `);
+              }}
+            />
             
             {/* 오버레이 그라데이션 */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
