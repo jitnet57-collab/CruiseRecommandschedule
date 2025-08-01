@@ -77,34 +77,83 @@ export default function Landing() {
       const routeStr = cruise.route || '';
       const nameStr = cruise.name || '';
       
-      console.log('🔍 Checking destination match:', {
-        searchDestination: searchData.destination,
-        cruiseDestination: destStr,
-        cruiseRoute: routeStr,
-        cruiseName: nameStr
+      console.log('🔍 Checking search filters:', {
+        searchData,
+        cruise: {
+          name: cruise.name,
+          destination: destStr,
+          route: routeStr,
+          cruiseLineId: cruise.cruiseLineId,
+          departurePort: cruise.departurePort,
+          capacity: cruise.capacity
+        }
       });
       
+      // 검색어 필터 (query)
+      if (searchData.query && searchData.query.trim()) {
+        const searchTerm = searchData.query.toLowerCase();
+        const matches = destStr.toLowerCase().includes(searchTerm) ||
+                       routeStr.toLowerCase().includes(searchTerm) ||
+                       nameStr.toLowerCase().includes(searchTerm) ||
+                       cruise.departurePort.toLowerCase().includes(searchTerm);
+        
+        console.log('🎯 Query search result:', { searchTerm, matches });
+        if (!matches) return false;
+      }
+      
+      // 크루즈 라인 필터 (cruiseLineId)
+      if (searchData.cruiseLineId && searchData.cruiseLineId !== 'all' && searchData.cruiseLineId !== '') {
+        const matches = cruise.cruiseLineId === searchData.cruiseLineId;
+        console.log('🚢 Cruise line filter result:', { 
+          searchCruiseLineId: searchData.cruiseLineId, 
+          cruiseCruiseLineId: cruise.cruiseLineId,
+          matches 
+        });
+        if (!matches) return false;
+      }
+      
       // 목적지 검색
-      if (searchData.destination) {
+      if (searchData.destination && searchData.destination !== 'all' && searchData.destination !== '') {
         const searchTerm = searchData.destination.toLowerCase();
         const matches = destStr.toLowerCase().includes(searchTerm) ||
                        routeStr.toLowerCase().includes(searchTerm) ||
                        nameStr.toLowerCase().includes(searchTerm);
         
-        console.log('🎯 Destination match result:', matches);
+        console.log('🎯 Destination match result:', { searchTerm, matches });
         if (!matches) return false;
       }
       
       // 출발항 검색
-      if (searchData.departurePort && !cruise.departurePort.toLowerCase().includes(searchData.departurePort.toLowerCase())) {
-        console.log('❌ Departure port mismatch');
-        return false;
+      if (searchData.departurePort && searchData.departurePort !== 'all' && searchData.departurePort !== '') {
+        const matches = cruise.departurePort.toLowerCase().includes(searchData.departurePort.toLowerCase());
+        console.log('🛳️ Departure port filter result:', { 
+          searchDeparturePort: searchData.departurePort,
+          cruiseDeparturePort: cruise.departurePort,
+          matches 
+        });
+        if (!matches) return false;
       }
       
       // 승객 수 검색
-      if (searchData.passengers && cruise.capacity < searchData.passengers) {
-        console.log('❌ Capacity insufficient');
+      if (searchData.passengers && searchData.passengers > 0 && cruise.capacity < searchData.passengers) {
+        console.log('❌ Capacity insufficient:', { 
+          searchPassengers: searchData.passengers, 
+          cruiseCapacity: cruise.capacity 
+        });
         return false;
+      }
+      
+      // 출발일 검색
+      if (searchData.departureDate && searchData.departureDate !== '') {
+        const searchDate = new Date(searchData.departureDate);
+        const cruiseDate = new Date(cruise.departureDate);
+        const matches = cruiseDate.toDateString() === searchDate.toDateString();
+        console.log('📅 Departure date filter result:', { 
+          searchDate: searchData.departureDate,
+          cruiseDate: cruise.departureDate,
+          matches 
+        });
+        if (!matches) return false;
       }
     }
     
@@ -601,15 +650,47 @@ export default function Landing() {
             </div>
             <p className="text-lg text-gray-600">
               {searchData ? 
-                `"${searchData.destination || '전체'}" 검색 결과입니다` : 
+                `검색 조건에 맞는 크루즈를 찾았습니다` : 
                 "지금 바로 예약할 수 있는 멋진 크루즈 여행을 찾아보세요"
               }
             </p>
             {searchData && (
-              <div className="mt-4 inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm">
-                <Compass className="w-4 h-4" />
-                <span>검색된 목적지: {searchData.destination}</span>
-                {searchData.passengers > 0 && <span>• {searchData.passengers}명</span>}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {searchData.query && (
+                  <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm">
+                    <span>검색어: "{searchData.query}"</span>
+                  </div>
+                )}
+                {searchData.cruiseLineId && searchData.cruiseLineId !== 'all' && (
+                  <div className="inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm">
+                    <Ship className="w-4 h-4" />
+                    <span>선택된 크루즈선사</span>
+                  </div>
+                )}
+                {searchData.destination && searchData.destination !== 'all' && (
+                  <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm">
+                    <Compass className="w-4 h-4" />
+                    <span>목적지: {searchData.destination}</span>
+                  </div>
+                )}
+                {searchData.departurePort && searchData.departurePort !== 'all' && (
+                  <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm">
+                    <MapPin className="w-4 h-4" />
+                    <span>출발항: {searchData.departurePort}</span>
+                  </div>
+                )}
+                {searchData.passengers > 0 && (
+                  <div className="inline-flex items-center gap-2 bg-cyan-100 text-cyan-800 px-4 py-2 rounded-full text-sm">
+                    <Users className="w-4 h-4" />
+                    <span>{searchData.passengers}명</span>
+                  </div>
+                )}
+                {searchData.departureDate && (
+                  <div className="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm">
+                    <Calendar className="w-4 h-4" />
+                    <span>{new Date(searchData.departureDate).toLocaleDateString('ko-KR')}</span>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -825,6 +906,7 @@ export default function Landing() {
             </DialogHeader>
             <ComparisonTable 
               cruises={comparisonCruises}
+              onBook={(cruise) => setBookingCruise(cruise)}
             />
           </DialogContent>
         </Dialog>
