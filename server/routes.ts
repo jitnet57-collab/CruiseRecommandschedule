@@ -5,6 +5,7 @@ import { adminStorage } from "./adminStorage";
 import * as crypto from "crypto";
 import { insertBookingSchema } from "@shared/schema";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupSocialAuth } from "./socialAuth";
 import { z } from "zod";
 import Stripe from "stripe";
 
@@ -18,6 +19,9 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
+  
+  // 소셜 로그인 설정
+  await setupSocialAuth(app);
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {

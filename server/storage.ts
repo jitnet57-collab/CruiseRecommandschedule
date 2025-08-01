@@ -26,6 +26,7 @@ export interface IStorage {
 
   // Users (for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
 }
 
@@ -1030,18 +1031,48 @@ export class MemStorage implements IStorage {
     return this.users.get(id);
   }
 
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    for (const user of this.users.values()) {
+      if (user.email === email) {
+        return user;
+      }
+    }
+    return undefined;
+  }
+
   async upsertUser(userData: UpsertUser): Promise<User> {
-    const existingUser = this.users.get(userData.id!);
+    // 이메일로 기존 사용자 확인
+    if (userData.email) {
+      const existingUser = await this.getUserByEmail(userData.email);
+      if (existingUser) {
+        // 기존 사용자 정보 업데이트
+        const updatedUser: User = {
+          ...existingUser,
+          firstName: userData.firstName || existingUser.firstName,
+          lastName: userData.lastName || existingUser.lastName,
+          profileImageUrl: userData.profileImageUrl || existingUser.profileImageUrl,
+          updatedAt: new Date(),
+        };
+        this.users.set(updatedUser.id, updatedUser);
+        return updatedUser;
+      }
+    }
+
+    // 새 사용자 생성
     const user: User = {
-      id: userData.id!,
+      id: userData.id || randomUUID(),
       email: userData.email || null,
       firstName: userData.firstName || null,
       lastName: userData.lastName || null,
       profileImageUrl: userData.profileImageUrl || null,
-      createdAt: existingUser?.createdAt || new Date(),
+      stripeCustomerId: userData.stripeCustomerId || null,
+      stripeSubscriptionId: userData.stripeSubscriptionId || null,
+      role: userData.role || "user",
+      createdAt: new Date(),
       updatedAt: new Date(),
     };
-    this.users.set(userData.id!, user);
+    
+    this.users.set(user.id, user);
     return user;
   }
 }
