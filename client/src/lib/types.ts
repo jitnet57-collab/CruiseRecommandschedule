@@ -23,6 +23,8 @@ export const SORT_OPTIONS: SortOption[] = [
   { value: "price_asc", label: "가격 낮은순" },
   { value: "price_desc", label: "가격 높은순" },
   { value: "rating", label: "평점순" },
+  { value: "platform", label: "플랫폼별" },
+  { value: "cruise_line", label: "선사별" },
 ];
 
 export const PRICE_RANGES = [

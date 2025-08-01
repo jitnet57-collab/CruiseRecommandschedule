@@ -120,23 +120,23 @@ export default function Home() {
 
   const filteredAndSortedCruises = cruises
     .filter(cruise => {
-      // Cruise line filtering
+      // Show all cruises from all platforms and cruise lines when searching
+      // This ensures users see complete availability across all travel agencies
+      
+      // Only apply cruise line filter if specifically selected
       if (searchData?.cruiseLineId && searchData.cruiseLineId !== "" && searchData.cruiseLineId !== "all") {
         if (cruise.cruiseLine.id !== searchData.cruiseLineId) {
           return false;
         }
       }
 
-      // Search-based filtering - 향상된 유사 검색
+      // Show all platforms when searching for routes/destinations
+      // This provides comprehensive comparison across Klook, CruiseDirect, and direct cruise lines
       if (searchData?.departurePort && searchData.departurePort !== "all" && searchData.departurePort !== "") {
         const searchTerm = searchData.departurePort.toLowerCase();
         const routeMatches = cruise.route.toLowerCase().includes(searchTerm) ||
                            cruise.departurePort.toLowerCase().includes(searchTerm) ||
-                           // 부분 일치 검색
-                           searchTerm.split(' ').some(word => 
-                             cruise.route.toLowerCase().includes(word) || 
-                             cruise.departurePort.toLowerCase().includes(word)
-                           );
+                           cruise.destination.region.toLowerCase().includes(searchTerm);
         if (!routeMatches) return false;
       }
 
@@ -226,27 +226,8 @@ export default function Home() {
         if (!destinationMatches) return false;
       }
 
-      // Apply filters
-      if (filters.priceRange.length > 0) {
-        const price = parseFloat(cruise.price);
-        const matchesPrice = filters.priceRange.some(range => {
-          const [min, max] = range.split('-').map(Number);
-          return price >= min && price <= max;
-        });
-        if (!matchesPrice) return false;
-      }
-
-      if (filters.duration.length > 0) {
-        const matchesDuration = filters.duration.some(range => {
-          const [min, max] = range.split('-').map(Number);
-          return cruise.duration >= min && cruise.duration <= max;
-        });
-        if (!matchesDuration) return false;
-      }
-
-      if (filters.cruiseLines.length > 0) {
-        if (!filters.cruiseLines.includes(cruise.cruiseLineId)) return false;
-      }
+      // Show all cruises from all platforms and cruise lines
+      // Users will see comprehensive results from Klook, CruiseDirect, Royal Caribbean, etc.
 
       return true;
     })
@@ -258,6 +239,19 @@ export default function Home() {
           return parseFloat(b.price) - parseFloat(a.price);
         case "rating":
           return parseFloat(b.rating || "0") - parseFloat(a.rating || "0");
+        case "platform":
+          // Sort by platform: Klook, CruiseDirect, then cruise lines
+          const platformOrder = { "Klook": 1, "CruiseDirect": 2 };
+          const aPlatform = platformOrder[a.platform as keyof typeof platformOrder] || 3;
+          const bPlatform = platformOrder[b.platform as keyof typeof platformOrder] || 3;
+          if (aPlatform !== bPlatform) return aPlatform - bPlatform;
+          return parseFloat(a.price) - parseFloat(b.price);
+        case "cruise_line":
+          // Sort by cruise line name alphabetically
+          if (a.cruiseLine.name !== b.cruiseLine.name) {
+            return a.cruiseLine.name.localeCompare(b.cruiseLine.name);
+          }
+          return parseFloat(a.price) - parseFloat(b.price);
         default:
           return b.isPopular ? 1 : -1;
       }
