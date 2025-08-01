@@ -59,12 +59,12 @@ export default function Home() {
   };
 
   const handleDestinationClick = (destination: Destination) => {
-    // Set search data to filter by this destination
+    // Set search data to filter by this destination using destination name
     setSearchData({
-      destination: destination.id,
-      departure: "",
-      duration: "",
-      passengers: 2
+      departurePort: "",
+      destination: destination.name,
+      departureDate: "",
+      passengers: 2,
     });
     
     // Clear current filters
