@@ -10,6 +10,7 @@ import Home from "@/pages/home";
 import Landing from "@/pages/landing";
 import SearchResults from "@/pages/search-results";
 import CruiseDetail from "@/pages/cruise-detail";
+import CruiseReviews from "@/pages/cruise-reviews";
 import Profile from "@/pages/profile";
 import Bookings from "@/pages/bookings";
 import NotFound from "@/pages/not-found";
@@ -30,6 +31,7 @@ function Router() {
         <>
           <Route path="/" component={Landing} />
           <Route path="/search" component={SearchResults} />
+          <Route path="/reviews/:cruiseId" component={CruiseReviews} />
         </>
       ) : (
         <>
@@ -65,6 +67,15 @@ function Router() {
               <Header />
               <main className="flex-1">
                 <Bookings />
+              </main>
+              <Footer />
+            </div>
+          )} />
+          <Route path="/reviews/:cruiseId" component={() => (
+            <div className="min-h-screen flex flex-col">
+              <Header />
+              <main className="flex-1">
+                <CruiseReviews />
               </main>
               <Footer />
             </div>

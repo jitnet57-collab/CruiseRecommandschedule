@@ -165,7 +165,7 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
             {/* 판매사 정보 */}
             <div className="absolute top-3 right-3">
               <div className="bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
-                {cruise.platform || "크루즈마켓"}
+                {cruise.platform || cruise.name || "크루즈마켓"}
               </div>
             </div>
             
@@ -198,11 +198,13 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
               </div>
             </div>
             <div className="text-right">
-              <div className="flex items-center mb-1">
+              <div className="flex items-center mb-1 cursor-pointer hover:text-blue-600 transition-colors" onClick={() => cruise.id && window.open(`/reviews/${cruise.id}`, '_blank')}>
                 {renderStars(cruise.rating)}
                 <span className="text-sm text-gray-600 ml-1">{cruise.rating}</span>
               </div>
-              <p className="text-xs text-gray-500">{(cruise.reviewCount || 0).toLocaleString()} 리뷰</p>
+              <p className="text-xs text-gray-500 cursor-pointer hover:text-blue-600 transition-colors" onClick={() => cruise.id && window.open(`/reviews/${cruise.id}`, '_blank')}>
+                {(cruise.reviewCount || 0).toLocaleString()} 리뷰
+              </p>
             </div>
           </div>
           
