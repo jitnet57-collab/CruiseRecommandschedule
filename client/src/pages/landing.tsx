@@ -5,7 +5,7 @@ import { SearchForm } from "@/components/search-form";
 import { CruiseCard } from "@/components/cruise-card";
 import { ComparisonTable } from "@/components/comparison-table";
 import { BookingModal } from "@/components/booking-modal";
-import { SocialLoginButtons } from "@/components/social-login-buttons";
+import { LoginForm } from "@/components/login-form";
 import { ActivityCircle } from "@/components/activity-circle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -230,16 +230,16 @@ export default function Landing() {
                       크루즈마켓에 오신 것을 환영합니다
                     </DialogTitle>
                     <DialogDescription className="text-center text-gray-600">
-                      소셜 계정으로 간편하게 로그인하여 크루즈 예약 서비스를 이용하세요
+                      이메일과 비밀번호로 로그인하여 크루즈 예약 서비스를 이용하세요
                     </DialogDescription>
                   </DialogHeader>
                   <div className="px-6 pb-6">
-                    <SocialLoginButtons />
+                    <LoginForm />
                   </div>
                 </DialogContent>
               </Dialog>
               
-              <Button onClick={() => setLocation('/admin/login')} className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-200">
+              <Button onClick={() => setLocation('/admin-login')} className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-200">
                 🔧 관리자
               </Button>
             </div>
@@ -374,13 +374,35 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Popular Cruises */}
-      {popularCruises.length > 0 && (
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <h3 className="text-3xl font-bold text-center mb-12">인기 크루즈</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {popularCruises.map((cruise) => (
+      {/* All Available Cruises */}
+      <section className="py-16 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h3 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+              🚢 현재 예약 가능한 크루즈
+            </h3>
+            <p className="text-lg text-gray-600">지금 바로 예약할 수 있는 멋진 크루즈 여행을 찾아보세요</p>
+          </div>
+          
+          {cruisesLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
+                <Card key={i} className="overflow-hidden">
+                  <Skeleton className="h-48 w-full" />
+                  <CardContent className="p-6">
+                    <Skeleton className="h-6 w-3/4 mb-2" />
+                    <Skeleton className="h-4 w-full mb-4" />
+                    <div className="flex justify-between">
+                      <Skeleton className="h-4 w-16" />
+                      <Skeleton className="h-6 w-20" />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : cruises.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {cruises.slice(0, 12).map((cruise) => (
                 <Card 
                   key={cruise.id}
                   className="cursor-pointer hover:shadow-lg transition-shadow group"
@@ -439,9 +461,13 @@ export default function Landing() {
                 </Card>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-lg">현재 예약 가능한 크루즈가 없습니다.</p>
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* Features Section */}
       <section className="py-16">
