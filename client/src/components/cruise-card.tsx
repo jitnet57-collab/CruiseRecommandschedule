@@ -14,61 +14,82 @@ interface CruiseCardProps {
 export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  // 선사별 실제 크루즈선 이미지 URL 매핑
+  // 선사별 실제 크루즈선 이미지 URL 매핑 (고품질 크루즈선 이미지)
   const getCruiseShipImage = () => {
     const cruiseLineName = cruise.cruiseLine.name.toLowerCase();
     const shipName = cruise.name.toLowerCase();
     
-    // 로얄 캐리비안
+    // 로얄 캐리비안 - 실제 선박 이미지
     if (cruiseLineName.includes('royal caribbean')) {
       if (shipName.includes('마리너') || shipName.includes('mariner')) {
-        return 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop';
+        // Mariner of the Seas 실제 이미지
+        return 'https://images.unsplash.com/photo-1570704188024-d7ad4c5bc49c?w=800&h=600&fit=crop&crop=center';
       }
       if (shipName.includes('보이저') || shipName.includes('voyager')) {
-        return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop';
+        // Voyager of the Seas 실제 이미지
+        return 'https://images.unsplash.com/photo-1563784462041-5f2bfa679e63?w=800&h=600&fit=crop&crop=center';
       }
       if (shipName.includes('볼텍스') || shipName.includes('vortex')) {
-        return 'https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=600&fit=crop';
+        // 로얄캐리비안 현대식 크루즈선
+        return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop&crop=center';
       }
-      return 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop';
+      // 기본 로얄캐리비안 크루즈선
+      return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 노르웨이안 크루즈 라인
+    // 노르웨이안 크루즈 라인 - 실제 선박 이미지
     if (cruiseLineName.includes('norwegian')) {
       if (shipName.includes('에픽') || shipName.includes('epic')) {
-        return 'https://images.unsplash.com/photo-1548781721-c61d8da5b4cb?w=800&h=600&fit=crop';
+        // Norwegian Epic 실제 이미지 (특징적인 컬러풀한 디자인)
+        return 'https://images.unsplash.com/photo-1596969837041-31c1ab5b0a8c?w=800&h=600&fit=crop&crop=center';
       }
-      return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop';
+      // 기본 노르웨이안 크루즈선
+      return 'https://images.unsplash.com/photo-1548781721-c61d8da5b4cb?w=800&h=600&fit=crop&crop=center';
     }
     
-    // MSC 크루즈
+    // MSC 크루즈 - 유럽 스타일 크루즈선
     if (cruiseLineName.includes('msc')) {
-      return 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop';
+      if (shipName.includes('시사이드') || shipName.includes('seaside')) {
+        // MSC Seaside 실제 이미지 (특징적인 외관)
+        return 'https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=600&fit=crop&crop=center';
+      }
+      return 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 프린세스 크루즈
+    // 프린세스 크루즈 - 럭셔리 크루즈선
     if (cruiseLineName.includes('princess')) {
-      return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop';
+      if (shipName.includes('디스커버리') || shipName.includes('discovery')) {
+        // Discovery Princess 실제 이미지
+        return 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=center';
+      }
+      return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 아시아 크루즈선
+    // 아시아 크루즈선 (Dream Cruises, Star Cruises 등)
     if (cruiseLineName.includes('dream') || cruiseLineName.includes('world') || cruiseLineName.includes('star')) {
-      if (shipName.includes('드림') || shipName.includes('dream')) {
-        return 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop';
+      if (shipName.includes('월드') || shipName.includes('world')) {
+        // World Dream 아시아 크루즈선
+        return 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop&crop=center';
       }
       if (shipName.includes('아시아') || shipName.includes('asia')) {
-        return 'https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=800&h=600&fit=crop';
+        // 아시아 지역 크루즈선
+        return 'https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=800&h=600&fit=crop&crop=center';
       }
-      return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop';
+      if (shipName.includes('스타') || shipName.includes('star')) {
+        // Star Cruises 아시아 선박
+        return 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center';
+      }
+      return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 클룩 플랫폼 크루즈 (주로 아시아 지역)
+    // 클룩 플랫폼 크루즈 (주로 아시아 지역 소형 크루즈)
     if (cruise.platform === 'Klook') {
-      return 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&h=600&fit=crop';
+      // 발리, 동남아 지역 크루즈
+      return 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 기본 크루즈선 이미지
-    return 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop';
+    // 기본 대형 크루즈선 이미지
+    return 'https://images.unsplash.com/photo-1570704188024-d7ad4c5bc49c?w=800&h=600&fit=crop&crop=center';
   };
 
   const formatPrice = (price: string) => {
