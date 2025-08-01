@@ -34,9 +34,11 @@ Preferred communication style: Simple, everyday language.
 ### Key Features
 - **Search & Filter System**: Multi-criteria cruise search with price, duration, and cruise line filters
 - **Cruise Comparison**: Side-by-side comparison table for multiple cruises
+- **Review System**: Comprehensive cruise review pages with rating distribution, filtering, and Korean reviews
 - **Responsive Design**: Mobile-first approach with adaptive layouts
 - **Booking System**: Customer booking functionality with form validation
 - **Korean Localization**: Korean language interface with appropriate formatting
+- **Dynamic Images**: Cruise line-specific images based on company names
 
 ### Component Architecture
 - **Modular Design**: Reusable UI components following single responsibility principle

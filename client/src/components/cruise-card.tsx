@@ -14,82 +14,73 @@ interface CruiseCardProps {
 export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCardProps) {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  // 선사별 실제 크루즈선 이미지 URL 매핑 (고품질 크루즈선 이미지)
+  // 크루즈선사별 대표 이미지 매핑 (크루즈선사 이름 기반)
   const getCruiseShipImage = () => {
     const cruiseLineName = cruise.cruiseLine.name.toLowerCase();
     const shipName = cruise.name.toLowerCase();
     
-    // 로얄 캐리비안 - 실제 선박 이미지
-    if (cruiseLineName.includes('royal caribbean')) {
-      if (shipName.includes('마리너') || shipName.includes('mariner')) {
-        // Mariner of the Seas 실제 이미지
-        return 'https://images.unsplash.com/photo-1570704188024-d7ad4c5bc49c?w=800&h=600&fit=crop&crop=center';
-      }
-      if (shipName.includes('보이저') || shipName.includes('voyager')) {
-        // Voyager of the Seas 실제 이미지
-        return 'https://images.unsplash.com/photo-1563784462041-5f2bfa679e63?w=800&h=600&fit=crop&crop=center';
-      }
-      if (shipName.includes('볼텍스') || shipName.includes('vortex')) {
-        // 로얄캐리비안 현대식 크루즈선
-        return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop&crop=center';
-      }
-      // 기본 로얄캐리비안 크루즈선
+    // 프린세스 크루즈
+    if (cruiseLineName.includes('프린세스') || cruiseLineName.includes('princess')) {
+      return 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=center';
+    }
+    
+    // 로얄 캐리비안
+    if (cruiseLineName.includes('로얄') || cruiseLineName.includes('royal') || cruiseLineName.includes('캐리비안')) {
       return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 노르웨이안 크루즈 라인 - 실제 선박 이미지
-    if (cruiseLineName.includes('norwegian')) {
-      if (shipName.includes('에픽') || shipName.includes('epic')) {
-        // Norwegian Epic 실제 이미지 (특징적인 컬러풀한 디자인)
-        return 'https://images.unsplash.com/photo-1596969837041-31c1ab5b0a8c?w=800&h=600&fit=crop&crop=center';
-      }
-      // 기본 노르웨이안 크루즈선
-      return 'https://images.unsplash.com/photo-1548781721-c61d8da5b4cb?w=800&h=600&fit=crop&crop=center';
-    }
-    
-    // MSC 크루즈 - 유럽 스타일 크루즈선
-    if (cruiseLineName.includes('msc')) {
-      if (shipName.includes('시사이드') || shipName.includes('seaside')) {
-        // MSC Seaside 실제 이미지 (특징적인 외관)
-        return 'https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=600&fit=crop&crop=center';
-      }
+    // 노르웨이안 크루즈
+    if (cruiseLineName.includes('노르웨이안') || cruiseLineName.includes('norwegian') || cruiseLineName.includes('ncl')) {
       return 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 프린세스 크루즈 - 럭셔리 크루즈선
-    if (cruiseLineName.includes('princess')) {
-      if (shipName.includes('디스커버리') || shipName.includes('discovery')) {
-        // Discovery Princess 실제 이미지
-        return 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=center';
-      }
+    // MSC 크루즈
+    if (cruiseLineName.includes('msc')) {
+      return 'https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=600&fit=crop&crop=center';
+    }
+    
+    // 카니발 크루즈
+    if (cruiseLineName.includes('카니발') || cruiseLineName.includes('carnival')) {
+      return 'https://images.unsplash.com/photo-1570704188024-d7ad4c5bc49c?w=800&h=600&fit=crop&crop=center';
+    }
+    
+    // Celebrity 크루즈
+    if (cruiseLineName.includes('celebrity') || cruiseLineName.includes('셀러브리티')) {
       return 'https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 아시아 크루즈선 (Dream Cruises, Star Cruises 등)
-    if (cruiseLineName.includes('dream') || cruiseLineName.includes('world') || cruiseLineName.includes('star')) {
-      if (shipName.includes('월드') || shipName.includes('world')) {
-        // World Dream 아시아 크루즈선
-        return 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop&crop=center';
-      }
-      if (shipName.includes('아시아') || shipName.includes('asia')) {
-        // 아시아 지역 크루즈선
-        return 'https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=800&h=600&fit=crop&crop=center';
-      }
-      if (shipName.includes('스타') || shipName.includes('star')) {
-        // Star Cruises 아시아 선박
-        return 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center';
-      }
-      return 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=600&fit=crop&crop=center';
+    // 디즈니 크루즈
+    if (cruiseLineName.includes('디즈니') || cruiseLineName.includes('disney')) {
+      return 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 클룩 플랫폼 크루즈 (주로 아시아 지역 소형 크루즈)
-    if (cruise.platform === 'Klook') {
-      // 발리, 동남아 지역 크루즈
+    // 홀랜드 아메리카
+    if (cruiseLineName.includes('홀랜드') || cruiseLineName.includes('holland')) {
+      return 'https://images.unsplash.com/photo-1578852614444-8e90315d5edb?w=800&h=600&fit=crop&crop=center';
+    }
+    
+    // 드림 크루즈 (아시아)
+    if (cruiseLineName.includes('드림') || cruiseLineName.includes('dream') || cruiseLineName.includes('월드') || cruiseLineName.includes('world')) {
+      return 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop&crop=center';
+    }
+    
+    // 스타 크루즈 (아시아)
+    if (cruiseLineName.includes('스타') || cruiseLineName.includes('star')) {
+      return 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center';
+    }
+    
+    // 코스타 크루즈
+    if (cruiseLineName.includes('코스타') || cruiseLineName.includes('costa')) {
+      return 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&h=600&fit=crop&crop=center';
+    }
+    
+    // 클룩 플랫폼 크루즈 (소형 크루즈)
+    if (cruise.platform === 'Klook' || cruiseLineName.includes('클룩')) {
       return 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&h=600&fit=crop&crop=center';
     }
     
-    // 기본 대형 크루즈선 이미지
-    return 'https://images.unsplash.com/photo-1570704188024-d7ad4c5bc49c?w=800&h=600&fit=crop&crop=center';
+    // 기본 크루즈선 이미지 (대형 크루즈선)
+    return 'https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=800&h=600&fit=crop&crop=center';
   };
 
   const formatPrice = (price: string) => {
@@ -133,9 +124,9 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
               src={getCruiseShipImage()}
               alt={`${cruise.cruiseLine.name} ${cruise.name}`}
               className="w-full h-full object-cover"
-              onLoad={() => console.log(`Image loaded: ${cruise.name} - ${getCruiseShipImage()}`)}
+              onLoad={() => console.log(`Image loaded: ${cruise.cruiseLine.name} ${cruise.name} - ${getCruiseShipImage()}`)}
               onError={(e) => {
-                console.log(`Image failed to load: ${cruise.name} - ${getCruiseShipImage()}`);
+                console.log(`Image failed to load: ${cruise.cruiseLine.name} ${cruise.name} - ${getCruiseShipImage()}`);
                 const target = e.target as HTMLImageElement;
                 target.src = "data:image/svg+xml," + encodeURIComponent(`
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
@@ -165,7 +156,7 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
             {/* 판매사 정보 */}
             <div className="absolute top-3 right-3">
               <div className="bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
-                {cruise.platform || cruise.name || "크루즈마켓"}
+                {cruise.platform || `${cruise.cruiseLine.name} 공식`}
               </div>
             </div>
             
@@ -190,7 +181,7 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
               <p className="text-gray-600 text-sm mb-1">{cruise.route}</p>
               <div className="flex items-center space-x-2">
                 <Badge variant="outline" className="text-xs">
-                  판매사 : {cruise.platform || "크루즈마켓"}
+                  판매사 : {cruise.platform || `${cruise.cruiseLine.name} 공식`}
                 </Badge>
                 {cruise.bookingUrl && (
                   <ExternalLink className="h-3 w-3 text-gray-400" />
