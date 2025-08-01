@@ -242,6 +242,9 @@ export function SearchForm({ onSearch }: SearchFormProps) {
   };
 
   const handleSearch = () => {
+    console.log('🔍 SearchForm filters before search:', filters);
+    console.log('🔍 SearchForm query before search:', searchQuery);
+    
     const searchData: SearchFormData = {
       query: searchQuery,
       cruiseLineId: filters.find(f => f.id === 'cruiseline')?.value === 'all' ? '' : filters.find(f => f.id === 'cruiseline')?.value || '',
@@ -250,6 +253,8 @@ export function SearchForm({ onSearch }: SearchFormProps) {
       departureDate: filters.find(f => f.id === 'date')?.value || '',
       passengers: filters.find(f => f.id === 'passengers')?.value || 2,
     };
+    
+    console.log('🔍 SearchForm search data being sent:', searchData);
     onSearch(searchData);
   };
 

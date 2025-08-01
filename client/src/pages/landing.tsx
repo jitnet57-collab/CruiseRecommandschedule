@@ -69,26 +69,41 @@ export default function Landing() {
 
   // 필터링된 크루즈 계산
   const filteredCruises = cruises.filter(cruise => {
+    console.log('🚢 Filtering cruise:', cruise.name, { searchData, filters });
+    
     // 검색 데이터 필터
     if (searchData) {
       const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
       const routeStr = cruise.route || '';
       const nameStr = cruise.name || '';
       
+      console.log('🔍 Checking destination match:', {
+        searchDestination: searchData.destination,
+        cruiseDestination: destStr,
+        cruiseRoute: routeStr,
+        cruiseName: nameStr
+      });
+      
       // 목적지 검색
-      if (searchData.destination && !destStr.toLowerCase().includes(searchData.destination.toLowerCase()) &&
-          !routeStr.toLowerCase().includes(searchData.destination.toLowerCase()) &&
-          !nameStr.toLowerCase().includes(searchData.destination.toLowerCase())) {
-        return false;
+      if (searchData.destination) {
+        const searchTerm = searchData.destination.toLowerCase();
+        const matches = destStr.toLowerCase().includes(searchTerm) ||
+                       routeStr.toLowerCase().includes(searchTerm) ||
+                       nameStr.toLowerCase().includes(searchTerm);
+        
+        console.log('🎯 Destination match result:', matches);
+        if (!matches) return false;
       }
       
       // 출발항 검색
       if (searchData.departurePort && !cruise.departurePort.toLowerCase().includes(searchData.departurePort.toLowerCase())) {
+        console.log('❌ Departure port mismatch');
         return false;
       }
       
       // 승객 수 검색
       if (searchData.passengers && cruise.capacity < searchData.passengers) {
+        console.log('❌ Capacity insufficient');
         return false;
       }
     }
@@ -102,7 +117,10 @@ export default function Landing() {
         if (range === "luxury") return price >= 1000000;
         return false;
       });
-      if (!matchesPrice) return false;
+      if (!matchesPrice) {
+        console.log('❌ Price filter mismatch');
+        return false;
+      }
     }
     
     // 기간 필터
@@ -114,18 +132,34 @@ export default function Landing() {
         if (d === "long") return duration > 14;
         return false;
       });
-      if (!matchesDuration) return false;
+      if (!matchesDuration) {
+        console.log('❌ Duration filter mismatch');
+        return false;
+      }
     }
     
     // 크루즈 라인 필터
     if (filters.cruiseLines.length > 0) {
-      if (!filters.cruiseLines.includes(cruise.cruiseLineId)) return false;
+      if (!filters.cruiseLines.includes(cruise.cruiseLineId)) {
+        console.log('❌ Cruise line filter mismatch');
+        return false;
+      }
     }
     
+    console.log('✅ Cruise passed all filters:', cruise.name);
     return true;
   });
 
+  console.log('📊 Filtered results:', {
+    total: cruises.length,
+    filtered: filteredCruises.length,
+    searchData,
+    filters
+  });
+
   const handleSearch = (data: SearchFormData) => {
+    console.log('🔍 Search initiated:', data);
+    
     // 검색 데이터 초기화 후 새로운 데이터 설정
     setSearchData(null);
     setFilters({
@@ -135,14 +169,24 @@ export default function Landing() {
     });
     
     setTimeout(() => {
+      console.log('🔍 Setting search data:', data);
       setSearchData(data);
+      
       // 검색 결과 섹션으로 스크롤
       setTimeout(() => {
         const resultsSection = document.getElementById('cruise-results');
         if (resultsSection) {
+          console.log('📍 Scrolling to results section');
           resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          console.warn('❌ Results section not found');
         }
       }, 100);
+      
+      toast({
+        title: "검색 완료",
+        description: `검색 조건에 맞는 크루즈를 찾고 있습니다.`,
+      });
     }, 50);
   };
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -46,11 +46,20 @@ export function BookingModal({ cruise, isOpen, onClose }: BookingModalProps) {
     defaultValues: {
       passengers: 2,
       cabinType: "내부객실",
-      departureDate: cruise?.departureDate ? new Date(cruise.departureDate).toISOString().split('T')[0] : "",
+      departureDate: "",
     },
   });
 
   const passengers = watch("passengers");
+
+  // 크루즈가 변경될 때마다 출발일자를 업데이트
+  useEffect(() => {
+    if (cruise?.departureDate) {
+      const departureDate = new Date(cruise.departureDate).toISOString().split('T')[0];
+      setValue("departureDate", departureDate);
+      console.log('📅 Setting cruise departure date:', departureDate);
+    }
+  }, [cruise, setValue]);
 
   const formatPrice = (price: string) => {
     return `₩${parseInt(price).toLocaleString()}`;
