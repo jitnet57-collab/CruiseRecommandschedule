@@ -199,40 +199,44 @@ export default function Landing() {
                   <CardHeader className="p-0">
                     <div className="h-32 bg-gradient-to-br from-blue-400 to-blue-600 rounded-t-lg relative overflow-hidden">
                       <img 
-                        src={cruise.image} 
+                        src={cruise.image || ''} 
                         alt={cruise.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                          e.currentTarget.nextElementSibling!.style.display = 'flex';
+                          const target = e.currentTarget as HTMLImageElement;
+                          target.style.display = 'none';
+                          const nextElement = target.nextElementSibling as HTMLElement;
+                          if (nextElement) {
+                            nextElement.style.display = 'flex';
+                          }
                         }}
                       />
                       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors hidden items-center justify-center">
                         <Anchor className="w-8 h-8 text-white" />
                       </div>
-                      <div className="absolute bottom-2 left-2 text-white">
-                        <div className="flex items-center gap-1 text-xs bg-black/40 backdrop-blur-sm rounded px-2 py-1">
-                          <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                          <span>{cruise.rating}</span>
+                      <div className="absolute bottom-1 left-1 text-white">
+                        <div className="flex items-center gap-0.5 text-xs bg-black/40 backdrop-blur-sm rounded px-1.5 py-0.5">
+                          <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
+                          <span className="text-xs">{cruise.rating}</span>
                         </div>
                       </div>
-                      <div className="absolute top-2 right-2 bg-white/20 backdrop-blur-sm rounded-full p-1">
-                        <Heart className="w-4 h-4 text-white" />
+                      <div className="absolute top-1 right-1 bg-white/20 backdrop-blur-sm rounded-full p-1">
+                        <Heart className="w-3 h-3 text-white" />
                       </div>
                     </div>
                   </CardHeader>
-                  <CardContent className="p-4">
-                    <h4 className="font-bold text-sm mb-2 line-clamp-1">{cruise.name}</h4>
-                    <div className="text-xs text-gray-500 mb-2 flex items-center">
-                      <MapPin className="w-3 h-3 mr-1" />
-                      <span className="line-clamp-1">{cruise.route}</span>
+                  <CardContent className="p-3">
+                    <h4 className="font-semibold text-xs mb-1 line-clamp-1">{cruise.name}</h4>
+                    <div className="text-xs text-gray-500 mb-1 flex items-center">
+                      <MapPin className="w-2.5 h-2.5 mr-1" />
+                      <span className="line-clamp-1 text-xs">{cruise.route}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-gray-400">
                         {cruise.duration}일
                       </div>
-                      <div className="text-sm font-bold text-blue-600">
-                        ₩{parseInt(cruise.price).toLocaleString()}
+                      <div className="text-xs font-bold text-blue-600">
+                        ₩{Math.floor(parseInt(cruise.price) / 10000)}만
                       </div>
                     </div>
                   </CardContent>
