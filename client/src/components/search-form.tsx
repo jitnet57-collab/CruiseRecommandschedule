@@ -70,10 +70,10 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
     switch (item.type) {
       case 'cruiseline':
         return (
-          <div className="flex items-center space-x-2">
-            <Ship className="h-4 w-4 text-gray-500" />
+          <div className="flex items-center space-x-1">
+            <Ship className="h-3 w-3 text-gray-500" />
             <Select value={item.value || ""} onValueChange={handleValueChange}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-8 text-xs">
                 <SelectValue placeholder="크루즈선사 선택" />
               </SelectTrigger>
               <SelectContent>
@@ -90,10 +90,10 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
 
       case 'departure':
         return (
-          <div className="flex items-center space-x-2">
-            <MapPin className="h-4 w-4 text-gray-500" />
+          <div className="flex items-center space-x-1">
+            <MapPin className="h-3 w-3 text-gray-500" />
             <Select value={item.value || ""} onValueChange={handleValueChange}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-8 text-xs">
                 <SelectValue placeholder="지역 선택" />
               </SelectTrigger>
               <SelectContent>
@@ -110,10 +110,10 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
 
       case 'destination':
         return (
-          <div className="flex items-center space-x-2">
-            <Ship className="h-4 w-4 text-gray-500" />
+          <div className="flex items-center space-x-1">
+            <Ship className="h-3 w-3 text-gray-500" />
             <Select value={item.value || ""} onValueChange={handleValueChange}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-8 text-xs">
                 <SelectValue placeholder="출발항구 선택" />
               </SelectTrigger>
               <SelectContent>
@@ -134,13 +134,13 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
 
       case 'date':
         return (
-          <div className="flex items-center space-x-2">
-            <CalendarIcon className="h-4 w-4 text-gray-500" />
+          <div className="flex items-center space-x-1">
+            <CalendarIcon className="h-3 w-3 text-gray-500" />
             <Input
               type="date"
               value={item.value || ""}
               onChange={(e) => handleValueChange(e.target.value)}
-              className="w-full"
+              className="w-full h-8 text-xs"
               min={new Date().toISOString().split('T')[0]}
             />
           </div>
@@ -148,10 +148,10 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
 
       case 'passengers':
         return (
-          <div className="flex items-center space-x-2">
-            <Users className="h-4 w-4 text-gray-500" />
+          <div className="flex items-center space-x-1">
+            <Users className="h-3 w-3 text-gray-500" />
             <Select value={item.value?.toString() || ""} onValueChange={(value) => handleValueChange(parseInt(value))}>
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full h-8 text-xs">
                 <SelectValue placeholder="승객 수" />
               </SelectTrigger>
               <SelectContent>
@@ -174,20 +174,20 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
     <div
       ref={setNodeRef}
       style={style}
-      className={`rounded-lg border p-4 shadow-sm transition-colors ${
+      className={`rounded-lg border p-3 shadow-sm transition-colors ${
         isDragging 
           ? 'bg-orange-100 border-orange-300 shadow-lg' 
           : 'bg-white border-gray-200'
       }`}
     >
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-medium text-gray-700">{item.label}</span>
+      <div className="flex items-center justify-between mb-1">
+        <span className="text-xs font-medium text-gray-700">{item.label}</span>
         <div
           {...attributes}
           {...listeners}
-          className="cursor-grab active:cursor-grabbing p-1 text-gray-400 hover:text-gray-600"
+          className="cursor-grab active:cursor-grabbing p-0.5 text-gray-400 hover:text-gray-600"
         >
-          <GripVertical className="h-4 w-4" />
+          <GripVertical className="h-3 w-3" />
         </div>
       </div>
       {renderFilterContent()}
@@ -289,7 +289,7 @@ export function SearchForm({ onSearch }: SearchFormProps) {
             onDragEnd={handleDragEnd}
           >
             <SortableContext items={filters.map(f => f.id)} strategy={verticalListSortingStrategy}>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                 {filters.map((filter) => (
                   <SortableFilter
                     key={filter.id}
