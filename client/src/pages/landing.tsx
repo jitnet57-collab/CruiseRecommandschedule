@@ -130,10 +130,9 @@ export default function Landing() {
             
             {/* Search Form */}
             <div className="max-w-4xl mx-auto">
-              <SearchForm
-                onSearch={handleSearch}
-                className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-6"
-              />
+              <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-6">
+                <SearchForm onSearch={handleSearch} />
+              </div>
             </div>
           </div>
         </div>
@@ -186,16 +185,22 @@ export default function Landing() {
             <h3 className="text-3xl font-bold text-center mb-12">인기 크루즈</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {popularCruises.map((cruise) => (
-                <div key={cruise.id} onClick={() => {
-                  setShowLoginDialog(true);
-                  toast({
-                    title: "로그인이 필요합니다",
-                    description: "크루즈 상세 정보를 보려면 먼저 로그인해 주세요.",
-                  });
-                }}>
-                  <CruiseCard
-                    cruise={cruise}
-                    isInComparison={false}
+                <div 
+                  key={cruise.id} 
+                  className="cursor-pointer"
+                  onClick={() => {
+                    setShowLoginDialog(true);
+                    toast({
+                      title: "로그인이 필요합니다",
+                      description: "크루즈 상세 정보를 보려면 먼저 로그인해 주세요.",
+                    });
+                  }}
+                >
+                  <CruiseCard 
+                    cruise={cruise} 
+                    onViewDetails={() => {
+                      setShowLoginDialog(true);
+                    }}
                   />
                 </div>
               ))}

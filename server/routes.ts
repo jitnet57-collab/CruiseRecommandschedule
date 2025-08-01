@@ -24,11 +24,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
   await setupSocialAuth(app);
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
+      // 소셜 로그인 사용자 확인
+      if (req.user && req.user.id) {
+        // 소셜 로그인으로 인증된 사용자
+        const user = await storage.getUser(req.user.id);
+        if (user) {
+          return res.json(user);
+        }
+      }
+      
+      // Replit 인증 사용자 확인
+      if (req.user && req.user.claims && req.user.claims.sub) {
+        const userId = req.user.claims.sub;
+        const user = await storage.getUser(userId);
+        if (user) {
+          return res.json(user);
+        }
+      }
+      
+      // 인증되지 않은 사용자
+      res.status(401).json({ message: "Unauthorized" });
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
@@ -36,9 +53,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get user bookings
-  app.get('/api/auth/bookings', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/bookings', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      let userId = null;
+      
+      // 소셜 로그인 사용자 확인
+      if (req.user && req.user.id) {
+        userId = req.user.id;
+      }
+      // Replit 인증 사용자 확인
+      else if (req.user && req.user.claims && req.user.claims.sub) {
+        userId = req.user.claims.sub;
+      }
+      
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
       const bookings = await storage.getUserBookings(userId);
       res.json(bookings);
     } catch (error) {

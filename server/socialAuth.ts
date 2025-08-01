@@ -1,4 +1,5 @@
 import passport from "passport";
+import session from "express-session";
 import { Strategy as FacebookStrategy } from "passport-facebook";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import { Strategy as KakaoStrategy } from "passport-kakao";
@@ -8,6 +9,35 @@ import { storage } from "./storage";
 
 // 소셜 로그인 설정
 export async function setupSocialAuth(app: Express) {
+  // 세션 설정 (소셜 로그인용)
+  app.use(session({
+    secret: process.env.SESSION_SECRET || 'cruise-market-secret',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: false, // HTTPS가 아닌 환경에서는 false
+      maxAge: 24 * 60 * 60 * 1000, // 24시간
+    },
+  }));
+
+  // Passport 초기화
+  app.use(passport.initialize());
+  app.use(passport.session());
+
+  // 세션에 사용자 ID 저장
+  passport.serializeUser((user: any, done) => {
+    done(null, user.id);
+  });
+
+  // 세션에서 사용자 정보 복원
+  passport.deserializeUser(async (id: string, done) => {
+    try {
+      const user = await storage.getUser(id);
+      done(null, user);
+    } catch (error) {
+      done(error, null);
+    }
+  });
   // Facebook 로그인 설정
   if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
     passport.use(new FacebookStrategy({
@@ -27,16 +57,13 @@ export async function setupSocialAuth(app: Express) {
         }
 
         // 기존 사용자 확인 또는 새로 생성
-        let user = await storage.getUserByEmail(email);
-        if (!user) {
-          user = await storage.upsertUser({
-            id: `facebook_${profile.id}`,
-            email,
-            firstName,
-            lastName,
-            profileImageUrl,
-          });
-        }
+        const user = await storage.upsertUser({
+          id: `facebook_${profile.id}`,
+          email,
+          firstName,
+          lastName,
+          profileImageUrl,
+        });
 
         return done(null, user);
       } catch (error) {
@@ -62,16 +89,13 @@ export async function setupSocialAuth(app: Express) {
           return done(new Error('Google 계정에서 이메일을 가져올 수 없습니다.'));
         }
 
-        let user = await storage.getUserByEmail(email);
-        if (!user) {
-          user = await storage.upsertUser({
-            id: `google_${profile.id}`,
-            email,
-            firstName,
-            lastName,
-            profileImageUrl,
-          });
-        }
+        const user = await storage.upsertUser({
+          id: `google_${profile.id}`,
+          email,
+          firstName,
+          lastName,
+          profileImageUrl,
+        });
 
         return done(null, user);
       } catch (error) {
@@ -96,16 +120,13 @@ export async function setupSocialAuth(app: Express) {
           return done(new Error('카카오 계정에서 이메일을 가져올 수 없습니다.'));
         }
 
-        let user = await storage.getUserByEmail(email);
-        if (!user) {
-          user = await storage.upsertUser({
-            id: `kakao_${profile.id}`,
-            email,
-            firstName: nickname,
-            lastName: '',
-            profileImageUrl,
-          });
-        }
+        const user = await storage.upsertUser({
+          id: `kakao_${profile.id}`,
+          email,
+          firstName: nickname,
+          lastName: '',
+          profileImageUrl,
+        });
 
         return done(null, user);
       } catch (error) {
@@ -130,16 +151,13 @@ export async function setupSocialAuth(app: Express) {
           return done(new Error('네이버 계정에서 이메일을 가져올 수 없습니다.'));
         }
 
-        let user = await storage.getUserByEmail(email);
-        if (!user) {
-          user = await storage.upsertUser({
-            id: `naver_${profile.id}`,
-            email,
-            firstName: nickname,
-            lastName: '',
-            profileImageUrl,
-          });
-        }
+        const user = await storage.upsertUser({
+          id: `naver_${profile.id}`,
+          email,
+          firstName: nickname,
+          lastName: '',
+          profileImageUrl,
+        });
 
         return done(null, user);
       } catch (error) {
@@ -192,4 +210,19 @@ export async function setupSocialAuth(app: Express) {
       res.redirect('/');
     }
   );
+
+  // 로그아웃
+  app.get('/auth/logout', (req, res) => {
+    req.logout((err) => {
+      if (err) {
+        console.error('Logout error:', err);
+      }
+      req.session.destroy((err) => {
+        if (err) {
+          console.error('Session destroy error:', err);
+        }
+        res.redirect('/');
+      });
+    });
+  });
 }
