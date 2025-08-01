@@ -1,0 +1,498 @@
+import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { SearchForm } from "@/components/search-form";
+import { CruiseCard } from "@/components/cruise-card";
+import { ComparisonTable } from "@/components/comparison-table";
+import { BookingModal } from "@/components/booking-modal";
+import { SocialLoginButtons } from "@/components/social-login-buttons";
+import { ActivityCircle } from "@/components/activity-circle";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import type { SearchFormData, FilterState } from "@/lib/types";
+import type { CruiseWithDetails, Destination, CruiseLine } from "@shared/schema";
+import { SORT_OPTIONS, PRICE_RANGES, DURATION_OPTIONS } from "@/lib/types";
+import { Anchor, MapPin, Calendar, Users, Star, Heart, Menu, User, Ship, Compass } from "lucide-react";
+
+
+
+export default function Landing() {
+  const [searchData, setSearchData] = useState<SearchFormData | null>(null);
+  const [filters, setFilters] = useState<FilterState>({
+    priceRange: [],
+    duration: [],
+    cruiseLines: [],
+  });
+  const [sortBy, setSortBy] = useState("recommended");
+  const [comparisonCruises, setComparisonCruises] = useState<CruiseWithDetails[]>([]);
+  const [showComparison, setShowComparison] = useState(false);
+  const [bookingCruise, setBookingCruise] = useState<CruiseWithDetails | null>(null);
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
+  // Fetch cruises
+  const { data: allCruises = [], isLoading: cruisesLoading } = useQuery<CruiseWithDetails[]>({
+    queryKey: ["/api/cruises"],
+    enabled: true,
+  });
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
+  const cruises = allCruises.filter(cruise => {
+    const departureDate = new Date(cruise.departureDate);
+    return departureDate >= today;
+  });
+
+  // Fetch destinations
+  const { data: destinations = [] } = useQuery<Destination[]>({
+    queryKey: ["/api/destinations"],
+  });
+
+  // Fetch cruise lines
+  const { data: cruiseLines = [] } = useQuery<CruiseLine[]>({
+    queryKey: ["/api/cruise-lines"],
+  });
+
+  // Get popular cruises (top 6)
+  const popularCruises = cruises
+    .filter(cruise => cruise.isPopular)
+    .slice(0, 6);
+
+  const handleSearch = (data: SearchFormData) => {
+    setSearchData(data);
+  };
+
+  const handleDestinationClick = (destination: Destination) => {
+    setSearchData({
+      departurePort: "",
+      destination: destination.name,
+      departureDate: "",
+      passengers: 2,
+    });
+    
+    setFilters({
+      priceRange: [],
+      duration: [],
+      cruiseLines: [],
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-50">
+      {/* Hero Section */}
+      <section className="relative min-h-screen bg-gradient-to-br from-violet-400 via-pink-400 to-cyan-400 overflow-hidden">
+        {/* Activity Circle Components - 알래스카 랜드투어 & 크루즈선 */}
+        <ActivityCircle 
+          className="absolute top-20 left-12 w-64 h-64"
+          activities={[
+            'https://images.unsplash.com/photo-1551524164-d365ac344398?w=400&h=400&fit=crop&crop=center', // 알래스카 빙하
+            'https://images.unsplash.com/photo-1507272931001-fc06c17e4f43?w=400&h=400&fit=crop&crop=center', // 알래스카 산맥
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 바다
+            'https://images.unsplash.com/photo-1505455184862-554165e5f6ba?w=400&h=400&fit=crop&crop=center', // 피오르드
+          ]}
+          gradientColors="from-blue-300 to-cyan-400"
+          glowColor="rgba(6, 182, 212, 0.8)"
+          delay={0}
+          duration={3}
+        />
+        <ActivityCircle 
+          className="absolute top-24 right-16 w-56 h-56"
+          activities={[
+            'https://images.unsplash.com/photo-1564123801-eea16ea4bb0e?w=400&h=400&fit=crop&crop=center', // 알래스카 독수리
+            'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=400&h=400&fit=crop&crop=center', // 알래스카 곰
+            'https://images.unsplash.com/photo-1520093754179-d93bcad79414?w=400&h=400&fit=crop&crop=center', // 알래스카 오로라
+            'https://images.unsplash.com/photo-1442508748335-fde9c3c58e63?w=400&h=400&fit=crop&crop=center', // 바다 자연
+          ]}
+          gradientColors="from-orange-300 to-red-400"
+          glowColor="rgba(255, 165, 0, 0.8)"
+          delay={1}
+          duration={4}
+        />
+        <ActivityCircle 
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80"
+          activities={[
+            'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=400&h=400&fit=crop&crop=center', // 대형 크루즈선
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 전경
+            'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400&h=400&fit=crop&crop=center', // 크루즈 수영장
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 크루즈 풀 데크
+          ]}
+          gradientColors="from-purple-300 to-pink-400"
+          glowColor="rgba(236, 72, 153, 0.8)"
+          delay={2}
+          duration={5}
+        />
+        <ActivityCircle 
+          className="absolute bottom-32 left-20 w-72 h-72"
+          activities={[
+            'https://images.unsplash.com/photo-1514160547665-4f2c73fd3941?w=400&h=400&fit=crop&crop=center', // 개썰매 (사람손 없음)
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 알래스카 썰매
+            'https://images.unsplash.com/photo-1551524164-d365ac344398?w=400&h=400&fit=crop&crop=center', // 알래스카 빙하
+            'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&h=400&fit=crop&crop=center', // 알래스카 자연경관
+          ]}
+          gradientColors="from-teal-300 to-blue-400"
+          glowColor="rgba(20, 184, 166, 0.8)"
+          delay={0.5}
+          duration={3.5}
+          hasBubbles={true}
+        />
+        <ActivityCircle 
+          className="absolute bottom-20 right-12 w-60 h-60"
+          activities={[
+            'https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=400&h=400&fit=crop&crop=center', // 워터 슬라이드 (사람손 없음)
+            'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400&h=400&fit=crop&crop=center', // 크루즈 수영장
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 크루즈 풀 데크
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 바다
+          ]}
+          gradientColors="from-yellow-300 to-orange-400"
+          glowColor="rgba(255, 193, 7, 0.8)"
+          delay={1.5}
+          duration={4.5}
+          hasBubbles={true}
+        />
+        
+        {/* Sparkle Particles */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/3 w-2 h-2 bg-white rounded-full animate-ping opacity-80" style={{ animationDelay: '0s', animationDuration: '2s' }}></div>
+          <div className="absolute top-1/2 right-1/4 w-1 h-1 bg-yellow-300 rounded-full animate-ping opacity-90" style={{ animationDelay: '0.3s', animationDuration: '1.5s' }}></div>
+          <div className="absolute bottom-1/3 left-1/4 w-3 h-3 bg-pink-300 rounded-full animate-ping opacity-70" style={{ animationDelay: '0.7s', animationDuration: '2.5s' }}></div>
+          <div className="absolute top-3/4 right-1/3 w-2 h-2 bg-cyan-300 rounded-full animate-ping opacity-85" style={{ animationDelay: '1s', animationDuration: '1.8s' }}></div>
+          <div className="absolute top-10 left-3/4 w-1 h-1 bg-purple-300 rounded-full animate-ping opacity-95" style={{ animationDelay: '0.2s', animationDuration: '2.2s' }}></div>
+          <div className="absolute bottom-20 right-20 w-2 h-2 bg-green-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '1.3s', animationDuration: '1.7s' }}></div>
+        </div>
+        
+        {/* Cruise Background with Creative Blend */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30 mix-blend-multiply"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1920&h=1080&fit=crop&crop=center')`
+          }}
+        ></div>
+        
+        {/* Geometric Shapes with Glowing Effects */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-10 left-20 w-16 h-16 border-4 border-white/60 rotate-45 animate-spin shadow-2xl" style={{ animationDuration: '20s', filter: 'drop-shadow(0 0 15px rgba(255, 255, 255, 0.6))' }}>
+            <div className="absolute inset-0 border-2 border-yellow-300/50 animate-pulse"></div>
+          </div>
+          <div className="absolute bottom-20 right-10 w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 transform rotate-12 animate-pulse shadow-2xl" style={{ filter: 'drop-shadow(0 0 20px rgba(255, 165, 0, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-200 to-orange-300 animate-ping opacity-50"></div>
+          </div>
+          <div className="absolute top-1/2 left-10 w-8 h-20 bg-gradient-to-b from-pink-400 to-purple-500 rounded-full animate-pulse shadow-2xl" style={{ animationDelay: '1s', filter: 'drop-shadow(0 0 18px rgba(236, 72, 153, 0.7))' }}>
+            <div className="absolute inset-0 bg-gradient-to-b from-pink-200 to-purple-300 rounded-full animate-ping opacity-40" style={{ animationDelay: '0.5s' }}></div>
+          </div>
+          <div className="absolute bottom-1/4 left-1/2 w-20 h-8 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full animate-bounce shadow-2xl" style={{ animationDelay: '2s', filter: 'drop-shadow(0 0 22px rgba(6, 182, 212, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-200 to-blue-300 rounded-full animate-ping opacity-60" style={{ animationDelay: '1s' }}></div>
+          </div>
+        </div>
+        
+        {/* Floating Emojis with Glowing Effects */}
+        <div className="absolute top-20 right-1/4 text-4xl animate-bounce" style={{ animationDelay: '0s', animationDuration: '3s', filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))' }}>
+          🚢
+          <div className="absolute inset-0 text-4xl opacity-30 animate-ping" style={{ animationDelay: '0.5s' }}>🚢</div>
+        </div>
+        <div className="absolute top-1/3 left-1/4 text-3xl animate-bounce" style={{ animationDelay: '1s', animationDuration: '4s', filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.8))' }}>
+          🌊
+          <div className="absolute inset-0 text-3xl opacity-30 animate-ping" style={{ animationDelay: '1.5s' }}>🌊</div>
+        </div>
+        <div className="absolute bottom-1/3 right-1/3 text-3xl animate-bounce" style={{ animationDelay: '2s', animationDuration: '3.5s', filter: 'drop-shadow(0 0 15px rgba(255, 215, 0, 1))' }}>
+          ⭐
+          <div className="absolute inset-0 text-3xl opacity-40 animate-ping" style={{ animationDelay: '2.5s' }}>⭐</div>
+        </div>
+        <div className="absolute top-1/2 right-20 text-2xl animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '4.5s', filter: 'drop-shadow(0 0 12px rgba(255, 255, 255, 1))' }}>
+          ✨
+          <div className="absolute inset-0 text-2xl opacity-50 animate-ping" style={{ animationDelay: '2s' }}>✨</div>
+        </div>
+        
+        {/* Additional Sparkle Emojis */}
+        <div className="absolute top-32 left-1/2 text-xl animate-pulse" style={{ animationDelay: '0.3s', animationDuration: '2s', filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.9))' }}>💎</div>
+        <div className="absolute bottom-1/4 right-1/4 text-lg animate-pulse" style={{ animationDelay: '1.7s', animationDuration: '2.8s', filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.9))' }}>🌟</div>
+        <div className="absolute top-3/4 left-1/5 text-xl animate-pulse" style={{ animationDelay: '2.2s', animationDuration: '2.3s', filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))' }}>✨</div>
+
+        <div className="container mx-auto px-4 relative z-30">
+          <div className="flex justify-center items-center pt-8 mb-16 relative">
+            {/* 로그인 버튼 - 좌측 상단 */}
+            <div className="absolute left-0 top-0 flex items-center gap-4">
+              <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
+                <DialogTrigger asChild>
+                  <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-200">
+                    ✨ 로그인
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-md">
+                  <DialogHeader>
+                    <DialogTitle className="text-center text-xl font-bold">
+                      크루즈마켓에 오신 것을 환영합니다
+                    </DialogTitle>
+                  </DialogHeader>
+                  <div className="px-6 pb-6">
+                    <SocialLoginButtons />
+                  </div>
+                </DialogContent>
+              </Dialog>
+              
+              <Button onClick={() => setLocation('/admin/login')} className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-200">
+                🔧 관리자
+              </Button>
+            </div>
+            
+            {/* 중앙 로고 */}
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 bg-gradient-to-r from-white to-cyan-100 rounded-full flex items-center justify-center shadow-2xl" style={{ filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))' }}>
+                <Anchor className="w-8 h-8 text-cyan-600" />
+              </div>
+              <h1 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-white via-cyan-100 to-white bg-clip-text text-transparent" style={{ filter: 'drop-shadow(0 0 15px rgba(255, 255, 255, 0.9))' }}>
+                크루즈마켓
+              </h1>
+            </div>
+          </div>
+          
+          {/* Main Content */}
+          <div className="text-center py-20 md:py-32 relative">
+            <div className="mb-8">
+              <h2 className="text-6xl md:text-8xl font-black mb-6 leading-tight relative">
+                <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 bg-clip-text text-transparent drop-shadow-2xl relative" style={{ filter: 'drop-shadow(0 0 20px rgba(139, 92, 246, 0.5))' }}>
+                  바다 위의
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent animate-ping opacity-30"></div>
+                </span>
+                <br />
+                <span className="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 bg-clip-text text-transparent animate-pulse relative" style={{ filter: 'drop-shadow(0 0 25px rgba(236, 72, 153, 0.7))' }}>
+                  특별한 여행 ✨
+                  <div className="absolute inset-0 bg-gradient-to-r from-orange-300 via-pink-300 to-purple-400 bg-clip-text text-transparent animate-ping opacity-40" style={{ animationDelay: '1s' }}></div>
+                </span>
+              </h2>
+              <div className="flex justify-center items-center gap-4 mb-6">
+                <div className="w-16 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full shadow-lg animate-pulse relative" style={{ filter: 'drop-shadow(0 0 10px rgba(236, 72, 153, 0.8))' }}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-200 to-pink-200 rounded-full animate-ping opacity-50"></div>
+                </div>
+                <div className="w-10 h-10 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full shadow-2xl animate-bounce flex items-center justify-center text-xl relative" style={{ filter: 'drop-shadow(0 0 15px rgba(6, 182, 212, 0.9))' }}>
+                  🌊
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-200 to-blue-300 rounded-full animate-ping opacity-40"></div>
+                </div>
+                <div className="w-16 h-2 bg-gradient-to-r from-pink-400 to-cyan-400 rounded-full shadow-lg animate-pulse relative" style={{ filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.8))' }}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-pink-200 to-cyan-200 rounded-full animate-ping opacity-50"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-medium leading-relaxed text-gray-800 drop-shadow-lg">
+              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent font-bold relative" style={{ filter: 'drop-shadow(0 0 15px rgba(139, 92, 246, 0.4))' }}>
+                세계 최고의 크루즈 선사들
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent animate-ping opacity-20"></div>
+              </span>과 함께하는
+              <br />
+              <span className="text-4xl font-black bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent relative" style={{ filter: 'drop-shadow(0 0 20px rgba(255, 165, 0, 0.6))' }}>
+                꿈같은 바다 여행 🚢
+                <div className="absolute inset-0 bg-gradient-to-r from-orange-300 to-pink-300 bg-clip-text text-transparent animate-ping opacity-30" style={{ animationDelay: '0.5s' }}></div>
+              </span>을 시작하세요
+            </div>
+
+            {/* Search Form */}
+            <div className="max-w-4xl mx-auto mb-16 relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/30 via-pink-500/30 to-cyan-500/30 blur-3xl rounded-3xl animate-pulse"></div>
+              <div className="relative bg-white/95 backdrop-blur-xl border-4 border-transparent bg-clip-padding rounded-3xl shadow-2xl p-8" style={{ background: 'linear-gradient(white, white) padding-box, linear-gradient(45deg, #8b5cf6, #ec4899, #06b6d4) border-box' }}>
+                <SearchForm onSearch={handleSearch} />
+              </div>
+            </div>
+
+            {/* Stats Section */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              <div className="text-center relative group transform hover:scale-105 transition-all duration-300">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/30 to-pink-500/30 blur-xl rounded-2xl group-hover:blur-2xl"></div>
+                <div className="relative bg-white/95 backdrop-blur-md rounded-2xl p-8 border-2 border-purple-200 shadow-2xl">
+                  <div className="text-5xl mb-4">🚢</div>
+                  <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">200+</div>
+                  <div className="text-lg font-semibold text-gray-700">크루즈 선사</div>
+                </div>
+              </div>
+              <div className="text-center relative group transform hover:scale-105 transition-all duration-300">
+                <div className="absolute inset-0 bg-gradient-to-r from-pink-500/30 to-cyan-500/30 blur-xl rounded-2xl group-hover:blur-2xl"></div>
+                <div className="relative bg-white/95 backdrop-blur-md rounded-2xl p-8 border-2 border-pink-200 shadow-2xl">
+                  <div className="text-5xl mb-4">🎯</div>
+                  <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-pink-600 to-cyan-600 bg-clip-text text-transparent mb-2">1000+</div>
+                  <div className="text-lg font-semibold text-gray-700">여행 상품</div>
+                </div>
+              </div>
+              <div className="text-center relative group transform hover:scale-105 transition-all duration-300">
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/30 to-blue-500/30 blur-xl rounded-2xl group-hover:blur-2xl"></div>
+                <div className="relative bg-white/95 backdrop-blur-md rounded-2xl p-8 border-2 border-cyan-200 shadow-2xl">
+                  <div className="text-5xl mb-4">💝</div>
+                  <div className="text-4xl md:text-5xl font-black bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent mb-2">100K+</div>
+                  <div className="text-lg font-semibold text-gray-700">만족한 고객</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Destinations */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h3 className="text-3xl font-bold text-center mb-12">인기 여행지</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {destinations.slice(0, 6).map((destination) => (
+              <Card 
+                key={destination.id}
+                className="cursor-pointer hover:shadow-lg transition-shadow group"
+                onClick={() => handleDestinationClick(destination)}
+              >
+                <CardHeader className="p-0">
+                  <div className="h-48 bg-gradient-to-br from-blue-400 to-blue-600 rounded-t-lg relative overflow-hidden">
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    <div className="absolute bottom-4 left-4 text-white">
+                      <h4 className="text-xl font-bold">{destination.name}</h4>
+                      <p className="text-sm opacity-90">{destination.region}</p>
+                    </div>
+                    <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full p-2">
+                      <MapPin className="w-5 h-5 text-white" />
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <p className="text-gray-600 mb-4 line-clamp-2">{destination.description}</p>
+                  <div className="flex justify-between items-center">
+                    <div className="text-sm text-gray-500">
+                      크루즈 {destination.cruiseCount}개
+                    </div>
+                    <div className="text-lg font-bold text-blue-600">
+                      {destination.startPrice ? `₩${parseInt(destination.startPrice).toLocaleString()}~` : '문의'}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Cruises */}
+      {popularCruises.length > 0 && (
+        <section className="py-16 bg-gray-50">
+          <div className="container mx-auto px-4">
+            <h3 className="text-3xl font-bold text-center mb-12">인기 크루즈</h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {popularCruises.map((cruise) => (
+                <Card 
+                  key={cruise.id}
+                  className="cursor-pointer hover:shadow-lg transition-shadow group"
+                  onClick={() => {
+                    setShowLoginDialog(true);
+                    toast({
+                      title: "로그인이 필요합니다",
+                      description: "크루즈 상세 정보를 보려면 먼저 로그인해 주세요.",
+                    });
+                  }}
+                >
+                  <CardHeader className="p-0">
+                    <div className="h-36 bg-gradient-to-br from-blue-400 to-blue-600 rounded-t-lg relative overflow-hidden">
+                      <img 
+                        src={cruise.image || ''} 
+                        alt={cruise.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          const target = e.currentTarget as HTMLImageElement;
+                          target.style.display = 'none';
+                          const nextElement = target.nextElementSibling as HTMLElement;
+                          if (nextElement) {
+                            nextElement.style.display = 'flex';
+                          }
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors hidden items-center justify-center">
+                        <Anchor className="w-8 h-8 text-white" />
+                      </div>
+                      <div className="absolute bottom-1 left-1 text-white">
+                        <div className="flex items-center gap-0.5 text-xs bg-black/40 backdrop-blur-sm rounded px-1.5 py-0.5">
+                          <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
+                          <span className="text-xs">{cruise.rating}</span>
+                        </div>
+                      </div>
+                      <div className="absolute top-1 right-1 bg-white/20 backdrop-blur-sm rounded-full p-1">
+                        <Heart className="w-3 h-3 text-white" />
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-4">
+                    <h4 className="font-semibold text-sm mb-2 line-clamp-1">{cruise.name}</h4>
+                    <div className="text-xs text-gray-500 mb-2 flex items-start">
+                      <MapPin className="w-3 h-3 mr-1 mt-0.5 flex-shrink-0" />
+                      <span className="line-clamp-2 leading-tight">{cruise.route}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <div className="text-xs text-gray-400">
+                        {cruise.duration}일
+                      </div>
+                      <div className="text-sm font-bold text-blue-600">
+                        ₩{Math.floor(parseInt(cruise.price) / 10000)}만
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Features Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h3 className="text-3xl font-bold text-center mb-12">왜 크루즈마켓인가요?</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card className="text-center p-8">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Star className="w-8 h-8 text-blue-600" />
+              </div>
+              <h4 className="text-xl font-bold mb-4">최고의 가격 보장</h4>
+              <p className="text-gray-600">
+                전 세계 크루즈 가격을 실시간으로 비교하여 최적의 가격을 제공합니다.
+              </p>
+            </Card>
+            
+            <Card className="text-center p-8">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Heart className="w-8 h-8 text-blue-600" />
+              </div>
+              <h4 className="text-xl font-bold mb-4">맞춤형 추천</h4>
+              <p className="text-gray-600">
+                여행 선호도와 예산에 맞는 완벽한 크루즈를 찾아드립니다.
+              </p>
+            </Card>
+            
+            <Card className="text-center p-8">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Calendar className="w-8 h-8 text-blue-600" />
+              </div>
+              <h4 className="text-xl font-bold mb-4">간편한 예약</h4>
+              <p className="text-gray-600">
+                복잡한 절차 없이 몇 번의 클릭만으로 크루즈 예약을 완료하세요.
+              </p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-white py-12">
+        <div className="container mx-auto px-4 text-center">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <Anchor className="w-6 h-6" />
+            <span className="text-xl font-bold">크루즈마켓</span>
+          </div>
+          <p className="text-gray-400 mb-4">
+            전 세계 최고의 크루즈 여행을 한곳에서
+          </p>
+          <p className="text-sm text-gray-500">
+            © 2025 크루즈마켓. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
