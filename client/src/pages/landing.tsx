@@ -41,10 +41,8 @@ function ActivityCircle({ className, activities, gradientColors, glowColor, dela
 
   return (
     <div 
-      className={`${className} opacity-90 animate-bounce shadow-2xl relative overflow-hidden rounded-full`}
+      className={`${className} opacity-90 shadow-2xl relative overflow-hidden rounded-full`}
       style={{ 
-        animationDelay: `${delay}s`, 
-        animationDuration: `${duration}s`,
         filter: `drop-shadow(0 0 20px ${glowColor})`
       }}
     >
