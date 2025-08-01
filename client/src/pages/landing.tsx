@@ -85,12 +85,30 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-50">
       {/* Hero Section */}
       <section className="relative min-h-screen bg-gradient-to-br from-violet-400 via-pink-400 to-cyan-400 overflow-hidden">
-        {/* Animated Background Elements */}
+        {/* Animated Background Elements with Sparkle Effect */}
         <div className="absolute inset-0">
-          <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-yellow-300 to-orange-400 rounded-full opacity-70 animate-bounce" style={{ animationDelay: '0s', animationDuration: '3s' }}></div>
-          <div className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-r from-pink-300 to-purple-400 rounded-full opacity-60 animate-bounce" style={{ animationDelay: '1s', animationDuration: '4s' }}></div>
-          <div className="absolute bottom-40 left-1/4 w-40 h-40 bg-gradient-to-r from-cyan-300 to-blue-400 rounded-full opacity-50 animate-bounce" style={{ animationDelay: '2s', animationDuration: '5s' }}></div>
-          <div className="absolute top-1/3 right-1/3 w-20 h-20 bg-gradient-to-r from-green-300 to-teal-400 rounded-full opacity-80 animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '3.5s' }}></div>
+          <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-yellow-300 to-orange-400 rounded-full opacity-70 animate-bounce shadow-2xl" style={{ animationDelay: '0s', animationDuration: '3s', filter: 'drop-shadow(0 0 20px rgba(255, 193, 7, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-200 to-orange-300 rounded-full animate-ping opacity-75"></div>
+          </div>
+          <div className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-r from-pink-300 to-purple-400 rounded-full opacity-60 animate-bounce shadow-2xl" style={{ animationDelay: '1s', animationDuration: '4s', filter: 'drop-shadow(0 0 20px rgba(236, 72, 153, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-pink-200 to-purple-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '0.5s' }}></div>
+          </div>
+          <div className="absolute bottom-40 left-1/4 w-40 h-40 bg-gradient-to-r from-cyan-300 to-blue-400 rounded-full opacity-50 animate-bounce shadow-2xl" style={{ animationDelay: '2s', animationDuration: '5s', filter: 'drop-shadow(0 0 25px rgba(6, 182, 212, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-200 to-blue-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '1s' }}></div>
+          </div>
+          <div className="absolute top-1/3 right-1/3 w-20 h-20 bg-gradient-to-r from-green-300 to-teal-400 rounded-full opacity-80 animate-bounce shadow-2xl" style={{ animationDelay: '0.5s', animationDuration: '3.5s', filter: 'drop-shadow(0 0 15px rgba(34, 197, 94, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-green-200 to-teal-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '1.5s' }}></div>
+          </div>
+        </div>
+        
+        {/* Sparkle Particles */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/3 w-2 h-2 bg-white rounded-full animate-ping opacity-80" style={{ animationDelay: '0s', animationDuration: '2s' }}></div>
+          <div className="absolute top-1/2 right-1/4 w-1 h-1 bg-yellow-300 rounded-full animate-ping opacity-90" style={{ animationDelay: '0.3s', animationDuration: '1.5s' }}></div>
+          <div className="absolute bottom-1/3 left-1/4 w-3 h-3 bg-pink-300 rounded-full animate-ping opacity-70" style={{ animationDelay: '0.7s', animationDuration: '2.5s' }}></div>
+          <div className="absolute top-3/4 right-1/3 w-2 h-2 bg-cyan-300 rounded-full animate-ping opacity-85" style={{ animationDelay: '1s', animationDuration: '1.8s' }}></div>
+          <div className="absolute top-10 left-3/4 w-1 h-1 bg-purple-300 rounded-full animate-ping opacity-95" style={{ animationDelay: '0.2s', animationDuration: '2.2s' }}></div>
+          <div className="absolute bottom-20 right-20 w-2 h-2 bg-green-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '1.3s', animationDuration: '1.7s' }}></div>
         </div>
         
         {/* Cruise Background with Creative Blend */}
@@ -101,19 +119,44 @@ export default function Landing() {
           }}
         ></div>
         
-        {/* Geometric Shapes */}
+        {/* Geometric Shapes with Glowing Effects */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-10 left-20 w-16 h-16 border-4 border-white/60 rotate-45 animate-spin" style={{ animationDuration: '20s' }}></div>
-          <div className="absolute bottom-20 right-10 w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 transform rotate-12 animate-pulse"></div>
-          <div className="absolute top-1/2 left-10 w-8 h-20 bg-gradient-to-b from-pink-400 to-purple-500 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-          <div className="absolute bottom-1/4 left-1/2 w-20 h-8 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full animate-bounce" style={{ animationDelay: '2s' }}></div>
+          <div className="absolute top-10 left-20 w-16 h-16 border-4 border-white/60 rotate-45 animate-spin shadow-2xl" style={{ animationDuration: '20s', filter: 'drop-shadow(0 0 15px rgba(255, 255, 255, 0.6))' }}>
+            <div className="absolute inset-0 border-2 border-yellow-300/50 animate-pulse"></div>
+          </div>
+          <div className="absolute bottom-20 right-10 w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 transform rotate-12 animate-pulse shadow-2xl" style={{ filter: 'drop-shadow(0 0 20px rgba(255, 165, 0, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-200 to-orange-300 animate-ping opacity-50"></div>
+          </div>
+          <div className="absolute top-1/2 left-10 w-8 h-20 bg-gradient-to-b from-pink-400 to-purple-500 rounded-full animate-pulse shadow-2xl" style={{ animationDelay: '1s', filter: 'drop-shadow(0 0 18px rgba(236, 72, 153, 0.7))' }}>
+            <div className="absolute inset-0 bg-gradient-to-b from-pink-200 to-purple-300 rounded-full animate-ping opacity-40" style={{ animationDelay: '0.5s' }}></div>
+          </div>
+          <div className="absolute bottom-1/4 left-1/2 w-20 h-8 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full animate-bounce shadow-2xl" style={{ animationDelay: '2s', filter: 'drop-shadow(0 0 22px rgba(6, 182, 212, 0.8))' }}>
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-200 to-blue-300 rounded-full animate-ping opacity-60" style={{ animationDelay: '1s' }}></div>
+          </div>
         </div>
         
-        {/* Floating Emojis */}
-        <div className="absolute top-20 right-1/4 text-4xl animate-bounce" style={{ animationDelay: '0s', animationDuration: '3s' }}>🚢</div>
-        <div className="absolute top-1/3 left-1/4 text-3xl animate-bounce" style={{ animationDelay: '1s', animationDuration: '4s' }}>🌊</div>
-        <div className="absolute bottom-1/3 right-1/3 text-3xl animate-bounce" style={{ animationDelay: '2s', animationDuration: '3.5s' }}>⭐</div>
-        <div className="absolute top-1/2 right-20 text-2xl animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '4.5s' }}>✨</div>
+        {/* Floating Emojis with Glowing Effects */}
+        <div className="absolute top-20 right-1/4 text-4xl animate-bounce" style={{ animationDelay: '0s', animationDuration: '3s', filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))' }}>
+          🚢
+          <div className="absolute inset-0 text-4xl opacity-30 animate-ping" style={{ animationDelay: '0.5s' }}>🚢</div>
+        </div>
+        <div className="absolute top-1/3 left-1/4 text-3xl animate-bounce" style={{ animationDelay: '1s', animationDuration: '4s', filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.8))' }}>
+          🌊
+          <div className="absolute inset-0 text-3xl opacity-30 animate-ping" style={{ animationDelay: '1.5s' }}>🌊</div>
+        </div>
+        <div className="absolute bottom-1/3 right-1/3 text-3xl animate-bounce" style={{ animationDelay: '2s', animationDuration: '3.5s', filter: 'drop-shadow(0 0 15px rgba(255, 215, 0, 1))' }}>
+          ⭐
+          <div className="absolute inset-0 text-3xl opacity-40 animate-ping" style={{ animationDelay: '2.5s' }}>⭐</div>
+        </div>
+        <div className="absolute top-1/2 right-20 text-2xl animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '4.5s', filter: 'drop-shadow(0 0 12px rgba(255, 255, 255, 1))' }}>
+          ✨
+          <div className="absolute inset-0 text-2xl opacity-50 animate-ping" style={{ animationDelay: '2s' }}>✨</div>
+        </div>
+        
+        {/* Additional Sparkle Emojis */}
+        <div className="absolute top-32 left-1/2 text-xl animate-pulse" style={{ animationDelay: '0.3s', animationDuration: '2s', filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.9))' }}>💎</div>
+        <div className="absolute bottom-1/4 right-1/4 text-lg animate-pulse" style={{ animationDelay: '1.7s', animationDuration: '2.8s', filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.9))' }}>🌟</div>
+        <div className="absolute top-3/4 left-1/5 text-xl animate-pulse" style={{ animationDelay: '2.2s', animationDuration: '2.3s', filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))' }}>✨</div>
 
         <div className="container mx-auto px-4 relative z-30">
           <div className="flex justify-between items-center pt-8 mb-16">
@@ -154,29 +197,40 @@ export default function Landing() {
           {/* Main Content */}
           <div className="text-center py-20 md:py-32 relative">
             <div className="mb-8">
-              <h2 className="text-6xl md:text-8xl font-black mb-6 leading-tight">
-                <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 bg-clip-text text-transparent drop-shadow-2xl">
+              <h2 className="text-6xl md:text-8xl font-black mb-6 leading-tight relative">
+                <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 bg-clip-text text-transparent drop-shadow-2xl relative" style={{ filter: 'drop-shadow(0 0 20px rgba(139, 92, 246, 0.5))' }}>
                   바다 위의
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent animate-ping opacity-30"></div>
                 </span>
                 <br />
-                <span className="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 bg-clip-text text-transparent animate-pulse">
+                <span className="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 bg-clip-text text-transparent animate-pulse relative" style={{ filter: 'drop-shadow(0 0 25px rgba(236, 72, 153, 0.7))' }}>
                   특별한 여행 ✨
+                  <div className="absolute inset-0 bg-gradient-to-r from-orange-300 via-pink-300 to-purple-400 bg-clip-text text-transparent animate-ping opacity-40" style={{ animationDelay: '1s' }}></div>
                 </span>
               </h2>
               <div className="flex justify-center items-center gap-4 mb-6">
-                <div className="w-16 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full shadow-lg animate-pulse"></div>
-                <div className="w-10 h-10 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full shadow-2xl animate-bounce flex items-center justify-center text-xl">🌊</div>
-                <div className="w-16 h-2 bg-gradient-to-r from-pink-400 to-cyan-400 rounded-full shadow-lg animate-pulse"></div>
+                <div className="w-16 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full shadow-lg animate-pulse relative" style={{ filter: 'drop-shadow(0 0 10px rgba(236, 72, 153, 0.8))' }}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-200 to-pink-200 rounded-full animate-ping opacity-50"></div>
+                </div>
+                <div className="w-10 h-10 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full shadow-2xl animate-bounce flex items-center justify-center text-xl relative" style={{ filter: 'drop-shadow(0 0 15px rgba(6, 182, 212, 0.9))' }}>
+                  🌊
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-200 to-blue-300 rounded-full animate-ping opacity-40"></div>
+                </div>
+                <div className="w-16 h-2 bg-gradient-to-r from-pink-400 to-cyan-400 rounded-full shadow-lg animate-pulse relative" style={{ filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.8))' }}>
+                  <div className="absolute inset-0 bg-gradient-to-r from-pink-200 to-cyan-200 rounded-full animate-ping opacity-50"></div>
+                </div>
               </div>
             </div>
             
             <div className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-medium leading-relaxed text-gray-800 drop-shadow-lg">
-              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent font-bold">
+              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent font-bold relative" style={{ filter: 'drop-shadow(0 0 15px rgba(139, 92, 246, 0.4))' }}>
                 세계 최고의 크루즈 선사들
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent animate-ping opacity-20"></div>
               </span>과 함께하는
               <br />
-              <span className="text-4xl font-black bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent">
+              <span className="text-4xl font-black bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent relative" style={{ filter: 'drop-shadow(0 0 20px rgba(255, 165, 0, 0.6))' }}>
                 꿈같은 바다 여행 🚢
+                <div className="absolute inset-0 bg-gradient-to-r from-orange-300 to-pink-300 bg-clip-text text-transparent animate-ping opacity-30" style={{ animationDelay: '0.5s' }}></div>
               </span>을 시작하세요
             </div>
 
