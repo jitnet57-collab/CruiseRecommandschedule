@@ -60,8 +60,8 @@ function ActivityCircle({ className, activities, gradientColors, glowColor, dela
         ></div>
       </div>
       
-      {/* Glow Effect */}
-      <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors.replace('300', '200').replace('400', '300')} rounded-full animate-ping opacity-75`} style={{ animationDelay: '0.5s' }}></div>
+      {/* Subtle Glow Effect - 블링크 제거 */}
+      <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors.replace('300', '200').replace('400', '300')} rounded-full opacity-30`}></div>
       
       {/* Inner Border */}
       <div className="absolute inset-1 border-2 border-white/30 rounded-full"></div>
@@ -136,54 +136,71 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-50">
       {/* Hero Section */}
       <section className="relative min-h-screen bg-gradient-to-br from-violet-400 via-pink-400 to-cyan-400 overflow-hidden">
-        {/* Activity Circle Components */}
+        {/* Activity Circle Components - 5개로 확장 */}
         <ActivityCircle 
-          className="absolute top-20 left-10 w-32 h-32"
+          className="absolute top-16 left-8 w-36 h-36"
           activities={[
             'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=200&fit=crop&crop=center', // 수영장
-            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=200&h=200&fit=crop&crop=center', // 레스토랑
-            'https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?w=200&h=200&fit=crop&crop=center', // 스파
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&h=200&fit=crop&crop=center', // 선내 전망
+            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=200&h=200&fit=crop&crop=center', // 워터파크
+            'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=200&h=200&fit=crop&crop=center', // 선내 수영장
           ]}
-          gradientColors="from-yellow-300 to-orange-400"
-          glowColor="rgba(255, 193, 7, 0.8)"
+          gradientColors="from-blue-300 to-cyan-400"
+          glowColor="rgba(6, 182, 212, 0.8)"
           delay={0}
           duration={3}
         />
         <ActivityCircle 
-          className="absolute top-40 right-20 w-24 h-24"
+          className="absolute top-32 right-12 w-28 h-28"
           activities={[
-            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=200&h=200&fit=crop&crop=center', // 피트니스
-            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=center', // 해변
-            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 바
+            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=200&h=200&fit=crop&crop=center', // 레스토랑
+            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 바/라운지
+            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=200&h=200&fit=crop&crop=center', // 갑판 다이닝
+            'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=200&h=200&fit=crop&crop=center', // 뷔페
           ]}
-          gradientColors="from-pink-300 to-purple-400"
-          glowColor="rgba(236, 72, 153, 0.8)"
+          gradientColors="from-orange-300 to-red-400"
+          glowColor="rgba(255, 165, 0, 0.8)"
           delay={1}
           duration={4}
         />
         <ActivityCircle 
-          className="absolute bottom-40 left-1/4 w-40 h-40"
+          className="absolute bottom-32 left-16 w-44 h-44"
           activities={[
-            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&h=200&fit=crop&crop=center', // 크루즈선
-            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&h=200&fit=crop&crop=center', // 쇼핑
-            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=200&fit=crop&crop=center', // 워터파크
+            'https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?w=200&h=200&fit=crop&crop=center', // 스파
+            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=200&h=200&fit=crop&crop=center', // 피트니스
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=200&fit=crop&crop=center', // 사우나
+            'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=200&h=200&fit=crop&crop=center', // 마사지
           ]}
-          gradientColors="from-cyan-300 to-blue-400"
-          glowColor="rgba(6, 182, 212, 0.8)"
+          gradientColors="from-purple-300 to-pink-400"
+          glowColor="rgba(236, 72, 153, 0.8)"
           delay={2}
           duration={5}
         />
         <ActivityCircle 
-          className="absolute top-1/3 right-1/3 w-20 h-20"
+          className="absolute top-1/2 right-1/4 w-24 h-24"
           activities={[
-            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=200&h=200&fit=crop&crop=center', // 갑판
-            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 라운지
-            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=center', // 썬데크
+            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=center', // 스쿠버 다이빙
+            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 수상 스포츠
+            'https://images.unsplash.com/photo-1471919743851-c4df8b6ee133?w=200&h=200&fit=crop&crop=center', // 해양 액티비티
+            'https://images.unsplash.com/photo-1442508748335-fde9c3c58e63?w=200&h=200&fit=crop&crop=center', // 바다 스노클링
           ]}
-          gradientColors="from-green-300 to-teal-400"
-          glowColor="rgba(34, 197, 94, 0.8)"
+          gradientColors="from-teal-300 to-blue-400"
+          glowColor="rgba(20, 184, 166, 0.8)"
           delay={0.5}
           duration={3.5}
+        />
+        <ActivityCircle 
+          className="absolute bottom-1/4 right-8 w-32 h-32"
+          activities={[
+            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&h=200&fit=crop&crop=center', // 쇼핑
+            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=200&h=200&fit=crop&crop=center', // 엔터테인먼트
+            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 카지노
+            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200&h=200&fit=crop&crop=center', // 극장/쇼
+          ]}
+          gradientColors="from-yellow-300 to-orange-400"
+          glowColor="rgba(255, 193, 7, 0.8)"
+          delay={1.5}
+          duration={4.5}
         />
         
         {/* Sparkle Particles */}
