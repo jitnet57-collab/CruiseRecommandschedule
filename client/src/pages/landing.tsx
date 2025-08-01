@@ -87,40 +87,69 @@ export default function Landing() {
       <section className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden">
         {/* Background Image Overlay */}
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&h=1080&fit=crop&crop=center')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1920&h=1080&fit=crop&crop=center')`
           }}
         ></div>
+        
+        {/* Secondary Cruise Image - Right Side */}
+        <div 
+          className="absolute right-0 top-1/4 w-1/3 h-2/3 bg-cover bg-center bg-no-repeat opacity-20 transform translate-x-10 hidden lg:block"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=1200&fit=crop&crop=center')`
+          }}
+        ></div>
+        
+        {/* Gradient Overlays for Better Text Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-transparent to-slate-900/60"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
         
         {/* Animated Wave Effect */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg className="w-full h-20 md:h-32" viewBox="0 0 1200 120" preserveAspectRatio="none">
             <path
               d="M0,60 C300,120 600,0 900,60 C1050,90 1150,30 1200,60 L1200,120 L0,120 Z"
-              fill="rgba(255,255,255,0.1)"
+              fill="rgba(14,165,233,0.2)"
               className="animate-pulse"
             />
             <path
               d="M0,80 C300,140 600,20 900,80 C1050,110 1150,50 1200,80 L1200,120 L0,120 Z"
-              fill="rgba(255,255,255,0.05)"
+              fill="rgba(59,130,246,0.15)"
               className="animate-pulse"
               style={{ animationDelay: '1s' }}
             />
+            <path
+              d="M0,100 C300,160 600,40 900,100 C1050,130 1150,70 1200,100 L1200,120 L0,120 Z"
+              fill="rgba(99,102,241,0.1)"
+              className="animate-pulse"
+              style={{ animationDelay: '2s' }}
+            />
           </svg>
         </div>
+        
+        {/* Floating Cruise Icons */}
+        <div className="absolute top-20 right-20 opacity-10 animate-bounce hidden xl:block">
+          <Ship className="w-16 h-16 text-cyan-300" />
+        </div>
+        <div className="absolute top-40 left-20 opacity-10 animate-pulse hidden xl:block">
+          <Anchor className="w-12 h-12 text-blue-300" />
+        </div>
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 relative z-20">
           <div className="flex justify-between items-center pt-8 mb-16">
             <div className="flex items-center gap-3">
-              <Anchor className="w-8 h-8 text-cyan-300" />
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent">크루즈마켓</h1>
+              <div className="relative">
+                <Anchor className="w-8 h-8 text-cyan-300 drop-shadow-lg" />
+                <div className="absolute inset-0 bg-cyan-300/20 blur-xl rounded-full"></div>
+              </div>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-white via-cyan-200 to-blue-200 bg-clip-text text-transparent drop-shadow-lg">크루즈마켓</h1>
             </div>
             
             <div className="flex items-center gap-4">
               <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20">
+                  <Button variant="outline" className="bg-white/10 backdrop-blur-lg border-white/30 text-white hover:bg-white/20 shadow-xl">
                     <User className="w-4 h-4 mr-2" />
                     로그인
                   </Button>
@@ -137,21 +166,24 @@ export default function Landing() {
                 </DialogContent>
               </Dialog>
               
-              <Button variant="outline" onClick={() => setLocation('/admin/login')} className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20">
+              <Button variant="outline" onClick={() => setLocation('/admin/login')} className="bg-white/10 backdrop-blur-lg border-white/30 text-white hover:bg-white/20 shadow-xl">
                 관리자
               </Button>
             </div>
           </div>
           
           {/* Main Content */}
-          <div className="text-center py-20 md:py-32">
+          <div className="text-center py-20 md:py-32 relative">
             <div className="mb-8">
-              <h2 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white via-blue-100 to-cyan-200 bg-clip-text text-transparent leading-tight">
+              <h2 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white via-blue-100 to-cyan-200 bg-clip-text text-transparent leading-tight drop-shadow-2xl">
                 바다 위의
                 <br />
-                특별한 여행
+                <span className="relative">
+                  특별한 여행
+                  <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-3xl rounded-full"></div>
+                </span>
               </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mb-6"></div>
+              <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mb-6 shadow-lg"></div>
             </div>
             
             <p className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-light leading-relaxed">
@@ -161,8 +193,9 @@ export default function Landing() {
             </p>
 
             {/* Search Form */}
-            <div className="max-w-4xl mx-auto mb-16">
-              <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-2xl p-8">
+            <div className="max-w-4xl mx-auto mb-16 relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-2xl rounded-3xl"></div>
+              <div className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-2xl shadow-2xl p-8">
                 <SearchForm onSearch={handleSearch} />
               </div>
             </div>
