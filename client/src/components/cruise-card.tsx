@@ -53,10 +53,12 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
           <div className="w-full h-48 md:h-full relative overflow-hidden">
             {cruise.image ? (
               <img 
-                src={cruise.image} 
+                src={`${cruise.image}&t=${Date.now()}`}
                 alt={cruise.name}
                 className="w-full h-full object-cover"
+                onLoad={() => console.log(`Image loaded: ${cruise.name} - ${cruise.image}`)}
                 onError={(e) => {
+                  console.log(`Image failed to load: ${cruise.name} - ${cruise.image}`);
                   const target = e.target as HTMLImageElement;
                   target.src = "data:image/svg+xml," + encodeURIComponent(`
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
