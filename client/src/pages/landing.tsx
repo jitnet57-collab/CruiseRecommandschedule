@@ -87,7 +87,7 @@ export default function Landing() {
       <section className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden">
         {/* Primary Background: Icon of the Seas */}
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-99"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100"
           style={{
             backgroundImage: `url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1920&h=1080&fit=crop&crop=center')`
           }}
@@ -101,10 +101,9 @@ export default function Landing() {
           }}
         ></div>
         
-        {/* Layered Gradient Overlays for Better Text Contrast and Visual Blending */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/30 via-blue-900/10 to-indigo-900/40"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-cyan-900/10 to-blue-900/20"></div>
+        {/* Light Overlay for Text Contrast */}
+        <div className="absolute inset-0 bg-white/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-white/20 to-white/10"></div>
         
         {/* Enhanced Animated Wave Effect */}
         <div className="absolute bottom-0 left-0 right-0">
@@ -164,16 +163,16 @@ export default function Landing() {
           <div className="flex justify-between items-center pt-8 mb-16">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <Anchor className="w-8 h-8 text-cyan-300 drop-shadow-lg" />
-                <div className="absolute inset-0 bg-cyan-300/20 blur-xl rounded-full"></div>
+                <Anchor className="w-8 h-8 text-blue-600 drop-shadow-lg" />
+                <div className="absolute inset-0 bg-blue-600/20 blur-xl rounded-full"></div>
               </div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-white via-cyan-200 to-blue-200 bg-clip-text text-transparent drop-shadow-lg">크루즈마켓</h1>
+              <h1 className="text-3xl font-bold text-slate-800 drop-shadow-lg">크루즈마켓</h1>
             </div>
             
             <div className="flex items-center gap-4">
               <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" className="bg-white/10 backdrop-blur-lg border-white/30 text-white hover:bg-white/20 shadow-xl">
+                  <Button variant="outline" className="bg-white/90 backdrop-blur-lg border-blue-200 text-blue-700 hover:bg-blue-50 shadow-xl">
                     <User className="w-4 h-4 mr-2" />
                     로그인
                   </Button>
@@ -190,7 +189,7 @@ export default function Landing() {
                 </DialogContent>
               </Dialog>
               
-              <Button variant="outline" onClick={() => setLocation('/admin/login')} className="bg-white/10 backdrop-blur-lg border-white/30 text-white hover:bg-white/20 shadow-xl">
+              <Button variant="outline" onClick={() => setLocation('/admin/login')} className="bg-white/90 backdrop-blur-lg border-blue-200 text-blue-700 hover:bg-blue-50 shadow-xl">
                 관리자
               </Button>
             </div>
@@ -199,35 +198,32 @@ export default function Landing() {
           {/* Main Content */}
           <div className="text-center py-20 md:py-32 relative">
             <div className="mb-8">
-              <h2 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white via-cyan-100 to-blue-200 bg-clip-text text-transparent leading-tight drop-shadow-2xl">
+              <h2 className="text-6xl md:text-8xl font-bold mb-6 text-slate-800 leading-tight drop-shadow-xl">
                 바다 위의
                 <br />
-                <span className="relative">
+                <span className="relative text-blue-700">
                   특별한 여행
-                  <div className="absolute -inset-6 bg-gradient-to-r from-cyan-400/30 to-blue-500/30 blur-3xl rounded-full animate-pulse"></div>
                 </span>
               </h2>
               <div className="flex justify-center items-center gap-4 mb-6">
-                <div className="w-16 h-1 bg-gradient-to-r from-transparent to-cyan-400 shadow-lg"></div>
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 shadow-2xl animate-pulse"></div>
-                <div className="w-16 h-1 bg-gradient-to-l from-transparent to-blue-500 shadow-lg"></div>
+                <div className="w-16 h-1 bg-gradient-to-r from-transparent to-blue-600 shadow-lg"></div>
+                <div className="w-8 h-8 rounded-full bg-blue-600 shadow-2xl"></div>
+                <div className="w-16 h-1 bg-gradient-to-l from-transparent to-blue-600 shadow-lg"></div>
               </div>
             </div>
             
-            <div className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-light leading-relaxed">
+            <div className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-light leading-relaxed text-slate-700 drop-shadow-lg">
               세계 최고의 크루즈 선사들과 함께하는
               <br />
-              <span className="relative text-transparent bg-gradient-to-r from-cyan-300 via-blue-300 to-teal-300 bg-clip-text font-semibold">
+              <span className="text-blue-700 font-semibold drop-shadow-md">
                 꿈같은 바다 여행
-                <div className="absolute -inset-2 bg-gradient-to-r from-cyan-300/20 to-blue-300/20 blur-lg rounded-lg"></div>
               </span>을 시작하세요
             </div>
 
             {/* Search Form */}
             <div className="max-w-4xl mx-auto mb-16 relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/30 via-blue-500/25 to-teal-500/30 blur-2xl rounded-3xl animate-pulse"></div>
-              <div className="absolute inset-0 bg-gradient-to-br from-white/8 to-cyan-300/15 rounded-2xl"></div>
-              <div className="relative bg-slate-900/30 backdrop-blur-xl border border-white/50 rounded-2xl shadow-2xl p-8">
+              <div className="absolute inset-0 bg-blue-500/20 blur-2xl rounded-3xl"></div>
+              <div className="relative bg-white/95 backdrop-blur-xl border border-blue-200 rounded-2xl shadow-2xl p-8">
                 <SearchForm onSearch={handleSearch} />
               </div>
             </div>
@@ -235,24 +231,24 @@ export default function Landing() {
             {/* Stats Section */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
               <div className="text-center relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/15 to-blue-500/15 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
-                <div className="relative bg-slate-900/20 backdrop-blur-md rounded-xl p-6 border border-white/30">
-                  <div className="text-4xl md:text-5xl font-bold text-transparent bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text mb-2">200+</div>
-                  <div className="text-lg text-white">크루즈 선사</div>
+                <div className="absolute inset-0 bg-blue-500/20 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
+                <div className="relative bg-white/90 backdrop-blur-md rounded-xl p-6 border border-blue-200 shadow-xl">
+                  <div className="text-4xl md:text-5xl font-bold text-blue-700 mb-2">200+</div>
+                  <div className="text-lg text-slate-700">크루즈 선사</div>
                 </div>
               </div>
               <div className="text-center relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/15 to-teal-500/15 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
-                <div className="relative bg-slate-900/20 backdrop-blur-md rounded-xl p-6 border border-white/30">
-                  <div className="text-4xl md:text-5xl font-bold text-transparent bg-gradient-to-r from-blue-300 to-teal-400 bg-clip-text mb-2">1000+</div>
-                  <div className="text-lg text-white">여행 상품</div>
+                <div className="absolute inset-0 bg-blue-500/20 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
+                <div className="relative bg-white/90 backdrop-blur-md rounded-xl p-6 border border-blue-200 shadow-xl">
+                  <div className="text-4xl md:text-5xl font-bold text-blue-700 mb-2">1000+</div>
+                  <div className="text-lg text-slate-700">여행 상품</div>
                 </div>
               </div>
               <div className="text-center relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-teal-500/15 to-indigo-500/15 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
-                <div className="relative bg-slate-900/20 backdrop-blur-md rounded-xl p-6 border border-white/30">
-                  <div className="text-4xl md:text-5xl font-bold text-transparent bg-gradient-to-r from-teal-300 to-indigo-400 bg-clip-text mb-2">100K+</div>
-                  <div className="text-lg text-white">만족한 고객</div>
+                <div className="absolute inset-0 bg-blue-500/20 blur-xl rounded-xl group-hover:blur-2xl transition-all duration-300"></div>
+                <div className="relative bg-white/90 backdrop-blur-md rounded-xl p-6 border border-blue-200 shadow-xl">
+                  <div className="text-4xl md:text-5xl font-bold text-blue-700 mb-2">100K+</div>
+                  <div className="text-lg text-slate-700">만족한 고객</div>
                 </div>
               </div>
             </div>
