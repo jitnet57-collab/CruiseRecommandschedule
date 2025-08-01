@@ -551,7 +551,7 @@ export class MemStorage implements IStorage {
       {
         name: "볼텍스 오브 더 시즈",
         cruiseLineId: cruiseLineIds[0],
-        destinationId: destinationIds[1],
+        destinationId: destinationIds[2], // 카리브해
         route: "마이애미 → 코즈멜 → 자메이카 → 바하마",
         duration: 7,
         capacity: 5400,
@@ -572,7 +572,7 @@ export class MemStorage implements IStorage {
       {
         name: "아시아 드림",
         cruiseLineId: cruiseLineIds[1],
-        destinationId: destinationIds[0],
+        destinationId: destinationIds[1], // 아시아
         route: "싱가포르 → 방콕 → 호치민 → 홍콩",
         duration: 10,
         capacity: 3200,
@@ -593,7 +593,7 @@ export class MemStorage implements IStorage {
       {
         name: "일본 벚꽃 크루즈",
         cruiseLineId: cruiseLineIds[3],
-        destinationId: destinationIds[0],
+        destinationId: destinationIds[1], // 아시아
         route: "도쿄 → 오사카 → 부산 → 상하이",
         duration: 6,
         capacity: 2800,
@@ -614,7 +614,7 @@ export class MemStorage implements IStorage {
       {
         name: "클룩 스페셜 - 홍콩 섬 투어",
         cruiseLineId: cruiseLineIds[4], // Klook
-        destinationId: destinationIds[0],
+        destinationId: destinationIds[1], // 아시아
         route: "홍콩 → 마카오 → 심천 → 홍콩",
         duration: 3,
         capacity: 1200,
@@ -635,7 +635,7 @@ export class MemStorage implements IStorage {
       {
         name: "크루즈다이렉트 - 알래스카 빙하 크루즈",
         cruiseLineId: cruiseLineIds[5], // CruiseDirect
-        destinationId: destinationIds[3], // Alaska
+        destinationId: destinationIds[4], // 알래스카
         route: "시애틀 → 주노 → 케치칸 → 스캐그웨이",
         duration: 12,
         capacity: 4500,
@@ -647,7 +647,7 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=600&fit=crop&crop=center",
         amenities: ["빙하 전망대", "야생동물 관찰", "온천", "스파"],
-        departureDate: new Date("2024-07-15"),
+        departureDate: new Date("2025-07-15"),
         departurePort: "시애틀",
         inclusions: ["모든 식사", "빙하 투어", "야생동물 가이드"],
         isPopular: true,
@@ -656,7 +656,7 @@ export class MemStorage implements IStorage {
       {
         name: "클룩 익스클루시브 - 발리 선셋 크루즈",
         cruiseLineId: cruiseLineIds[4], // Klook
-        destinationId: destinationIds[0],
+        destinationId: destinationIds[1], // 아시아
         route: "발리 → 길리 섬 → 롬복 → 발리",
         duration: 4,
         capacity: 800,
@@ -668,11 +668,63 @@ export class MemStorage implements IStorage {
         cabinType: "해양뷰 객실",
         image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=800&h=600&fit=crop&crop=center",
         amenities: ["인피니티 풀", "스노클링", "바비큐 레스토랑", "요가 데크"],
-        departureDate: new Date("2024-08-25"),
+        departureDate: new Date("2025-08-25"),
         departurePort: "발리",
         inclusions: ["모든 식사", "스노클링 장비", "요가 클래스"],
         isPopular: false,
         availableSpots: 42,
+      },
+      // 북유럽 크루즈 추가
+      {
+        name: "노르딕 피오르드 익스플로러",
+        cruiseLineId: cruiseLineIds[0],
+        destinationId: destinationIds[3], // 북유럽
+        route: "코펜하겐 → 오슬로 → 베르겐 → 플람 → 스톡홀름",
+        duration: 8,
+        capacity: 3200,
+        price: "2500000",
+        originalPrice: "2780000",
+        discount: 10,
+        rating: "4.8",
+        reviewCount: 1245,
+        cabinType: "발코니 객실",
+        image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=center",
+        amenities: ["피오르드 뷰 라운지", "북유럽 요리", "사우나", "오로라 관측 데크"],
+        departureDate: new Date("2025-06-20"),
+        departurePort: "코펜하겐",
+        inclusions: ["모든 식사", "피오르드 투어", "문화 가이드"],
+        isPopular: true,
+        availableSpots: 180,
+        interiorPrice: "2500000",
+        oceanViewPrice: "3200000",
+        balconyPrice: "4100000",
+        suitePrice: "5800000",
+      },
+      // 추가 카리브해 크루즈
+      {
+        name: "트로피컬 파라다이스",
+        cruiseLineId: cruiseLineIds[2],
+        destinationId: destinationIds[2], // 카리브해
+        route: "마이애미 → 바베이도스 → 세인트루시아 → 아루바 → 쿠라사오",
+        duration: 9,
+        capacity: 2800,
+        price: "1890000",
+        originalPrice: "1890000",
+        discount: 0,
+        rating: "4.6",
+        reviewCount: 1678,
+        cabinType: "해양뷰 객실",
+        image: "https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=800&h=600&fit=crop&crop=center",
+        amenities: ["워터파크", "카리브 바", "수영장 4개", "스노클링 센터"],
+        departureDate: new Date("2025-03-15"),
+        departurePort: "마이애미",
+        inclusions: ["모든 식사", "해양 스포츠", "섬 투어"],
+        isPopular: true,
+        availableSpots: 95,
+        interiorPrice: "1890000",
+        oceanViewPrice: "2340000",
+        balconyPrice: "2980000",
+        suitePrice: "4250000",
       }
     ];
 
