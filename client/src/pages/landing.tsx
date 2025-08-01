@@ -25,6 +25,7 @@ interface ActivityCircleProps {
   glowColor: string;
   delay: number;
   duration: number;
+  hasBubbles?: boolean;
 }
 
 function ActivityCircle({ className, activities, gradientColors, glowColor, delay, duration }: ActivityCircleProps) {
@@ -178,28 +179,30 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute bottom-32 left-20 w-72 h-72"
           activities={[
+            'https://images.unsplash.com/photo-1517824994311-674e53e10f26?w=400&h=400&fit=crop&crop=center', // 개썰매
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 알래스카 썰매
+            'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=400&fit=crop&crop=center', // 개썰매 투어
             'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&h=400&fit=crop&crop=center', // 알래스카 자연경관
-            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop&crop=center', // 알래스카 숲
-            'https://images.unsplash.com/photo-1543614726-b30ce1a32a65?w=400&h=400&fit=crop&crop=center', // 알래스카 트레킹
-            'https://images.unsplash.com/photo-1574163164416-e8e8f92ecbbf?w=400&h=400&fit=crop&crop=center', // 알래스카 투어
           ]}
           gradientColors="from-teal-300 to-blue-400"
           glowColor="rgba(20, 184, 166, 0.8)"
           delay={0.5}
           duration={3.5}
+          hasBubbles={true}
         />
         <ActivityCircle 
           className="absolute bottom-20 right-12 w-60 h-60"
           activities={[
-            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=400&fit=crop&crop=center', // 크루즈 면세점
+            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=400&h=400&fit=crop&crop=center', // 워터 슬라이드
+            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=400&fit=crop&crop=center', // 워터파크
             'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400&h=400&fit=crop&crop=center', // 크루즈 수영장
             'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 크루즈 풀 데크
-            'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&h=400&fit=crop&crop=center', // 크루즈 엔터테인먼트
           ]}
           gradientColors="from-yellow-300 to-orange-400"
           glowColor="rgba(255, 193, 7, 0.8)"
           delay={1.5}
           duration={4.5}
+          hasBubbles={true}
         />
         
         {/* Sparkle Particles */}
