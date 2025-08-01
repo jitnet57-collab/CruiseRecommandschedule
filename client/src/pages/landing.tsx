@@ -147,7 +147,7 @@ export default function Landing() {
   };
 
   const handleDestinationClick = (destination: Destination) => {
-    // 검색 데이터 초기화 후 새로운 목적지 설정
+    // 검색 데이터 초기화
     setSearchData(null);
     setFilters({
       priceRange: [],
@@ -155,27 +155,13 @@ export default function Landing() {
       cruiseLines: [],
     });
     
-    setTimeout(() => {
-      setSearchData({
-        departurePort: "",
-        destination: destination.name,
-        departureDate: "",
-        passengers: 2,
-      });
-      
-      // 검색 결과 섹션으로 스크롤
-      setTimeout(() => {
-        const resultsSection = document.getElementById('cruise-results');
-        if (resultsSection) {
-          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 100);
-      
-      toast({
-        title: "크루즈 검색 완료",
-        description: `${destination.name} 목적지로 검색했습니다.`,
-      });
-    }, 50);
+    // 검색 결과 페이지로 이동
+    setLocation(`/search?destination=${encodeURIComponent(destination.name)}`);
+    
+    toast({
+      title: "검색 페이지로 이동",
+      description: `${destination.name} 크루즈를 검색합니다.`,
+    });
   };
 
   return (
@@ -196,20 +182,21 @@ export default function Landing() {
           delay={0}
           duration={3}
           onClick={() => {
-            const alaskaCruises = cruises.filter(cruise => {
-              const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
-              const routeStr = cruise.route || '';
-              const nameStr = cruise.name || '';
-              
-              return destStr.toLowerCase().includes('알래스카') ||
-                     routeStr.toLowerCase().includes('알래스카') ||
-                     nameStr.toLowerCase().includes('알래스카');
+            // 검색 데이터 초기화
+            setSearchData(null);
+            setFilters({
+              priceRange: [],
+              duration: [],
+              cruiseLines: [],
             });
-            if (alaskaCruises.length > 0) {
-              setBookingCruise(alaskaCruises[0]);
-            } else if (cruises.length > 0) {
-              setBookingCruise(cruises[0]);
-            }
+            
+            // 알래스카 검색 결과 페이지로 이동
+            setLocation('/search?destination=' + encodeURIComponent('알래스카'));
+            
+            toast({
+              title: "검색 페이지로 이동",
+              description: "알래스카 크루즈를 검색합니다.",
+            });
           }}
         />
         <ActivityCircle 
@@ -768,9 +755,9 @@ export default function Landing() {
             </DialogDescription>
           </DialogHeader>
           {isSignupMode ? (
-            <SignupForm />
+            <SignupForm onSwitchToLogin={() => setIsSignupMode(false)} />
           ) : (
-            <LoginForm />
+            <LoginForm onSwitchToSignup={() => setIsSignupMode(true)} />
           )}
           <div className="text-center text-sm text-gray-600">
             {isSignupMode ? "이미 계정이 있으신가요?" : "계정이 없으신가요?"}
@@ -794,9 +781,6 @@ export default function Landing() {
             </DialogHeader>
             <ComparisonTable 
               cruises={comparisonCruises}
-              onRemove={(cruiseId: string) => {
-                setComparisonCruises(prev => prev.filter(c => c.id !== cruiseId));
-              }}
             />
           </DialogContent>
         </Dialog>

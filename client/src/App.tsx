@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer";
 import { useAuth } from "@/hooks/useAuth";
 import Home from "@/pages/home";
 import Landing from "@/pages/landing";
+import SearchResults from "@/pages/search-results";
 import CruiseDetail from "@/pages/cruise-detail";
 import Profile from "@/pages/profile";
 import Bookings from "@/pages/bookings";
@@ -26,7 +27,10 @@ function Router() {
       
       {/* 로그인 상태에 따른 라우팅 */}
       {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
+        <>
+          <Route path="/" component={Landing} />
+          <Route path="/search" component={SearchResults} />
+        </>
       ) : (
         <>
           <Route path="/" component={() => (
