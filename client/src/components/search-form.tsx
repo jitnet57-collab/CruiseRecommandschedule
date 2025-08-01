@@ -74,10 +74,10 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
             <MapPin className="h-4 w-4 text-gray-500" />
             <Select value={item.value || ""} onValueChange={handleValueChange}>
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="출발지 선택" />
+                <SelectValue placeholder="지역 선택" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">모든 출발지</SelectItem>
+                <SelectItem value="all">모든 지역</SelectItem>
                 {destinations.map((destination) => (
                   <SelectItem key={destination.id} value={destination.name}>
                     {destination.name}
@@ -94,20 +94,19 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
             <Ship className="h-4 w-4 text-gray-500" />
             <Select value={item.value || ""} onValueChange={handleValueChange}>
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="목적지 선택" />
+                <SelectValue placeholder="출발항구 선택" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">모든 목적지</SelectItem>
-                <SelectItem value="부산">부산</SelectItem>
-                <SelectItem value="인천">인천</SelectItem>
-                <SelectItem value="서울">서울</SelectItem>
-                <SelectItem value="제주">제주</SelectItem>
+                <SelectItem value="all">모든 출발항구</SelectItem>
                 <SelectItem value="싱가포르">싱가포르</SelectItem>
                 <SelectItem value="홍콩">홍콩</SelectItem>
                 <SelectItem value="상하이">상하이</SelectItem>
                 <SelectItem value="도쿄">도쿄</SelectItem>
-                <SelectItem value="요코하마">요코하마</SelectItem>
-                <SelectItem value="오키나와">오키나와</SelectItem>
+                <SelectItem value="로마">로마</SelectItem>
+                <SelectItem value="마이애미">마이애미</SelectItem>
+                <SelectItem value="시애틀">시애틀</SelectItem>
+                <SelectItem value="코펜하겐">코펜하겐</SelectItem>
+                <SelectItem value="발리">발리</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -179,8 +178,8 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
 export function SearchForm({ onSearch }: SearchFormProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<FilterItem[]>([
-    { id: 'departure', label: '출발지', type: 'departure', value: 'all' },
-    { id: 'destination', label: '목적지', type: 'destination', value: 'all' },
+    { id: 'departure', label: '지역', type: 'departure', value: 'all' },
+    { id: 'destination', label: '출발항구', type: 'destination', value: 'all' },
     { id: 'date', label: '출발일', type: 'date', value: '' },
     { id: 'passengers', label: '승객', type: 'passengers', value: 2 },
   ]);
