@@ -5,7 +5,11 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { User, Lock } from "lucide-react";
 
-export function LoginForm() {
+interface LoginFormProps {
+  onSwitchToSignup: () => void;
+}
+
+export function LoginForm({ onSwitchToSignup }: LoginFormProps) {
   const [credentials, setCredentials] = useState({
     email: "",
     password: ""
@@ -91,7 +95,14 @@ export function LoginForm() {
         {isLoading ? "로그인 중..." : "로그인"}
       </Button>
       <div className="text-center text-sm text-gray-600">
-        계정이 없으신가요? <button type="button" className="text-purple-600 hover:underline">회원가입</button>
+        계정이 없으신가요?{" "}
+        <button 
+          type="button" 
+          onClick={onSwitchToSignup}
+          className="text-purple-600 hover:underline"
+        >
+          회원가입
+        </button>
       </div>
     </form>
   );

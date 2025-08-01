@@ -6,6 +6,7 @@ import { CruiseCard } from "@/components/cruise-card";
 import { ComparisonTable } from "@/components/comparison-table";
 import { BookingModal } from "@/components/booking-modal";
 import { LoginForm } from "@/components/login-form";
+import { SignupForm } from "@/components/signup-form";
 import { ActivityCircle } from "@/components/activity-circle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ export default function Landing() {
   const [showComparison, setShowComparison] = useState(false);
   const [bookingCruise, setBookingCruise] = useState<CruiseWithDetails | null>(null);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
+  const [isSignupMode, setIsSignupMode] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
@@ -218,7 +220,12 @@ export default function Landing() {
           <div className="flex justify-center items-center pt-8 mb-16 relative">
             {/* 로그인 버튼 - 좌측 상단 */}
             <div className="absolute left-0 top-0 flex items-center gap-4">
-              <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
+              <Dialog open={showLoginDialog} onOpenChange={(open) => {
+                setShowLoginDialog(open);
+                if (!open) {
+                  setIsSignupMode(false);
+                }
+              }}>
                 <DialogTrigger asChild>
                   <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-200">
                     ✨ 로그인
@@ -227,14 +234,21 @@ export default function Landing() {
                 <DialogContent className="sm:max-w-md">
                   <DialogHeader>
                     <DialogTitle className="text-center text-xl font-bold">
-                      크루즈마켓에 오신 것을 환영합니다
+                      {isSignupMode ? "크루즈마켓 회원가입" : "크루즈마켓에 오신 것을 환영합니다"}
                     </DialogTitle>
                     <DialogDescription className="text-center text-gray-600">
-                      이메일과 비밀번호로 로그인하여 크루즈 예약 서비스를 이용하세요
+                      {isSignupMode 
+                        ? "회원가입하고 특별한 크루즈 여행을 시작하세요" 
+                        : "이메일과 비밀번호로 로그인하여 크루즈 예약 서비스를 이용하세요"
+                      }
                     </DialogDescription>
                   </DialogHeader>
                   <div className="px-6 pb-6">
-                    <LoginForm />
+                    {isSignupMode ? (
+                      <SignupForm onSwitchToLogin={() => setIsSignupMode(false)} />
+                    ) : (
+                      <LoginForm onSwitchToSignup={() => setIsSignupMode(true)} />
+                    )}
                   </div>
                 </DialogContent>
               </Dialog>
@@ -406,13 +420,7 @@ export default function Landing() {
                 <Card 
                   key={cruise.id}
                   className="cursor-pointer hover:shadow-lg transition-shadow group"
-                  onClick={() => {
-                    setShowLoginDialog(true);
-                    toast({
-                      title: "로그인이 필요합니다",
-                      description: "크루즈 상세 정보를 보려면 먼저 로그인해 주세요.",
-                    });
-                  }}
+                  onClick={() => setBookingCruise(cruise)}
                 >
                   <CardHeader className="p-0">
                     <div className="h-36 bg-gradient-to-br from-blue-400 to-blue-600 rounded-t-lg relative overflow-hidden">

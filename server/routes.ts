@@ -26,6 +26,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', async (req: any, res) => {
     try {
+      // 세션 기반 로그인 사용자 확인 (우선순위 1)
+      if (req.session && req.session.user) {
+        return res.json(req.session.user);
+      }
+      
       // 소셜 로그인 사용자 확인
       if (req.user && req.user.id) {
         // 소셜 로그인으로 인증된 사용자
@@ -77,6 +82,86 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to fetch bookings" });
     }
   });
+
+  // 일반 로그인 API
+  app.post('/api/auth/login', async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ message: "이메일과 비밀번호를 입력해주세요." });
+      }
+
+      // 간단한 더미 로그인 (실제로는 데이터베이스에서 확인)
+      const user = {
+        id: crypto.randomUUID(),
+        email: email,
+        name: "크루즈 사용자",
+        avatar: null
+      };
+
+      // 세션에 사용자 정보 저장
+      (req as any).session.user = user;
+      res.json({ success: true, user });
+    } catch (error) {
+      console.error("Login error:", error);
+      res.status(500).json({ message: "로그인 처리 중 오류가 발생했습니다." });
+    }
+  });
+
+  // 회원가입 API
+  app.post('/api/auth/signup', async (req, res) => {
+    try {
+      const { name, email, password, phone } = req.body;
+      
+      if (!name || !email || !password || !phone) {
+        return res.status(400).json({ message: "모든 필드를 입력해주세요." });
+      }
+
+      // 이메일 형식 검증
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ message: "올바른 이메일 형식이 아닙니다." });
+      }
+
+      // 비밀번호 길이 검증
+      if (password.length < 6) {
+        return res.status(400).json({ message: "비밀번호는 6자 이상이어야 합니다." });
+      }
+
+      // 간단한 더미 회원가입 (실제로는 데이터베이스에 저장)
+      const user = {
+        id: crypto.randomUUID(),
+        name,
+        email,
+        phone,
+        createdAt: new Date().toISOString()
+      };
+
+      res.json({ success: true, message: "회원가입이 완료되었습니다.", user });
+    } catch (error) {
+      console.error("Signup error:", error);
+      res.status(500).json({ message: "회원가입 처리 중 오류가 발생했습니다." });
+    }
+  });
+
+  // 로그아웃 API
+  app.post('/api/auth/logout', async (req, res) => {
+    try {
+      // 세션 삭제
+      (req as any).session.destroy((err: any) => {
+        if (err) {
+          console.error("Logout error:", err);
+          return res.status(500).json({ message: "로그아웃 처리 중 오류가 발생했습니다." });
+        }
+        res.json({ success: true, message: "로그아웃되었습니다." });
+      });
+    } catch (error) {
+      console.error("Logout error:", error);
+      res.status(500).json({ message: "로그아웃 처리 중 오류가 발생했습니다." });
+    }
+  });
+
   // Get all cruise lines
   app.get("/api/cruise-lines", async (_req, res) => {
     try {
