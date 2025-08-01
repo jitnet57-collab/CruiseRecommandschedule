@@ -16,7 +16,7 @@ import { apiRequest } from "@/lib/queryClient";
 import type { SearchFormData, FilterState } from "@/lib/types";
 import type { CruiseWithDetails, Destination, CruiseLine } from "@shared/schema";
 import { SORT_OPTIONS, PRICE_RANGES, DURATION_OPTIONS } from "@/lib/types";
-import { Anchor, MapPin, Calendar, Users, Star, Heart, Menu, User } from "lucide-react";
+import { Anchor, MapPin, Calendar, Users, Star, Heart, Menu, User, Ship, Compass } from "lucide-react";
 
 export default function Landing() {
   const [searchData, setSearchData] = useState<SearchFormData | null>(null);
@@ -82,21 +82,45 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="absolute inset-0 bg-black/10"></div>
+      <section className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden">
+        {/* Background Image Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&h=1080&fit=crop&crop=center')`
+          }}
+        ></div>
+        
+        {/* Animated Wave Effect */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg className="w-full h-20 md:h-32" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path
+              d="M0,60 C300,120 600,0 900,60 C1050,90 1150,30 1200,60 L1200,120 L0,120 Z"
+              fill="rgba(255,255,255,0.1)"
+              className="animate-pulse"
+            />
+            <path
+              d="M0,80 C300,140 600,20 900,80 C1050,110 1150,50 1200,80 L1200,120 L0,120 Z"
+              fill="rgba(255,255,255,0.05)"
+              className="animate-pulse"
+              style={{ animationDelay: '1s' }}
+            />
+          </svg>
+        </div>
+
         <div className="container mx-auto px-4 relative z-10">
-          <div className="flex justify-between items-center mb-12">
+          <div className="flex justify-between items-center pt-8 mb-16">
             <div className="flex items-center gap-3">
-              <Anchor className="w-8 h-8" />
-              <h1 className="text-3xl font-bold">크루즈마켓</h1>
+              <Anchor className="w-8 h-8 text-cyan-300" />
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent">크루즈마켓</h1>
             </div>
             
             <div className="flex items-center gap-4">
               <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" className="bg-white text-blue-600 hover:bg-blue-50">
+                  <Button variant="outline" className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20">
                     <User className="w-4 h-4 mr-2" />
                     로그인
                   </Button>
@@ -113,25 +137,49 @@ export default function Landing() {
                 </DialogContent>
               </Dialog>
               
-              <Button variant="outline" onClick={() => setLocation('/admin/login')} className="bg-white text-blue-600 hover:bg-blue-50">
+              <Button variant="outline" onClick={() => setLocation('/admin/login')} className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20">
                 관리자
               </Button>
             </div>
           </div>
           
-          <div className="text-center mb-12">
-            <h2 className="text-5xl font-bold mb-6">
-              꿈의 크루즈 여행을 찾아보세요
-            </h2>
-            <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
-              전 세계 최고의 크루즈선과 목적지를 비교하고 예약하세요. 
-              완벽한 바다 여행이 여러분을 기다립니다.
-            </p>
+          {/* Main Content */}
+          <div className="text-center py-20 md:py-32">
+            <div className="mb-8">
+              <h2 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white via-blue-100 to-cyan-200 bg-clip-text text-transparent leading-tight">
+                바다 위의
+                <br />
+                특별한 여행
+              </h2>
+              <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mb-6"></div>
+            </div>
             
+            <p className="text-xl md:text-3xl mb-12 max-w-4xl mx-auto font-light leading-relaxed">
+              세계 최고의 크루즈 선사들과 함께하는
+              <br />
+              <span className="text-cyan-300 font-semibold">꿈같은 바다 여행</span>을 시작하세요
+            </p>
+
             {/* Search Form */}
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-6">
+            <div className="max-w-4xl mx-auto mb-16">
+              <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-2xl p-8">
                 <SearchForm onSearch={handleSearch} />
+              </div>
+            </div>
+
+            {/* Stats Section */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-cyan-300 mb-2">200+</div>
+                <div className="text-lg text-gray-300">크루즈 선사</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-blue-300 mb-2">1000+</div>
+                <div className="text-lg text-gray-300">여행 상품</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-indigo-300 mb-2">100K+</div>
+                <div className="text-lg text-gray-300">만족한 고객</div>
               </div>
             </div>
           </div>
