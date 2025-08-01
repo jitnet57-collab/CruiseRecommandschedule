@@ -36,7 +36,7 @@ interface SearchFormProps {
 interface FilterItem {
   id: string;
   label: string;
-  type: 'departure' | 'destination' | 'date' | 'passengers';
+  type: 'departure' | 'destination' | 'date' | 'passengers' | 'cruiseline';
   value: any;
 }
 
@@ -68,6 +68,26 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
 
   const renderFilterContent = () => {
     switch (item.type) {
+      case 'cruiseline':
+        return (
+          <div className="flex items-center space-x-2">
+            <Ship className="h-4 w-4 text-gray-500" />
+            <Select value={item.value || ""} onValueChange={handleValueChange}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="크루즈선사 선택" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">모든 크루즈선사</SelectItem>
+                {cruiseLines.map((cruiseLine) => (
+                  <SelectItem key={cruiseLine.id} value={cruiseLine.id}>
+                    {cruiseLine.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        );
+
       case 'departure':
         return (
           <div className="flex items-center space-x-2">
@@ -178,6 +198,7 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
 export function SearchForm({ onSearch }: SearchFormProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<FilterItem[]>([
+    { id: 'cruiseline', label: '크루즈선사', type: 'cruiseline', value: 'all' },
     { id: 'departure', label: '지역', type: 'departure', value: 'all' },
     { id: 'destination', label: '출발항구', type: 'destination', value: 'all' },
     { id: 'date', label: '출발일', type: 'date', value: '' },
@@ -223,6 +244,7 @@ export function SearchForm({ onSearch }: SearchFormProps) {
   const handleSearch = () => {
     const searchData: SearchFormData = {
       query: searchQuery,
+      cruiseLineId: filters.find(f => f.id === 'cruiseline')?.value === 'all' ? '' : filters.find(f => f.id === 'cruiseline')?.value || '',
       departurePort: filters.find(f => f.id === 'departure')?.value === 'all' ? '' : filters.find(f => f.id === 'departure')?.value || '',
       destination: filters.find(f => f.id === 'destination')?.value === 'all' ? '' : filters.find(f => f.id === 'destination')?.value || '',
       departureDate: filters.find(f => f.id === 'date')?.value || '',

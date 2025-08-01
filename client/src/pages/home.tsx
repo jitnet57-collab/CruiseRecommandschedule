@@ -120,6 +120,13 @@ export default function Home() {
 
   const filteredAndSortedCruises = cruises
     .filter(cruise => {
+      // Cruise line filtering
+      if (searchData?.cruiseLineId && searchData.cruiseLineId !== "" && searchData.cruiseLineId !== "all") {
+        if (cruise.cruiseLine.id !== searchData.cruiseLineId) {
+          return false;
+        }
+      }
+
       // Search-based filtering - 향상된 유사 검색
       if (searchData?.departurePort && searchData.departurePort !== "all" && searchData.departurePort !== "") {
         const searchTerm = searchData.departurePort.toLowerCase();

@@ -1,5 +1,6 @@
 export interface SearchFormData {
   query?: string;
+  cruiseLineId?: string;
   departurePort: string;
   destination: string;
   departureDate: string;
