@@ -58,6 +58,29 @@ export default function Home() {
     setSearchData(data);
   };
 
+  const handleDestinationClick = (destination: Destination) => {
+    // Set search data to filter by this destination
+    setSearchData({
+      destination: destination.id,
+      departure: "",
+      duration: "",
+      passengers: 2
+    });
+    
+    // Clear current filters
+    setFilters({
+      priceRange: [],
+      duration: [],
+      cruiseLines: [],
+    });
+    
+    // Scroll to cruise results section
+    const cruiseSection = document.getElementById('cruise-results');
+    if (cruiseSection) {
+      cruiseSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const handleViewDetails = (cruiseId: string) => {
     // Navigate to cruise detail page
     setLocation(`/cruise/${cruiseId}`);
@@ -357,7 +380,7 @@ export default function Home() {
       </section>
 
       {/* Search Results */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <section id="cruise-results" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="space-y-6">
           {/* Results Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
@@ -474,15 +497,7 @@ export default function Home() {
               <Card 
                 key={destination.id} 
                 className="overflow-hidden hover:shadow-xl transition-shadow duration-300 group cursor-pointer"
-                onClick={() => {
-                  setSearchData({
-                    departurePort: "",
-                    destination: destination.name,
-                    departureDate: "",
-                    passengers: 2,
-                  });
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
+                onClick={() => handleDestinationClick(destination)}
               >
                 <div className="w-full h-48 bg-gradient-to-br from-ocean-200 to-ocean-400 flex flex-col items-center justify-center text-white relative overflow-hidden">
                   {(() => {
