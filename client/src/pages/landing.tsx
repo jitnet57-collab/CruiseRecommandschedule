@@ -153,9 +153,9 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute top-24 right-16 w-56 h-56"
           activities={[
-            'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400&h=400&fit=crop&crop=center', // 알래스카 야생동물
+            'https://images.unsplash.com/photo-1564123801-eea16ea4bb0e?w=400&h=400&fit=crop&crop=center', // 알래스카 독수리
             'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=400&h=400&fit=crop&crop=center', // 알래스카 곰
-            'https://images.unsplash.com/photo-1586041828039-84dfcc8b3dee?w=400&h=400&fit=crop&crop=center', // 고래 관찰
+            'https://images.unsplash.com/photo-1520093754179-d93bcad79414?w=400&h=400&fit=crop&crop=center', // 알래스카 오로라
             'https://images.unsplash.com/photo-1442508748335-fde9c3c58e63?w=400&h=400&fit=crop&crop=center', // 바다 자연
           ]}
           gradientColors="from-orange-300 to-red-400"
@@ -179,9 +179,9 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute bottom-32 left-20 w-72 h-72"
           activities={[
-            'https://images.unsplash.com/photo-1517824994311-674e53e10f26?w=400&h=400&fit=crop&crop=center', // 개썰매
+            'https://images.unsplash.com/photo-1514160547665-4f2c73fd3941?w=400&h=400&fit=crop&crop=center', // 개썰매 (사람손 없음)
             'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 알래스카 썰매
-            'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=400&fit=crop&crop=center', // 개썰매 투어
+            'https://images.unsplash.com/photo-1551524164-d365ac344398?w=400&h=400&fit=crop&crop=center', // 알래스카 빙하
             'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&h=400&fit=crop&crop=center', // 알래스카 자연경관
           ]}
           gradientColors="from-teal-300 to-blue-400"
@@ -193,10 +193,10 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute bottom-20 right-12 w-60 h-60"
           activities={[
-            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=400&h=400&fit=crop&crop=center', // 워터 슬라이드
-            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=400&fit=crop&crop=center', // 워터파크
+            'https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=400&h=400&fit=crop&crop=center', // 워터 슬라이드 (사람손 없음)
             'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400&h=400&fit=crop&crop=center', // 크루즈 수영장
             'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 크루즈 풀 데크
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 바다
           ]}
           gradientColors="from-yellow-300 to-orange-400"
           glowColor="rgba(255, 193, 7, 0.8)"
