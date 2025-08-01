@@ -183,7 +183,7 @@ export default function Landing() {
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             <h3 className="text-3xl font-bold text-center mb-12">인기 크루즈</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {popularCruises.map((cruise) => (
                 <Card 
                   key={cruise.id}
@@ -197,7 +197,7 @@ export default function Landing() {
                   }}
                 >
                   <CardHeader className="p-0">
-                    <div className="h-32 bg-gradient-to-br from-blue-400 to-blue-600 rounded-t-lg relative overflow-hidden">
+                    <div className="h-36 bg-gradient-to-br from-blue-400 to-blue-600 rounded-t-lg relative overflow-hidden">
                       <img 
                         src={cruise.image || ''} 
                         alt={cruise.name}
@@ -225,17 +225,17 @@ export default function Landing() {
                       </div>
                     </div>
                   </CardHeader>
-                  <CardContent className="p-3">
-                    <h4 className="font-semibold text-xs mb-1 line-clamp-1">{cruise.name}</h4>
-                    <div className="text-xs text-gray-500 mb-1 flex items-center">
-                      <MapPin className="w-2.5 h-2.5 mr-1" />
-                      <span className="line-clamp-1 text-xs">{cruise.route}</span>
+                  <CardContent className="p-4">
+                    <h4 className="font-semibold text-sm mb-2 line-clamp-1">{cruise.name}</h4>
+                    <div className="text-xs text-gray-500 mb-2 flex items-start">
+                      <MapPin className="w-3 h-3 mr-1 mt-0.5 flex-shrink-0" />
+                      <span className="line-clamp-2 leading-tight">{cruise.route}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="text-xs text-gray-400">
                         {cruise.duration}일
                       </div>
-                      <div className="text-xs font-bold text-blue-600">
+                      <div className="text-sm font-bold text-blue-600">
                         ₩{Math.floor(parseInt(cruise.price) / 10000)}만
                       </div>
                     </div>
