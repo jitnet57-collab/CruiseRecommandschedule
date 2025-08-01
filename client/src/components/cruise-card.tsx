@@ -50,12 +50,15 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
     <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
       <div className="md:flex">
         <div className="md:w-1/3">
-          <div 
-            className="w-full h-48 md:h-full relative overflow-hidden bg-cover bg-center"
-            style={{
-              backgroundImage: cruise.image 
-                ? `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url(${cruise.image})`
-                : `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url("data:image/svg+xml,${encodeURIComponent(`
+          <div className="w-full h-48 md:h-full relative overflow-hidden">
+            {cruise.image ? (
+              <img 
+                src={cruise.image} 
+                alt={cruise.name}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.src = "data:image/svg+xml," + encodeURIComponent(`
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
                       <defs>
                         <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -65,11 +68,21 @@ export function CruiseCard({ cruise, onViewDetails, onAddToCompare }: CruiseCard
                         </linearGradient>
                       </defs>
                       <rect width="1000" height="600" fill="url(#oceanGradient)"/>
-                      <text x="500" y="300" text-anchor="middle" fill="white" font-size="48" font-family="Arial">크루즈</text>
+                      <text x="500" y="300" text-anchor="middle" fill="white" font-size="48" font-family="Arial">${cruise.name || '크루즈'}</text>
                     </svg>
-                  `)}")`,
-            }}
-          >
+                  `);
+                }}
+              />
+            ) : (
+              <div 
+                className="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"
+              >
+                <span className="text-white text-2xl font-bold">{cruise.name || '크루즈'}</span>
+              </div>
+            )}
+            
+            {/* 오버레이 그라데이션 */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
             {/* 크루즈선 브랜드 로고 영역 */}
             <div className="absolute top-3 left-3">
               <div className="bg-white bg-opacity-90 text-blue-900 px-2 py-1 rounded text-xs font-bold">
