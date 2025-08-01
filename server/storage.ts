@@ -478,7 +478,7 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "https://images.unsplash.com/photo-1511593358241-7eea1f3c84e5?w=800&h=600&fit=crop&crop=center",
         amenities: ["수영장 3개", "레스토랑 14개", "미니 골프", "암벽등반"],
-        departureDate: new Date("2024-09-15"),
+        departureDate: new Date("2025-09-15"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "엔터테인먼트", "무료 WiFi"],
         isPopular: true,
@@ -499,7 +499,7 @@ export class MemStorage implements IStorage {
         cabinType: "내부 객실",
         image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&h=600&fit=crop&crop=center",
         amenities: ["수영장 2개", "레스토랑 11개", "스파", "피트니스"],
-        departureDate: new Date("2024-08-20"),
+        departureDate: new Date("2025-08-20"),
         departurePort: "상하이",
         inclusions: ["모든 식사", "엔터테인먼트"],
         isPopular: false,
@@ -521,7 +521,7 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop&crop=center",
         amenities: ["수영장 4개", "레스토랑 28개", "스파", "카지노", "키즈클럽"],
-        departureDate: new Date("2024-11-10"),
+        departureDate: new Date("2025-11-10"),
         departurePort: "홍콩",
         inclusions: ["모든 식사", "무료 WiFi", "포트차지"],
         isPopular: true,
@@ -542,7 +542,7 @@ export class MemStorage implements IStorage {
         cabinType: "해양뷰 객실",
         image: "https://images.unsplash.com/photo-1548781721-c61d8da5b4cb?w=800&h=600&fit=crop&crop=center",
         amenities: ["수영장 5개", "레스토랑 18개", "볼링장", "록클라이밍"],
-        departureDate: new Date("2024-08-10"),
+        departureDate: new Date("2025-08-10"),
         departurePort: "로마",
         inclusions: ["모든 식사", "음료패키지", "와이파이"],
         isPopular: true,
@@ -563,7 +563,7 @@ export class MemStorage implements IStorage {
         cabinType: "발코니 객실",
         image: "https://images.unsplash.com/photo-1596969837041-31c1ab5b0a8c?w=800&h=600&fit=crop&crop=center",
         amenities: ["워터슬라이드", "서핑 시뮬레이터", "레스토랑 25개", "쇼핑몰"],
-        departureDate: new Date("2024-09-05"),
+        departureDate: new Date("2025-09-05"),
         departurePort: "마이애미",
         inclusions: ["모든 식사", "엔터테인먼트", "수상 스포츠"],
         isPopular: true,
@@ -584,7 +584,7 @@ export class MemStorage implements IStorage {
         cabinType: "스위트룸",
         image: "https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=800&h=600&fit=crop&crop=center",
         amenities: ["스파", "요가 스튜디오", "아시안 레스토랑", "문화 체험"],
-        departureDate: new Date("2024-10-12"),
+        departureDate: new Date("2025-10-12"),
         departurePort: "싱가포르",
         inclusions: ["모든 식사", "문화 투어", "스파 서비스"],
         isPopular: false,
@@ -605,7 +605,7 @@ export class MemStorage implements IStorage {
         cabinType: "해양뷰 객실",
         image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800&h=600&fit=crop&crop=center",
         amenities: ["온천", "사케 바", "스시 레스토랑", "전통 공연"],
-        departureDate: new Date("2024-04-08"),
+        departureDate: new Date("2025-04-08"),
         departurePort: "도쿄",
         inclusions: ["모든 식사", "온천 이용", "문화 공연"],
         isPopular: true,
@@ -626,7 +626,7 @@ export class MemStorage implements IStorage {
         cabinType: "내부 객실",
         image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&crop=center",
         amenities: ["딤섬 레스토랑", "카지노", "쇼핑몰", "전망대"],
-        departureDate: new Date("2024-05-20"),
+        departureDate: new Date("2025-05-20"),
         departurePort: "홍콩",
         inclusions: ["모든 식사", "입장료", "가이드 투어"],
         isPopular: false,
@@ -836,10 +836,10 @@ export class MemStorage implements IStorage {
       discount: insertCruise.discount || null,
       reviewCount: insertCruise.reviewCount || null,
       cabinType: insertCruise.cabinType,
-      amenities: insertCruise.amenities || [],
+      amenities: (insertCruise.amenities as string[]) || [],
       departureDate: insertCruise.departureDate,
       departurePort: insertCruise.departurePort,
-      inclusions: insertCruise.inclusions || [],
+      inclusions: (insertCruise.inclusions as string[]) || [],
       isPopular: insertCruise.isPopular || false,
       availableSpots: insertCruise.availableSpots,
       interiorPrice: insertCruise.interiorPrice || null,
@@ -979,9 +979,9 @@ export class MemStorage implements IStorage {
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
-    const existingUser = this.users.get(userData.id);
+    const existingUser = this.users.get(userData.id!);
     const user: User = {
-      id: userData.id,
+      id: userData.id!,
       email: userData.email || null,
       firstName: userData.firstName || null,
       lastName: userData.lastName || null,
@@ -989,7 +989,7 @@ export class MemStorage implements IStorage {
       createdAt: existingUser?.createdAt || new Date(),
       updatedAt: new Date(),
     };
-    this.users.set(userData.id, user);
+    this.users.set(userData.id!, user);
     return user;
   }
 }
