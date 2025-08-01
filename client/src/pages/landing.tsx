@@ -18,7 +18,7 @@ import { apiRequest } from "@/lib/queryClient";
 import type { SearchFormData, FilterState } from "@/lib/types";
 import type { CruiseWithDetails, Destination, CruiseLine } from "@shared/schema";
 import { SORT_OPTIONS, PRICE_RANGES, DURATION_OPTIONS } from "@/lib/types";
-import { Anchor, MapPin, Calendar, Users, Star, Heart, Menu, User, Ship, Compass } from "lucide-react";
+import { Anchor, MapPin, Calendar, Users, Star, Heart, Menu, User, Ship, Compass, CalendarCheck, ShoppingCart } from "lucide-react";
 
 
 
@@ -73,30 +73,36 @@ export default function Landing() {
 
   const handleDestinationClick = (destination: Destination) => {
     // 해당 목적지와 관련된 크루즈 찾기
-    const destinationCruises = cruises.filter(cruise => 
-      cruise.destination.toLowerCase().includes(destination.name.toLowerCase()) ||
-      cruise.route.toLowerCase().includes(destination.name.toLowerCase()) ||
-      cruise.name.toLowerCase().includes(destination.name.toLowerCase())
-    );
+    const destinationCruises = cruises.filter(cruise => {
+      const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
+      const routeStr = cruise.route || '';
+      const nameStr = cruise.name || '';
+      
+      return destStr.toLowerCase().includes(destination.name.toLowerCase()) ||
+             routeStr.toLowerCase().includes(destination.name.toLowerCase()) ||
+             nameStr.toLowerCase().includes(destination.name.toLowerCase());
+    });
     
-    // 관련 크루즈가 있으면 첫 번째 크루즈로 예약 화면 열기
+    // 검색 필터를 설정하여 관련 크루즈들을 표시
+    setSearchData({
+      departurePort: "",
+      destination: destination.name,
+      departureDate: "",
+      passengers: 2,
+    });
+    
+    setFilters({
+      priceRange: [],
+      duration: [],
+      cruiseLines: [],
+    });
+    
     if (destinationCruises.length > 0) {
-      setBookingCruise(destinationCruises[0]);
+      toast({
+        title: "크루즈 검색 완료",
+        description: `${destination.name} 관련 크루즈 ${destinationCruises.length}개를 찾았습니다.`,
+      });
     } else {
-      // 관련 크루즈가 없으면 검색 필터 설정
-      setSearchData({
-        departurePort: "",
-        destination: destination.name,
-        departureDate: "",
-        passengers: 2,
-      });
-      
-      setFilters({
-        priceRange: [],
-        duration: [],
-        cruiseLines: [],
-      });
-      
       toast({
         title: "검색 필터 적용",
         description: `${destination.name} 관련 크루즈를 검색합니다.`,
@@ -122,11 +128,15 @@ export default function Landing() {
           delay={0}
           duration={3}
           onClick={() => {
-            const alaskaCruises = cruises.filter(cruise => 
-              cruise.destination.toLowerCase().includes('알래스카') ||
-              cruise.route.toLowerCase().includes('알래스카') ||
-              cruise.name.toLowerCase().includes('알래스카')
-            );
+            const alaskaCruises = cruises.filter(cruise => {
+              const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
+              const routeStr = cruise.route || '';
+              const nameStr = cruise.name || '';
+              
+              return destStr.toLowerCase().includes('알래스카') ||
+                     routeStr.toLowerCase().includes('알래스카') ||
+                     nameStr.toLowerCase().includes('알래스카');
+            });
             if (alaskaCruises.length > 0) {
               setBookingCruise(alaskaCruises[0]);
             } else if (cruises.length > 0) {
@@ -147,12 +157,16 @@ export default function Landing() {
           delay={1}
           duration={4}
           onClick={() => {
-            const wildlifeCruises = cruises.filter(cruise => 
-              cruise.destination.toLowerCase().includes('야생동물') || 
-              cruise.destination.toLowerCase().includes('자연') ||
-              cruise.route.toLowerCase().includes('자연') ||
-              cruise.name.toLowerCase().includes('야생')
-            );
+            const wildlifeCruises = cruises.filter(cruise => {
+              const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
+              const routeStr = cruise.route || '';
+              const nameStr = cruise.name || '';
+              
+              return destStr.toLowerCase().includes('야생동물') || 
+                     destStr.toLowerCase().includes('자연') ||
+                     routeStr.toLowerCase().includes('자연') ||
+                     nameStr.toLowerCase().includes('야생');
+            });
             if (wildlifeCruises.length > 0) {
               setBookingCruise(wildlifeCruises[0]);
             } else if (cruises.length > 0) {
@@ -196,12 +210,16 @@ export default function Landing() {
           duration={3.5}
           hasBubbles={true}
           onClick={() => {
-            const adventureCruises = cruises.filter(cruise => 
-              cruise.destination.toLowerCase().includes('모험') || 
-              cruise.destination.toLowerCase().includes('액티비티') ||
-              cruise.route.toLowerCase().includes('모험') ||
-              cruise.name.toLowerCase().includes('어드벤처')
-            );
+            const adventureCruises = cruises.filter(cruise => {
+              const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
+              const routeStr = cruise.route || '';
+              const nameStr = cruise.name || '';
+              
+              return destStr.toLowerCase().includes('모험') || 
+                     destStr.toLowerCase().includes('액티비티') ||
+                     routeStr.toLowerCase().includes('모험') ||
+                     nameStr.toLowerCase().includes('어드벤처');
+            });
             if (adventureCruises.length > 0) {
               setBookingCruise(adventureCruises[0]);
             } else if (cruises.length > 0) {
@@ -223,12 +241,16 @@ export default function Landing() {
           duration={4.5}
           hasBubbles={true}
           onClick={() => {
-            const luxuryCruises = cruises.filter(cruise => 
-              cruise.destination.toLowerCase().includes('럭셔리') || 
-              cruise.destination.toLowerCase().includes('수영장') ||
-              cruise.route.toLowerCase().includes('리조트') ||
-              cruise.name.toLowerCase().includes('프리미엄')
-            );
+            const luxuryCruises = cruises.filter(cruise => {
+              const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
+              const routeStr = cruise.route || '';
+              const nameStr = cruise.name || '';
+              
+              return destStr.toLowerCase().includes('럭셔리') || 
+                     destStr.toLowerCase().includes('수영장') ||
+                     routeStr.toLowerCase().includes('리조트') ||
+                     nameStr.toLowerCase().includes('프리미엄');
+            });
             if (luxuryCruises.length > 0) {
               setBookingCruise(luxuryCruises[0]);
             } else if (cruises.length > 0) {
@@ -530,13 +552,27 @@ export default function Landing() {
                     </div>
                   </CardHeader>
                   <CardContent className="p-4">
-                    <h4 className="font-semibold text-sm mb-2 line-clamp-1">{cruise.name}</h4>
+                    <div className="flex justify-between items-start mb-2">
+                      <h4 className="font-semibold text-sm line-clamp-1 flex-1">{cruise.name}</h4>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="ml-2 h-8 w-8 p-0 bg-blue-50 hover:bg-blue-100 border-blue-200"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setBookingCruise(cruise);
+                        }}
+                      >
+                        <CalendarCheck className="w-3.5 h-3.5 text-blue-600" />
+                      </Button>
+                    </div>
                     <div className="text-xs text-gray-500 mb-2 flex items-start">
                       <MapPin className="w-3 h-3 mr-1 mt-0.5 flex-shrink-0" />
                       <span className="line-clamp-2 leading-tight">{cruise.route}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <div className="text-xs text-gray-400">
+                      <div className="text-xs text-gray-400 flex items-center">
+                        <Calendar className="w-3 h-3 mr-1" />
                         {cruise.duration}일
                       </div>
                       <div className="text-sm font-bold text-blue-600">
