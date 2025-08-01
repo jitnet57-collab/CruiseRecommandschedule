@@ -82,7 +82,7 @@ export const admins = pgTable("admins", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: varchar("username").unique().notNull(),
   password: varchar("password").notNull(), // 해시된 비밀번호
-  name: varchar("name").notNull(),
+  fullName: varchar("full_name"),
   email: varchar("email").unique(),
   role: varchar("role").notNull().default("admin"), // admin, super_admin
   lastLogin: timestamp("last_login"),
