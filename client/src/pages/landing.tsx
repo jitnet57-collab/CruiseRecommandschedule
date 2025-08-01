@@ -89,7 +89,7 @@ export default function Landing() {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-70"
           style={{
-            backgroundImage: `url('/attached_assets/아이콘 오브 더 시즈_1754015710855.jpg')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1597149051462-0a8d52be9c71?w=1920&h=1080&fit=crop&crop=center')`
           }}
         ></div>
         
