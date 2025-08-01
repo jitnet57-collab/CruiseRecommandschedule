@@ -136,9 +136,9 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-50">
       {/* Hero Section */}
       <section className="relative min-h-screen bg-gradient-to-br from-violet-400 via-pink-400 to-cyan-400 overflow-hidden">
-        {/* Activity Circle Components - 5개로 확장 */}
+        {/* Activity Circle Components - 중앙 배치 포함 */}
         <ActivityCircle 
-          className="absolute top-16 left-8 w-36 h-36"
+          className="absolute top-20 left-12 w-32 h-32"
           activities={[
             'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=200&fit=crop&crop=center', // 수영장
             'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&h=200&fit=crop&crop=center', // 선내 전망
@@ -151,7 +151,7 @@ export default function Landing() {
           duration={3}
         />
         <ActivityCircle 
-          className="absolute top-32 right-12 w-28 h-28"
+          className="absolute top-24 right-16 w-28 h-28"
           activities={[
             'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=200&h=200&fit=crop&crop=center', // 레스토랑
             'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 바/라운지
@@ -164,7 +164,7 @@ export default function Landing() {
           duration={4}
         />
         <ActivityCircle 
-          className="absolute bottom-32 left-16 w-44 h-44"
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40"
           activities={[
             'https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?w=200&h=200&fit=crop&crop=center', // 스파
             'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=200&h=200&fit=crop&crop=center', // 피트니스
@@ -177,7 +177,7 @@ export default function Landing() {
           duration={5}
         />
         <ActivityCircle 
-          className="absolute top-1/2 right-1/4 w-24 h-24"
+          className="absolute bottom-32 left-20 w-36 h-36"
           activities={[
             'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=center', // 스쿠버 다이빙
             'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 수상 스포츠
@@ -190,7 +190,7 @@ export default function Landing() {
           duration={3.5}
         />
         <ActivityCircle 
-          className="absolute bottom-1/4 right-8 w-32 h-32"
+          className="absolute bottom-20 right-12 w-30 h-30"
           activities={[
             'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&h=200&fit=crop&crop=center', // 쇼핑
             'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=200&h=200&fit=crop&crop=center', // 엔터테인먼트
@@ -261,17 +261,9 @@ export default function Landing() {
         <div className="absolute top-3/4 left-1/5 text-xl animate-pulse" style={{ animationDelay: '2.2s', animationDuration: '2.3s', filter: 'drop-shadow(0 0 10px rgba(255, 255, 255, 0.8))' }}>✨</div>
 
         <div className="container mx-auto px-4 relative z-30">
-          <div className="flex justify-between items-center pt-8 mb-16">
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-2xl">
-                  🚢
-                </div>
-              </div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 bg-clip-text text-transparent drop-shadow-lg">크루즈마켓</h1>
-            </div>
-            
-            <div className="flex items-center gap-4">
+          <div className="flex justify-center items-center pt-8 mb-16 relative">
+            {/* 로그인 버튼 - 좌측 상단 */}
+            <div className="absolute left-0 top-0 flex items-center gap-4">
               <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
                 <DialogTrigger asChild>
                   <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-200">
@@ -293,6 +285,16 @@ export default function Landing() {
               <Button onClick={() => setLocation('/admin/login')} className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-200">
                 🔧 관리자
               </Button>
+            </div>
+            
+            {/* 중앙 로고 */}
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 bg-gradient-to-r from-white to-cyan-100 rounded-full flex items-center justify-center shadow-2xl" style={{ filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))' }}>
+                <Anchor className="w-8 h-8 text-cyan-600" />
+              </div>
+              <h1 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-white via-cyan-100 to-white bg-clip-text text-transparent" style={{ filter: 'drop-shadow(0 0 15px rgba(255, 255, 255, 0.9))' }}>
+                크루즈마켓
+              </h1>
             </div>
           </div>
           
