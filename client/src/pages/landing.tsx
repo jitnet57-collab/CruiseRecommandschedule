@@ -67,55 +67,115 @@ export default function Landing() {
     .filter(cruise => cruise.isPopular)
     .slice(0, 6);
 
-  const handleSearch = (data: SearchFormData) => {
-    setSearchData(data);
-  };
-
-  const handleDestinationClick = (destination: Destination) => {
-    // 해당 목적지와 관련된 크루즈 찾기
-    const destinationCruises = cruises.filter(cruise => {
+  // 필터링된 크루즈 계산
+  const filteredCruises = cruises.filter(cruise => {
+    // 검색 데이터 필터
+    if (searchData) {
       const destStr = typeof cruise.destination === 'string' ? cruise.destination : '';
       const routeStr = cruise.route || '';
       const nameStr = cruise.name || '';
       
-      return destStr.toLowerCase().includes(destination.name.toLowerCase()) ||
-             routeStr.toLowerCase().includes(destination.name.toLowerCase()) ||
-             nameStr.toLowerCase().includes(destination.name.toLowerCase());
-    });
+      // 목적지 검색
+      if (searchData.destination && !destStr.toLowerCase().includes(searchData.destination.toLowerCase()) &&
+          !routeStr.toLowerCase().includes(searchData.destination.toLowerCase()) &&
+          !nameStr.toLowerCase().includes(searchData.destination.toLowerCase())) {
+        return false;
+      }
+      
+      // 출발항 검색
+      if (searchData.departurePort && !cruise.departurePort.toLowerCase().includes(searchData.departurePort.toLowerCase())) {
+        return false;
+      }
+      
+      // 승객 수 검색
+      if (searchData.passengers && cruise.capacity < searchData.passengers) {
+        return false;
+      }
+    }
     
-    // 검색 필터를 설정하여 관련 크루즈들을 표시
-    setSearchData({
-      departurePort: "",
-      destination: destination.name,
-      departureDate: "",
-      passengers: 2,
-    });
+    // 가격 필터
+    if (filters.priceRange.length > 0) {
+      const price = parseInt(cruise.price);
+      const matchesPrice = filters.priceRange.some(range => {
+        if (range === "budget") return price < 500000;
+        if (range === "mid") return price >= 500000 && price < 1000000;
+        if (range === "luxury") return price >= 1000000;
+        return false;
+      });
+      if (!matchesPrice) return false;
+    }
     
+    // 기간 필터
+    if (filters.duration.length > 0) {
+      const duration = cruise.duration;
+      const matchesDuration = filters.duration.some(d => {
+        if (d === "short") return duration <= 7;
+        if (d === "medium") return duration > 7 && duration <= 14;
+        if (d === "long") return duration > 14;
+        return false;
+      });
+      if (!matchesDuration) return false;
+    }
+    
+    // 크루즈 라인 필터
+    if (filters.cruiseLines.length > 0) {
+      if (!filters.cruiseLines.includes(cruise.cruiseLineId)) return false;
+    }
+    
+    return true;
+  });
+
+  const handleSearch = (data: SearchFormData) => {
+    // 검색 데이터 초기화 후 새로운 데이터 설정
+    setSearchData(null);
     setFilters({
       priceRange: [],
       duration: [],
       cruiseLines: [],
     });
     
-    // 검색 결과 섹션으로 스크롤
     setTimeout(() => {
-      const resultsSection = document.getElementById('cruise-results');
-      if (resultsSection) {
-        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 100);
+      setSearchData(data);
+      // 검색 결과 섹션으로 스크롤
+      setTimeout(() => {
+        const resultsSection = document.getElementById('cruise-results');
+        if (resultsSection) {
+          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }, 50);
+  };
+
+  const handleDestinationClick = (destination: Destination) => {
+    // 검색 데이터 초기화 후 새로운 목적지 설정
+    setSearchData(null);
+    setFilters({
+      priceRange: [],
+      duration: [],
+      cruiseLines: [],
+    });
     
-    if (destinationCruises.length > 0) {
+    setTimeout(() => {
+      setSearchData({
+        departurePort: "",
+        destination: destination.name,
+        departureDate: "",
+        passengers: 2,
+      });
+      
+      // 검색 결과 섹션으로 스크롤
+      setTimeout(() => {
+        const resultsSection = document.getElementById('cruise-results');
+        if (resultsSection) {
+          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+      
       toast({
         title: "크루즈 검색 완료",
-        description: `${destination.name} 관련 크루즈 ${destinationCruises.length}개를 찾았습니다.`,
+        description: `${destination.name} 목적지로 검색했습니다.`,
       });
-    } else {
-      toast({
-        title: "검색 중...",
-        description: `${destination.name} 관련 크루즈를 검색합니다.`,
-      });
-    }
+    }, 50);
   };
 
   return (
@@ -504,7 +564,7 @@ export default function Landing() {
               <Ship className="w-8 h-8 text-blue-600" />
               <h3 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 {searchData || filters.priceRange.length > 0 || filters.duration.length > 0 || filters.cruiseLines.length > 0
-                  ? `검색 결과 (${cruises.length}개)`
+                  ? `검색 결과 (${filteredCruises.length}개)`
                   : "현재 예약 가능한 크루즈"}
               </h3>
             </div>
@@ -539,9 +599,10 @@ export default function Landing() {
                 </Card>
               ))}
             </div>
-          ) : cruises.length > 0 ? (
+          ) : filteredCruises.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {(searchData ? cruises : cruises.slice(0, 12)).map((cruise) => (
+              {(searchData || filters.priceRange.length > 0 || filters.duration.length > 0 || filters.cruiseLines.length > 0 
+                ? filteredCruises : cruises.slice(0, 12)).map((cruise) => (
                 <Card 
                   key={cruise.id}
                   className="cursor-pointer hover:shadow-lg transition-shadow group"
@@ -689,6 +750,57 @@ export default function Landing() {
           </p>
         </div>
       </footer>
+
+      {/* Booking Modal */}
+      <BookingModal
+        cruise={bookingCruise}
+        isOpen={!!bookingCruise}
+        onClose={() => setBookingCruise(null)}
+      />
+
+      {/* Login/Signup Dialog */}
+      <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>{isSignupMode ? "회원가입" : "로그인"}</DialogTitle>
+            <DialogDescription>
+              {isSignupMode ? "새 계정을 만들어 크루즈를 예약하세요" : "계정에 로그인하여 예약을 진행하세요"}
+            </DialogDescription>
+          </DialogHeader>
+          {isSignupMode ? (
+            <SignupForm />
+          ) : (
+            <LoginForm />
+          )}
+          <div className="text-center text-sm text-gray-600">
+            {isSignupMode ? "이미 계정이 있으신가요?" : "계정이 없으신가요?"}
+            <Button 
+              variant="link" 
+              className="p-0 ml-1 h-auto font-normal"
+              onClick={() => setIsSignupMode(!isSignupMode)}
+            >
+              {isSignupMode ? "로그인" : "회원가입"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comparison Modal */}
+      {showComparison && (
+        <Dialog open={showComparison} onOpenChange={setShowComparison}>
+          <DialogContent className="max-w-4xl">
+            <DialogHeader>
+              <DialogTitle>크루즈 비교</DialogTitle>
+            </DialogHeader>
+            <ComparisonTable 
+              cruises={comparisonCruises}
+              onRemove={(cruiseId: string) => {
+                setComparisonCruises(prev => prev.filter(c => c.id !== cruiseId));
+              }}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }
