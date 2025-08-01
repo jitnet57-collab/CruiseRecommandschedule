@@ -87,7 +87,7 @@ export default function Landing() {
       <section className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white overflow-hidden">
         {/* Primary Background: Icon of the Seas */}
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-80"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-95"
           style={{
             backgroundImage: `url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1920&h=1080&fit=crop&crop=center')`
           }}
@@ -95,16 +95,16 @@ export default function Landing() {
         
         {/* Secondary Background: Royal Caribbean Cruise Ship */}
         <div 
-          className="absolute right-0 top-0 w-3/5 h-full bg-cover bg-center bg-no-repeat opacity-60 mix-blend-overlay hidden lg:block"
+          className="absolute right-0 top-0 w-3/5 h-full bg-cover bg-center bg-no-repeat opacity-80 mix-blend-overlay hidden lg:block"
           style={{
             backgroundImage: `url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&h=800&fit=crop&crop=center')`
           }}
         ></div>
         
         {/* Layered Gradient Overlays for Better Text Contrast and Visual Blending */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/60 via-blue-900/30 to-indigo-900/70"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-cyan-900/20 to-blue-900/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/40 via-blue-900/20 to-indigo-900/50"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-cyan-900/15 to-blue-900/30"></div>
         
         {/* Enhanced Animated Wave Effect */}
         <div className="absolute bottom-0 left-0 right-0">
