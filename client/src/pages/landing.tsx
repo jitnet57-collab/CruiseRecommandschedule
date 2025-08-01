@@ -142,7 +142,7 @@ export default function Landing() {
           activities={[
             'https://images.unsplash.com/photo-1551524164-d365ac344398?w=400&h=400&fit=crop&crop=center', // 알래스카 빙하
             'https://images.unsplash.com/photo-1507272931001-fc06c17e4f43?w=400&h=400&fit=crop&crop=center', // 알래스카 산맥
-            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 외관
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 바다
             'https://images.unsplash.com/photo-1505455184862-554165e5f6ba?w=400&h=400&fit=crop&crop=center', // 피오르드
           ]}
           gradientColors="from-blue-300 to-cyan-400"
@@ -156,7 +156,7 @@ export default function Landing() {
             'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400&h=400&fit=crop&crop=center', // 알래스카 야생동물
             'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=400&h=400&fit=crop&crop=center', // 알래스카 곰
             'https://images.unsplash.com/photo-1586041828039-84dfcc8b3dee?w=400&h=400&fit=crop&crop=center', // 고래 관찰
-            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=400&fit=crop&crop=center', // 크루즈 갑판
+            'https://images.unsplash.com/photo-1442508748335-fde9c3c58e63?w=400&h=400&fit=crop&crop=center', // 바다 자연
           ]}
           gradientColors="from-orange-300 to-red-400"
           glowColor="rgba(255, 165, 0, 0.8)"
@@ -168,8 +168,8 @@ export default function Landing() {
           activities={[
             'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=400&h=400&fit=crop&crop=center', // 대형 크루즈선
             'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 전경
-            'https://images.unsplash.com/photo-1520637836862-4d197d17c50a?w=400&h=400&fit=crop&crop=center', // 크루즈선 내부
-            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=400&fit=crop&crop=center', // 크루즈 레스토랑
+            'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400&h=400&fit=crop&crop=center', // 크루즈 수영장
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 크루즈 풀 데크
           ]}
           gradientColors="from-purple-300 to-pink-400"
           glowColor="rgba(236, 72, 153, 0.8)"
