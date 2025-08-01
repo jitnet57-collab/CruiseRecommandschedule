@@ -40,31 +40,30 @@ function ActivityCircle({ className, activities, gradientColors, glowColor, dela
 
   return (
     <div 
-      className={`${className} opacity-70 animate-bounce shadow-2xl relative overflow-hidden rounded-full`}
+      className={`${className} opacity-90 animate-bounce shadow-2xl relative overflow-hidden rounded-full`}
       style={{ 
         animationDelay: `${delay}s`, 
         animationDuration: `${duration}s`,
         filter: `drop-shadow(0 0 20px ${glowColor})`
       }}
     >
-      {/* Background Gradient */}
-      <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors} rounded-full`}></div>
+      {/* Background Gradient - 더 얇게 */}
+      <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors} rounded-full opacity-40`}></div>
       
-      {/* Activity Image */}
-      <div className="absolute inset-2 rounded-full overflow-hidden">
+      {/* Activity Image - 더 선명하게 */}
+      <div className="absolute inset-1 rounded-full overflow-hidden">
         <div 
           className="w-full h-full bg-cover bg-center transition-all duration-1000 ease-in-out"
           style={{
-            backgroundImage: `url('${activities[currentIndex]}')`
+            backgroundImage: `url('${activities[currentIndex]}')`,
+            filter: 'brightness(1.1) contrast(1.1) saturate(1.2)'
           }}
         ></div>
+        {/* 이미지 위 투명 오버레이 제거하여 선명도 향상 */}
       </div>
       
-      {/* Subtle Glow Effect - 블링크 제거 */}
-      <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors.replace('300', '200').replace('400', '300')} rounded-full opacity-30`}></div>
-      
-      {/* Inner Border */}
-      <div className="absolute inset-1 border-2 border-white/30 rounded-full"></div>
+      {/* Inner Border - 더 선명한 테두리 */}
+      <div className="absolute inset-0 border-3 border-white/60 rounded-full"></div>
     </div>
   );
 }
