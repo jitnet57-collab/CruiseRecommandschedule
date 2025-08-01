@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { SearchForm } from "@/components/search-form";
@@ -17,6 +17,57 @@ import type { SearchFormData, FilterState } from "@/lib/types";
 import type { CruiseWithDetails, Destination, CruiseLine } from "@shared/schema";
 import { SORT_OPTIONS, PRICE_RANGES, DURATION_OPTIONS } from "@/lib/types";
 import { Anchor, MapPin, Calendar, Users, Star, Heart, Menu, User, Ship, Compass } from "lucide-react";
+
+interface ActivityCircleProps {
+  className: string;
+  activities: string[];
+  gradientColors: string;
+  glowColor: string;
+  delay: number;
+  duration: number;
+}
+
+function ActivityCircle({ className, activities, gradientColors, glowColor, delay, duration }: ActivityCircleProps) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % activities.length);
+    }, 3000); // 3초마다 이미지 변경
+
+    return () => clearInterval(interval);
+  }, [activities.length]);
+
+  return (
+    <div 
+      className={`${className} opacity-70 animate-bounce shadow-2xl relative overflow-hidden rounded-full`}
+      style={{ 
+        animationDelay: `${delay}s`, 
+        animationDuration: `${duration}s`,
+        filter: `drop-shadow(0 0 20px ${glowColor})`
+      }}
+    >
+      {/* Background Gradient */}
+      <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors} rounded-full`}></div>
+      
+      {/* Activity Image */}
+      <div className="absolute inset-2 rounded-full overflow-hidden">
+        <div 
+          className="w-full h-full bg-cover bg-center transition-all duration-1000 ease-in-out"
+          style={{
+            backgroundImage: `url('${activities[currentIndex]}')`
+          }}
+        ></div>
+      </div>
+      
+      {/* Glow Effect */}
+      <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors.replace('300', '200').replace('400', '300')} rounded-full animate-ping opacity-75`} style={{ animationDelay: '0.5s' }}></div>
+      
+      {/* Inner Border */}
+      <div className="absolute inset-1 border-2 border-white/30 rounded-full"></div>
+    </div>
+  );
+}
 
 export default function Landing() {
   const [searchData, setSearchData] = useState<SearchFormData | null>(null);
@@ -85,21 +136,55 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-50">
       {/* Hero Section */}
       <section className="relative min-h-screen bg-gradient-to-br from-violet-400 via-pink-400 to-cyan-400 overflow-hidden">
-        {/* Animated Background Elements with Sparkle Effect */}
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-yellow-300 to-orange-400 rounded-full opacity-70 animate-bounce shadow-2xl" style={{ animationDelay: '0s', animationDuration: '3s', filter: 'drop-shadow(0 0 20px rgba(255, 193, 7, 0.8))' }}>
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-200 to-orange-300 rounded-full animate-ping opacity-75"></div>
-          </div>
-          <div className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-r from-pink-300 to-purple-400 rounded-full opacity-60 animate-bounce shadow-2xl" style={{ animationDelay: '1s', animationDuration: '4s', filter: 'drop-shadow(0 0 20px rgba(236, 72, 153, 0.8))' }}>
-            <div className="absolute inset-0 bg-gradient-to-r from-pink-200 to-purple-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '0.5s' }}></div>
-          </div>
-          <div className="absolute bottom-40 left-1/4 w-40 h-40 bg-gradient-to-r from-cyan-300 to-blue-400 rounded-full opacity-50 animate-bounce shadow-2xl" style={{ animationDelay: '2s', animationDuration: '5s', filter: 'drop-shadow(0 0 25px rgba(6, 182, 212, 0.8))' }}>
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-200 to-blue-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '1s' }}></div>
-          </div>
-          <div className="absolute top-1/3 right-1/3 w-20 h-20 bg-gradient-to-r from-green-300 to-teal-400 rounded-full opacity-80 animate-bounce shadow-2xl" style={{ animationDelay: '0.5s', animationDuration: '3.5s', filter: 'drop-shadow(0 0 15px rgba(34, 197, 94, 0.8))' }}>
-            <div className="absolute inset-0 bg-gradient-to-r from-green-200 to-teal-300 rounded-full animate-ping opacity-75" style={{ animationDelay: '1.5s' }}></div>
-          </div>
-        </div>
+        {/* Activity Circle Components */}
+        <ActivityCircle 
+          className="absolute top-20 left-10 w-32 h-32"
+          activities={[
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=200&fit=crop&crop=center', // 수영장
+            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=200&h=200&fit=crop&crop=center', // 레스토랑
+            'https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?w=200&h=200&fit=crop&crop=center', // 스파
+          ]}
+          gradientColors="from-yellow-300 to-orange-400"
+          glowColor="rgba(255, 193, 7, 0.8)"
+          delay={0}
+          duration={3}
+        />
+        <ActivityCircle 
+          className="absolute top-40 right-20 w-24 h-24"
+          activities={[
+            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=200&h=200&fit=crop&crop=center', // 피트니스
+            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=center', // 해변
+            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 바
+          ]}
+          gradientColors="from-pink-300 to-purple-400"
+          glowColor="rgba(236, 72, 153, 0.8)"
+          delay={1}
+          duration={4}
+        />
+        <ActivityCircle 
+          className="absolute bottom-40 left-1/4 w-40 h-40"
+          activities={[
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=200&h=200&fit=crop&crop=center', // 크루즈선
+            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&h=200&fit=crop&crop=center', // 쇼핑
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=200&fit=crop&crop=center', // 워터파크
+          ]}
+          gradientColors="from-cyan-300 to-blue-400"
+          glowColor="rgba(6, 182, 212, 0.8)"
+          delay={2}
+          duration={5}
+        />
+        <ActivityCircle 
+          className="absolute top-1/3 right-1/3 w-20 h-20"
+          activities={[
+            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=200&h=200&fit=crop&crop=center', // 갑판
+            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop&crop=center', // 라운지
+            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=center', // 썬데크
+          ]}
+          gradientColors="from-green-300 to-teal-400"
+          glowColor="rgba(34, 197, 94, 0.8)"
+          delay={0.5}
+          duration={3.5}
+        />
         
         {/* Sparkle Particles */}
         <div className="absolute inset-0 overflow-hidden">
