@@ -220,29 +220,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   };
 
-  // 관리자 로그인
+  // 관리자 로그인 - 데이터베이스 기반
   app.post("/api/admin/login", async (req, res) => {
     try {
       const { username, password } = req.body;
       
-      // 임시 하드코딩된 관리자 계정 (실제로는 데이터베이스에서 관리)
-      if (username === "admin" && password === "admin123") {
-        // 임시 관리자 세션 생성
-        const sessionToken = crypto.randomBytes(32).toString('hex');
-        
-        res.json({
-          token: sessionToken,
-          admin: {
-            id: "admin-1",
-            username: "admin",
-            name: "관리자",
-            role: "admin"
-          }
-        });
-      } else {
-        res.status(401).json({ message: "아이디 또는 비밀번호가 올바르지 않습니다" });
+      // 데이터베이스에서 관리자 계정 확인
+      const admin = await adminStorage.getAdminByUsername(username);
+      
+      if (!admin || !admin.isActive) {
+        return res.status(401).json({ message: "아이디 또는 비밀번호가 올바르지 않습니다" });
       }
+      
+      // 비밀번호 확인 (실제 운영에서는 해시 비교 사용)
+      if (admin.password !== password) {
+        return res.status(401).json({ message: "아이디 또는 비밀번호가 올바르지 않습니다" });
+      }
+      
+      // 세션 생성
+      const session = await adminStorage.createSession(admin.id);
+      
+      // 마지막 로그인 시간 업데이트
+      await adminStorage.updateAdminLastLogin(admin.id);
+      
+      res.json({
+        token: session.token,
+        admin: {
+          id: admin.id,
+          username: admin.username,
+          name: admin.fullName || admin.username,
+          email: admin.email,
+          role: admin.role
+        }
+      });
     } catch (error) {
+      console.error("Admin login error:", error);
       res.status(500).json({ message: "로그인 처리 중 오류가 발생했습니다" });
     }
   });
