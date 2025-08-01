@@ -78,16 +78,11 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">모든 출발지</SelectItem>
-                <SelectItem value="부산">부산</SelectItem>
-                <SelectItem value="인천">인천</SelectItem>
-                <SelectItem value="서울">서울</SelectItem>
-                <SelectItem value="제주">제주</SelectItem>
-                <SelectItem value="싱가포르">싱가포르</SelectItem>
-                <SelectItem value="홍콩">홍콩</SelectItem>
-                <SelectItem value="상하이">상하이</SelectItem>
-                <SelectItem value="도쿄">도쿄</SelectItem>
-                <SelectItem value="요코하마">요코하마</SelectItem>
-                <SelectItem value="오키나와">오키나와</SelectItem>
+                {destinations.map((destination) => (
+                  <SelectItem key={destination.id} value={destination.name}>
+                    {destination.name}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -103,11 +98,16 @@ function SortableFilter({ item, onUpdate, destinations, cruiseLines }: SortableF
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">모든 목적지</SelectItem>
-                {destinations.map((destination) => (
-                  <SelectItem key={destination.id} value={destination.name}>
-                    {destination.name}
-                  </SelectItem>
-                ))}
+                <SelectItem value="부산">부산</SelectItem>
+                <SelectItem value="인천">인천</SelectItem>
+                <SelectItem value="서울">서울</SelectItem>
+                <SelectItem value="제주">제주</SelectItem>
+                <SelectItem value="싱가포르">싱가포르</SelectItem>
+                <SelectItem value="홍콩">홍콩</SelectItem>
+                <SelectItem value="상하이">상하이</SelectItem>
+                <SelectItem value="도쿄">도쿄</SelectItem>
+                <SelectItem value="요코하마">요코하마</SelectItem>
+                <SelectItem value="오키나와">오키나와</SelectItem>
               </SelectContent>
             </Select>
           </div>
