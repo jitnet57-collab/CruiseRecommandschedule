@@ -97,6 +97,14 @@ export default function Landing() {
       cruiseLines: [],
     });
     
+    // 검색 결과 섹션으로 스크롤
+    setTimeout(() => {
+      const resultsSection = document.getElementById('cruise-results');
+      if (resultsSection) {
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
+    
     if (destinationCruises.length > 0) {
       toast({
         title: "크루즈 검색 완료",
@@ -104,7 +112,7 @@ export default function Landing() {
       });
     } else {
       toast({
-        title: "검색 필터 적용",
+        title: "검색 중...",
         description: `${destination.name} 관련 크루즈를 검색합니다.`,
       });
     }
@@ -489,13 +497,30 @@ export default function Landing() {
       </section>
 
       {/* All Available Cruises */}
-      <section className="py-16 bg-gradient-to-br from-blue-50 to-purple-50">
+      <section id="cruise-results" className="py-16 bg-gradient-to-br from-blue-50 to-purple-50 scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h3 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
-              🚢 현재 예약 가능한 크루즈
-            </h3>
-            <p className="text-lg text-gray-600">지금 바로 예약할 수 있는 멋진 크루즈 여행을 찾아보세요</p>
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <Ship className="w-8 h-8 text-blue-600" />
+              <h3 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                {searchData || filters.priceRange.length > 0 || filters.duration.length > 0 || filters.cruiseLines.length > 0
+                  ? `검색 결과 (${cruises.length}개)`
+                  : "현재 예약 가능한 크루즈"}
+              </h3>
+            </div>
+            <p className="text-lg text-gray-600">
+              {searchData ? 
+                `"${searchData.destination || '전체'}" 검색 결과입니다` : 
+                "지금 바로 예약할 수 있는 멋진 크루즈 여행을 찾아보세요"
+              }
+            </p>
+            {searchData && (
+              <div className="mt-4 inline-flex items-center gap-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm">
+                <Compass className="w-4 h-4" />
+                <span>검색된 목적지: {searchData.destination}</span>
+                {searchData.passengers > 0 && <span>• {searchData.passengers}명</span>}
+              </div>
+            )}
           </div>
           
           {cruisesLoading ? (
@@ -516,7 +541,7 @@ export default function Landing() {
             </div>
           ) : cruises.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {cruises.slice(0, 12).map((cruise) => (
+              {(searchData ? cruises : cruises.slice(0, 12)).map((cruise) => (
                 <Card 
                   key={cruise.id}
                   className="cursor-pointer hover:shadow-lg transition-shadow group"
@@ -585,7 +610,27 @@ export default function Landing() {
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-gray-500 text-lg">현재 예약 가능한 크루즈가 없습니다.</p>
+              <div className="flex flex-col items-center gap-4">
+                <Ship className="w-16 h-16 text-gray-300" />
+                <div>
+                  <p className="text-gray-500 text-lg mb-2">
+                    {searchData ? "검색 조건에 맞는 크루즈를 찾을 수 없습니다." : "현재 예약 가능한 크루즈가 없습니다."}
+                  </p>
+                  {searchData && (
+                    <Button 
+                      onClick={() => {
+                        setSearchData(null);
+                        setFilters({ priceRange: [], duration: [], cruiseLines: [] });
+                      }}
+                      variant="outline"
+                      className="mt-2"
+                    >
+                      <Compass className="w-4 h-4 mr-2" />
+                      전체 크루즈 보기
+                    </Button>
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>
