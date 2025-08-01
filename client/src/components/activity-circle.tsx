@@ -8,9 +8,10 @@ interface ActivityCircleProps {
   delay: number;
   duration: number;
   hasBubbles?: boolean;
+  onClick?: () => void;
 }
 
-export function ActivityCircle({ className, activities, gradientColors, glowColor, delay, duration }: ActivityCircleProps) {
+export function ActivityCircle({ className, activities, gradientColors, glowColor, delay, duration, onClick }: ActivityCircleProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -27,6 +28,7 @@ export function ActivityCircle({ className, activities, gradientColors, glowColo
       style={{ 
         filter: `drop-shadow(0 0 20px ${glowColor})`
       }}
+      onClick={onClick}
     >
       {/* Background Gradient - 더 얇게 */}
       <div className={`absolute inset-0 bg-gradient-to-r ${gradientColors} rounded-full opacity-40`}></div>

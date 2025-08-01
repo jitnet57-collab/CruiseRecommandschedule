@@ -72,18 +72,36 @@ export default function Landing() {
   };
 
   const handleDestinationClick = (destination: Destination) => {
-    setSearchData({
-      departurePort: "",
-      destination: destination.name,
-      departureDate: "",
-      passengers: 2,
-    });
+    // 해당 목적지와 관련된 크루즈 찾기
+    const destinationCruises = cruises.filter(cruise => 
+      cruise.destination.toLowerCase().includes(destination.name.toLowerCase()) ||
+      cruise.route.toLowerCase().includes(destination.name.toLowerCase()) ||
+      cruise.name.toLowerCase().includes(destination.name.toLowerCase())
+    );
     
-    setFilters({
-      priceRange: [],
-      duration: [],
-      cruiseLines: [],
-    });
+    // 관련 크루즈가 있으면 첫 번째 크루즈로 예약 화면 열기
+    if (destinationCruises.length > 0) {
+      setBookingCruise(destinationCruises[0]);
+    } else {
+      // 관련 크루즈가 없으면 검색 필터 설정
+      setSearchData({
+        departurePort: "",
+        destination: destination.name,
+        departureDate: "",
+        passengers: 2,
+      });
+      
+      setFilters({
+        priceRange: [],
+        duration: [],
+        cruiseLines: [],
+      });
+      
+      toast({
+        title: "검색 필터 적용",
+        description: `${destination.name} 관련 크루즈를 검색합니다.`,
+      });
+    }
   };
 
   return (
@@ -92,7 +110,7 @@ export default function Landing() {
       <section className="relative min-h-screen bg-gradient-to-br from-violet-400 via-pink-400 to-cyan-400 overflow-hidden">
         {/* Activity Circle Components - 알래스카 랜드투어 & 크루즈선 */}
         <ActivityCircle 
-          className="absolute top-20 left-12 w-64 h-64"
+          className="absolute top-20 left-12 w-64 h-64 cursor-pointer hover:scale-105 transition-transform duration-300"
           activities={[
             'https://images.unsplash.com/photo-1551524164-d365ac344398?w=400&h=400&fit=crop&crop=center', // 알래스카 빙하
             'https://images.unsplash.com/photo-1507272931001-fc06c17e4f43?w=400&h=400&fit=crop&crop=center', // 알래스카 산맥
@@ -103,9 +121,21 @@ export default function Landing() {
           glowColor="rgba(6, 182, 212, 0.8)"
           delay={0}
           duration={3}
+          onClick={() => {
+            const alaskaCruises = cruises.filter(cruise => 
+              cruise.destination.toLowerCase().includes('알래스카') ||
+              cruise.route.toLowerCase().includes('알래스카') ||
+              cruise.name.toLowerCase().includes('알래스카')
+            );
+            if (alaskaCruises.length > 0) {
+              setBookingCruise(alaskaCruises[0]);
+            } else if (cruises.length > 0) {
+              setBookingCruise(cruises[0]);
+            }
+          }}
         />
         <ActivityCircle 
-          className="absolute top-24 right-16 w-56 h-56"
+          className="absolute top-24 right-16 w-56 h-56 cursor-pointer hover:scale-105 transition-transform duration-300"
           activities={[
             'https://images.unsplash.com/photo-1564123801-eea16ea4bb0e?w=400&h=400&fit=crop&crop=center', // 알래스카 독수리
             'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=400&h=400&fit=crop&crop=center', // 알래스카 곰
@@ -116,9 +146,22 @@ export default function Landing() {
           glowColor="rgba(255, 165, 0, 0.8)"
           delay={1}
           duration={4}
+          onClick={() => {
+            const wildlifeCruises = cruises.filter(cruise => 
+              cruise.destination.toLowerCase().includes('야생동물') || 
+              cruise.destination.toLowerCase().includes('자연') ||
+              cruise.route.toLowerCase().includes('자연') ||
+              cruise.name.toLowerCase().includes('야생')
+            );
+            if (wildlifeCruises.length > 0) {
+              setBookingCruise(wildlifeCruises[0]);
+            } else if (cruises.length > 0) {
+              setBookingCruise(cruises[Math.floor(Math.random() * cruises.length)]);
+            }
+          }}
         />
         <ActivityCircle 
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80"
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 cursor-pointer hover:scale-105 transition-transform duration-300"
           activities={[
             'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=400&h=400&fit=crop&crop=center', // 대형 크루즈선
             'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 전경
@@ -129,9 +172,18 @@ export default function Landing() {
           glowColor="rgba(236, 72, 153, 0.8)"
           delay={2}
           duration={5}
+          onClick={() => {
+            // 인기 크루즈 또는 첫 번째 크루즈로 예약 화면 열기
+            const popularCruise = cruises.find(cruise => cruise.isPopular);
+            if (popularCruise) {
+              setBookingCruise(popularCruise);
+            } else if (cruises.length > 0) {
+              setBookingCruise(cruises[0]);
+            }
+          }}
         />
         <ActivityCircle 
-          className="absolute bottom-32 left-20 w-72 h-72"
+          className="absolute bottom-32 left-20 w-72 h-72 cursor-pointer hover:scale-105 transition-transform duration-300"
           activities={[
             'https://images.unsplash.com/photo-1514160547665-4f2c73fd3941?w=400&h=400&fit=crop&crop=center', // 개썰매 (사람손 없음)
             'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 알래스카 썰매
@@ -143,9 +195,22 @@ export default function Landing() {
           delay={0.5}
           duration={3.5}
           hasBubbles={true}
+          onClick={() => {
+            const adventureCruises = cruises.filter(cruise => 
+              cruise.destination.toLowerCase().includes('모험') || 
+              cruise.destination.toLowerCase().includes('액티비티') ||
+              cruise.route.toLowerCase().includes('모험') ||
+              cruise.name.toLowerCase().includes('어드벤처')
+            );
+            if (adventureCruises.length > 0) {
+              setBookingCruise(adventureCruises[0]);
+            } else if (cruises.length > 0) {
+              setBookingCruise(cruises[cruises.length - 1]);
+            }
+          }}
         />
         <ActivityCircle 
-          className="absolute bottom-20 right-12 w-60 h-60"
+          className="absolute bottom-20 right-12 w-60 h-60 cursor-pointer hover:scale-105 transition-transform duration-300"
           activities={[
             'https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=400&h=400&fit=crop&crop=center', // 워터 슬라이드 (사람손 없음)
             'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400&h=400&fit=crop&crop=center', // 크루즈 수영장
@@ -157,6 +222,19 @@ export default function Landing() {
           delay={1.5}
           duration={4.5}
           hasBubbles={true}
+          onClick={() => {
+            const luxuryCruises = cruises.filter(cruise => 
+              cruise.destination.toLowerCase().includes('럭셔리') || 
+              cruise.destination.toLowerCase().includes('수영장') ||
+              cruise.route.toLowerCase().includes('리조트') ||
+              cruise.name.toLowerCase().includes('프리미엄')
+            );
+            if (luxuryCruises.length > 0) {
+              setBookingCruise(luxuryCruises[0]);
+            } else if (cruises.length > 0) {
+              setBookingCruise(cruises[Math.floor(cruises.length / 2)]);
+            }
+          }}
         />
         
         {/* Sparkle Particles */}
