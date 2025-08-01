@@ -89,15 +89,24 @@ export default function Landing() {
         }
       });
       
-      // 검색어 필터 (query)
+      // 검색어 필터 (query) - 가장 넓은 범위로 검색
       if (searchData.query && searchData.query.trim()) {
         const searchTerm = searchData.query.toLowerCase();
         const matches = destStr.toLowerCase().includes(searchTerm) ||
                        routeStr.toLowerCase().includes(searchTerm) ||
                        nameStr.toLowerCase().includes(searchTerm) ||
-                       cruise.departurePort.toLowerCase().includes(searchTerm);
+                       cruise.departurePort.toLowerCase().includes(searchTerm) ||
+                       cruise.cruiseLine.name.toLowerCase().includes(searchTerm);
         
-        console.log('🎯 Query search result:', { searchTerm, matches });
+        console.log('🎯 Query search result:', { 
+          searchTerm, 
+          matches,
+          cruiseName: nameStr,
+          destination: destStr,
+          route: routeStr,
+          departurePort: cruise.departurePort,
+          cruiseLineName: cruise.cruiseLine.name
+        });
         if (!matches) return false;
       }
       
@@ -112,8 +121,8 @@ export default function Landing() {
         if (!matches) return false;
       }
       
-      // 목적지 검색
-      if (searchData.destination && searchData.destination !== 'all' && searchData.destination !== '') {
+      // 목적지 검색 - query가 없을 때만 적용 (중복 방지)
+      if (!searchData.query && searchData.destination && searchData.destination !== 'all' && searchData.destination !== '') {
         const searchTerm = searchData.destination.toLowerCase();
         const matches = destStr.toLowerCase().includes(searchTerm) ||
                        routeStr.toLowerCase().includes(searchTerm) ||
@@ -240,6 +249,8 @@ export default function Landing() {
   };
 
   const handleDestinationClick = (destination: Destination) => {
+    console.log('🎯 Destination clicked:', destination);
+    
     // 검색 데이터 초기화
     setSearchData(null);
     setFilters({
@@ -248,13 +259,33 @@ export default function Landing() {
       cruiseLines: [],
     });
     
-    // 검색 결과 페이지로 이동
-    setLocation(`/search?destination=${encodeURIComponent(destination.name)}`);
-    
-    toast({
-      title: "검색 페이지로 이동",
-      description: `${destination.name} 크루즈를 검색합니다.`,
-    });
+    // 즉시 새로운 검색 데이터 설정
+    setTimeout(() => {
+      const newSearchData: SearchFormData = {
+        query: destination.name,
+        cruiseLineId: '',
+        departurePort: '',
+        destination: destination.name,
+        departureDate: '',
+        passengers: 2,
+      };
+      
+      console.log('🔍 Setting destination search data:', newSearchData);
+      setSearchData(newSearchData);
+      
+      // 검색 결과 섹션으로 스크롤
+      setTimeout(() => {
+        const resultsSection = document.getElementById('cruise-results');
+        if (resultsSection) {
+          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+      
+      toast({
+        title: "검색 완료",
+        description: `${destination.name} 관련 크루즈를 검색했습니다.`,
+      });
+    }, 50);
   };
 
   return (
@@ -275,6 +306,8 @@ export default function Landing() {
           delay={0}
           duration={3}
           onClick={() => {
+            console.log('🏔️ Alaska activity circle clicked');
+            
             // 검색 데이터 초기화
             setSearchData(null);
             setFilters({
@@ -283,13 +316,33 @@ export default function Landing() {
               cruiseLines: [],
             });
             
-            // 알래스카 검색 결과 페이지로 이동
-            setLocation('/search?destination=' + encodeURIComponent('알래스카'));
-            
-            toast({
-              title: "검색 페이지로 이동",
-              description: "알래스카 크루즈를 검색합니다.",
-            });
+            // 즉시 알래스카 검색 데이터 설정
+            setTimeout(() => {
+              const newSearchData: SearchFormData = {
+                query: '알래스카',
+                cruiseLineId: '',
+                departurePort: '',
+                destination: '알래스카',
+                departureDate: '',
+                passengers: 2,
+              };
+              
+              console.log('🔍 Setting Alaska search data:', newSearchData);
+              setSearchData(newSearchData);
+              
+              // 검색 결과 섹션으로 스크롤
+              setTimeout(() => {
+                const resultsSection = document.getElementById('cruise-results');
+                if (resultsSection) {
+                  resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }, 100);
+              
+              toast({
+                title: "알래스카 크루즈 검색",
+                description: "알래스카 관련 크루즈를 검색했습니다.",
+              });
+            }, 50);
           }}
         />
         <ActivityCircle 
