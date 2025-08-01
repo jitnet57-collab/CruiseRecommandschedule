@@ -136,14 +136,14 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-50">
       {/* Hero Section */}
       <section className="relative min-h-screen bg-gradient-to-br from-violet-400 via-pink-400 to-cyan-400 overflow-hidden">
-        {/* Activity Circle Components - 2배 크기로 확대 */}
+        {/* Activity Circle Components - 알래스카 랜드투어 & 크루즈선 */}
         <ActivityCircle 
           className="absolute top-20 left-12 w-64 h-64"
           activities={[
-            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 수영장
-            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 선내 전망
-            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=400&h=400&fit=crop&crop=center', // 워터파크
-            'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=400&fit=crop&crop=center', // 선내 수영장
+            'https://images.unsplash.com/photo-1551524164-d365ac344398?w=400&h=400&fit=crop&crop=center', // 알래스카 빙하
+            'https://images.unsplash.com/photo-1507272931001-fc06c17e4f43?w=400&h=400&fit=crop&crop=center', // 알래스카 산맥
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 외관
+            'https://images.unsplash.com/photo-1505455184862-554165e5f6ba?w=400&h=400&fit=crop&crop=center', // 피오르드
           ]}
           gradientColors="from-blue-300 to-cyan-400"
           glowColor="rgba(6, 182, 212, 0.8)"
@@ -153,10 +153,10 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute top-24 right-16 w-56 h-56"
           activities={[
-            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=400&fit=crop&crop=center', // 레스토랑
-            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=400&fit=crop&crop=center', // 바/라운지
-            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=400&fit=crop&crop=center', // 갑판 다이닝
-            'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=400&fit=crop&crop=center', // 뷔페
+            'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400&h=400&fit=crop&crop=center', // 알래스카 야생동물
+            'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=400&h=400&fit=crop&crop=center', // 알래스카 곰
+            'https://images.unsplash.com/photo-1586041828039-84dfcc8b3dee?w=400&h=400&fit=crop&crop=center', // 고래 관찰
+            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=400&fit=crop&crop=center', // 크루즈 갑판
           ]}
           gradientColors="from-orange-300 to-red-400"
           glowColor="rgba(255, 165, 0, 0.8)"
@@ -166,10 +166,10 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80"
           activities={[
-            'https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?w=400&h=400&fit=crop&crop=center', // 스파
-            'https://images.unsplash.com/photo-1571770095004-6b61b1cf308a?w=400&h=400&fit=crop&crop=center', // 피트니스
-            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 사우나
-            'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&h=400&fit=crop&crop=center', // 마사지
+            'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=400&h=400&fit=crop&crop=center', // 대형 크루즈선
+            'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&crop=center', // 크루즈선 전경
+            'https://images.unsplash.com/photo-1520637836862-4d197d17c50a?w=400&h=400&fit=crop&crop=center', // 크루즈선 내부
+            'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=400&fit=crop&crop=center', // 크루즈 레스토랑
           ]}
           gradientColors="from-purple-300 to-pink-400"
           glowColor="rgba(236, 72, 153, 0.8)"
@@ -179,10 +179,10 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute bottom-32 left-20 w-72 h-72"
           activities={[
-            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=center', // 스쿠버 다이빙
-            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=400&fit=crop&crop=center', // 수상 스포츠
-            'https://images.unsplash.com/photo-1471919743851-c4df8b6ee133?w=400&h=400&fit=crop&crop=center', // 해양 액티비티
-            'https://images.unsplash.com/photo-1442508748335-fde9c3c58e63?w=400&h=400&fit=crop&crop=center', // 바다 스노클링
+            'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&h=400&fit=crop&crop=center', // 알래스카 자연경관
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop&crop=center', // 알래스카 숲
+            'https://images.unsplash.com/photo-1543614726-b30ce1a32a65?w=400&h=400&fit=crop&crop=center', // 알래스카 트레킹
+            'https://images.unsplash.com/photo-1574163164416-e8e8f92ecbbf?w=400&h=400&fit=crop&crop=center', // 알래스카 투어
           ]}
           gradientColors="from-teal-300 to-blue-400"
           glowColor="rgba(20, 184, 166, 0.8)"
@@ -192,10 +192,10 @@ export default function Landing() {
         <ActivityCircle 
           className="absolute bottom-20 right-12 w-60 h-60"
           activities={[
-            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=400&fit=crop&crop=center', // 쇼핑
-            'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=400&fit=crop&crop=center', // 엔터테인먼트
-            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=400&fit=crop&crop=center', // 카지노
-            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop&crop=center', // 극장/쇼
+            'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=400&fit=crop&crop=center', // 크루즈 면세점
+            'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400&h=400&fit=crop&crop=center', // 크루즈 수영장
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&crop=center', // 크루즈 풀 데크
+            'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&h=400&fit=crop&crop=center', // 크루즈 엔터테인먼트
           ]}
           gradientColors="from-yellow-300 to-orange-400"
           glowColor="rgba(255, 193, 7, 0.8)"
